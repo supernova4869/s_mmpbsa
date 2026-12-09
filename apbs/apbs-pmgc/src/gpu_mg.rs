@@ -1268,8 +1268,9 @@ const VENDOR_AMD: u32 = 0x1002;
 /// Whether this adapter is an AMD GPU.  AMD drivers break on the s_mmpbsa
 /// f64 compute pipelines (on a Radeon 780M Windows Vulkan stack the pipeline
 /// compilation intermittently lost the device, the builtin f64 exp produced
-/// wrong results, and multigrid solves wedged mid-run), so AMD adapters
-/// always take the CPU path regardless of what the driver advertises.
+/// wrong results, and multigrid solves wedged mid-run), so `GpuMg::new`
+/// refuses AMD adapters in the fp64 mode; they run the fp32 mode instead,
+/// which s_mmpbsa selects for them automatically.
 fn is_amd_adapter(info: &wgpu::AdapterInfo) -> bool {
     (info.vendor & 0xffff) == VENDOR_AMD
         || info.name.contains("AMD")

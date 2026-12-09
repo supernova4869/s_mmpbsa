@@ -7,23 +7,26 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Installation &mdash; s_mmpbsa 1.0.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+  <title>Installation &mdash; s_mmpbsa 1.4.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/style.css?v=83ec55bd" />
+      <link rel="stylesheet" type="text/css" href="_static/style.css?v=f4995474" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=855fc74a"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=b04ae7d5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=31b82060"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Quick Start" href="quick_start.html" />
+    <link rel="prev" title="Introduction" href="introduction.html" />
 
 <script type="text/javascript">
   // 添加页面加载完成后的操作
@@ -58,14 +61,20 @@
   <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"> 版本</span>
-      v: 1.0
+      v: 1.4.2
       <span class="fa fa-caret-down"></span>
     </span>
     <div class="rst-other-versions">
+      
       <dl>
         <dt>版本</dt>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/stable/">稳定版</a></dd>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">开发版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/stable/">稳定版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/latest/">开发版</a></dd>
+      </dl>
+      <dl>
+        <dt>语言</dt>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">中文</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/latest/">English</a></dd>
       </dl>
     </div>
   </div>
@@ -73,29 +82,117 @@
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Content Overview</span></p>
-<ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#introduction-to-mm-pbsa-method">Introduction to MM-PBSA Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#why-choose-s-mmpbsa">Why Choose s_mmpbsa?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#s-mmpbsa-s-basic-workflow">s_mmpbsa’s Basic Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#application-scenarios">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#theoretical-innovations">Theoretical Innovations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#license-information">License Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#citing-s-mmpbsa">Citing s_mmpbsa</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#system-requirements">System Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#operating-system">Operating System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hardware-requirements">Hardware Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#software-dependencies">Software Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#installation-methods">Installation Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#windows-system">Windows System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#linux-system">Linux System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#verifying-installation">Verifying Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuring-s-mmpbsa">Configuring s_mmpbsa</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-file-location">Configuration File Location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main-configuration-parameters">Main Configuration Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#frequently-asked-questions">Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gromacs-not-found">Gromacs Not Found</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#apbs-related-errors">APBS Related Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plotting-related-errors">Plotting Related Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#performance-issues">Performance Issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#getting-help">Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#starting-s-mmpbsa">Starting s_mmpbsa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#basic-workflow">Basic Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#loading-input-files">Loading Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#setting-trajectory-parameters">Setting Trajectory Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#setting-mm-pbsa-parameters">Setting MM-PBSA Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#executing-calculation">Executing Calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#analyzing-results">Analyzing Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#using-analysis-mode">Using Analysis Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#example-calculating-protein-ligand-binding-energy">Example: Calculating Protein-Ligand Binding Energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#usage-tips">Usage Tips</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#frequently-asked-questions">Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-handle-large-systems">How to handle large systems?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-improve-calculation-accuracy">How to improve calculation accuracy?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-interpret-calculation-results">How to interpret calculation results?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#command-line-options">Command Line Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#interactive-command-line-interface">Interactive Command Line Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#mm-pbsa-files">MM-PBSA Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#trajectory-parameters">Trajectory Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#mm-pbsa-parameters">MM-PBSA Parameters</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage.html#pb-and-sa-parameters">PB and SA parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#executing-the-calculation">Executing the Calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#result-analysis">Result Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#analysis-mode">Analysis Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#alanine-scanning">Alanine Scanning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#batch-mode-with-a-config-file">Batch Mode with a Config File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#settings-ini">settings.ini</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#interpretation-of-calculation-results">Interpretation of Calculation Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#more-information">More Information</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API Documentation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#project-structure">Project Structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#main-modules">Main Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#main-module">main Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#menu-modules-fun-para-basic-fun-para-system-fun-para-mmpbsa">Menu Modules (fun_para_basic, fun_para_system, fun_para_mmpbsa)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#mmpbsa-module">mmpbsa Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#gpu-module">gpu Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#threads-module">threads Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#analysis-module">analysis Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#parameters-module">parameters Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#settings-module">settings Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#gmx-module">gmx Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#parse-tpr-module">parse_tpr Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#parse-ndx-module">parse_ndx Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#parse-xtc-module">parse_xtc Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#pdb-module">pdb Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#pbsa-module">pbsa Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#mm-module">mm Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#read-traj-parse-gro-and-parse-pdb-modules">read_traj, parse_gro and parse_pdb Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#atom-property-atom-radius-and-coefficients-modules">atom_property, atom_radius and coefficients Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#prepare-apbs-and-apbs-runner-modules">prepare_apbs and apbs_runner Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#utils-module">utils Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#settings-module">settings Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#key-data-structures">Key Data Structures</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api.html#smresult-structure">SMResult Structure</a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#built-in-crates">Built-in Crates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#key-data-structures">Key Data Structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#using-s-mmpbsa-as-a-library">Using s_mmpbsa as a Library</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#extending-s-mmpbsa">Extending s_mmpbsa</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#contribution-guidelines">Contribution Guidelines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#more-information">More Information</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently Asked Questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#installation-issues">Installation Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#usage-issues">Usage Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#technical-issues">Technical Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#result-analysis-issues">Result Analysis Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#other-issues">Other Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#more-information">More Information</a></li>
 </ul>
 </li>
 </ul>
@@ -118,36 +215,43 @@
 <p>This document introduces the installation steps, environment requirements and configuration methods of s_mmpbsa to help users quickly set up the running environment.</p>
 <section id="system-requirements">
 <h2>System Requirements<a class="headerlink" href="#system-requirements" title="Link to this heading"></a></h2>
-<p>### Operating System</p>
+<section id="operating-system">
+<h3>Operating System<a class="headerlink" href="#operating-system" title="Link to this heading"></a></h3>
 <p>s_mmpbsa supports the following operating systems:</p>
 <ul class="simple">
 <li><p><strong>Windows</strong>: Windows 7/8/10/11</p></li>
 <li><p><strong>Linux</strong>: Ubuntu, Debian, CentOS, Rocky and other mainstream Linux distributions</p></li>
 </ul>
-<p>### Hardware Requirements</p>
+</section>
+<section id="hardware-requirements">
+<h3>Hardware Requirements<a class="headerlink" href="#hardware-requirements" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><strong>Processor</strong>: Multi-core processor (4 cores or more recommended)</p></li>
 <li><p><strong>Memory</strong>: At least 4GB RAM (8GB or more recommended for large systems)</p></li>
 <li><p><strong>Disk space</strong>: At least 500MB available space</p></li>
+<li><p><strong>GPU</strong> (optional, for the acceleration, see <code class="docutils literal notranslate"><span class="pre">use_gpu</span></code> below): the <code class="docutils literal notranslate"><span class="pre">&quot;fp64&quot;</span></code> precision needs a GPU with 64-bit float shader support, the <code class="docutils literal notranslate"><span class="pre">&quot;fp32&quot;</span></code> precision works on every GPU</p></li>
 </ul>
+</section>
 </section>
 <section id="software-dependencies">
 <h2>Software Dependencies<a class="headerlink" href="#software-dependencies" title="Link to this heading"></a></h2>
-<p>### Basic Dependencies</p>
-<p>s_mmpbsa’s core functionality requires the following software:</p>
+<p>s_mmpbsa’s core functionality does not require any external program:</p>
 <ul class="simple">
-<li><p><strong>Gromacs</strong>: Used to process molecular dynamics trajectory files. s_mmpbsa has a built-in Gromacs, but also supports using external Gromacs programs. Multiple versions of Gromacs are supported, but it is recommended to use newer versions for the best compatibility.</p></li>
+<li><p><strong>Gromacs</strong>: Not required. The run input (tpr) files are read, and the trajectory handling (<code class="docutils literal notranslate"><span class="pre">gmx</span> <span class="pre">dump</span></code>, <code class="docutils literal notranslate"><span class="pre">gmx</span> <span class="pre">trjconv</span></code>, <code class="docutils literal notranslate"><span class="pre">gmx</span> <span class="pre">convert-tpr</span></code> and <code class="docutils literal notranslate"><span class="pre">gmx</span> <span class="pre">make_ndx</span></code>) is performed, by the Rust port of the Gromacs tools (gmx-rs-tools) compiled into the s_mmpbsa executable. Every run input file Gromacs itself accepts is decoded directly: tpx version 58 and later, i.e. Gromacs 4.0 and later, including the files written before Gromacs 2021. A Gromacs program is only used as a fallback when the built-in tools cannot handle a file (see <code class="docutils literal notranslate"><span class="pre">gmx_path</span></code> below).</p></li>
+<li><p><strong>APBS</strong>: Not required. Poisson-Boltzmann and surface-area calculations are performed by the Rust-ported APBS solver (apbs-rs), compiled directly into the s_mmpbsa executable.</p></li>
+<li><p><strong>Python / matplotlib</strong>: Not required. The energy figures are drawn by the built-in plotting backend of s_mmpbsa.</p></li>
 </ul>
 <p>Optional dependencies:</p>
 <ul class="simple">
-<li><p><strong>Matplotlib</strong>: Used to draw result charts. If you need to use s_mmpbsa’s analysis and plotting functions, it needs to be installed.</p></li>
-<li><p><strong>APBS</strong>: Used to calculate Poisson-Boltzmann surface area. s_mmpbsa has a built-in APBS kernel, but also supports using external APBS programs.</p></li>
-<li><p><strong>PyMOL</strong>: Used to draw B-factor colored structures.</p></li>
+<li><p><strong>fontconfig</strong> (Linux): the built-in plotting backend loads its fonts through fontconfig. On Ubuntu/Debian install it with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">libfontconfig1</span></code>; to compile s_mmpbsa from source, the <code class="docutils literal notranslate"><span class="pre">libfontconfig1-dev</span></code> package is needed. The figure of the binding energy over time is not drawn on the musl static Linux build (the CSV file is still written).</p></li>
+<li><p><strong>PyMOL</strong>: Used to draw the B-factor colored structures (analysis option -1). When the program named by <code class="docutils literal notranslate"><span class="pre">pymol_path</span></code> in <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> is not found, the pdb and pml files are still written and the message <code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">configured</span> <span class="pre">PyMOL</span> <span class="pre">'...'</span> <span class="pre">not</span> <span class="pre">found.</span></code> is printed; without any <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> (no PyMOL configured) the two files are written as well and only the rendering is skipped.</p></li>
 </ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">dat/</span></code> folder with the atom radius data and the <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> file belong next to the executable: s_mmpbsa stops with an error when the <code class="docutils literal notranslate"><span class="pre">dat/</span></code> folder is not found.</p>
 </section>
 <section id="installation-methods">
 <h2>Installation Methods<a class="headerlink" href="#installation-methods" title="Link to this heading"></a></h2>
-<p>### Windows System</p>
+<section id="windows-system">
+<h3>Windows System<a class="headerlink" href="#windows-system" title="Link to this heading"></a></h3>
 <ol class="arabic">
 <li><p><strong>Download s_mmpbsa</strong></p>
 <p>Download the latest version of the Windows executable file from the GitHub release page:</p>
@@ -159,14 +263,13 @@
 <li><p><strong>Add to System Path</strong></p>
 <p>Add the folder containing s_mmpbsa.exe to the system environment variable PATH so that s_mmpbsa can be run from any location.</p>
 </li>
-<li><p><strong>Install Optional Dependencies (If Analysis Features Are Needed)</strong></p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="c"># Install matplotlib</span>
-<span class="n">pip</span> <span class="n">install</span> <span class="n">matplotlib</span>
-</pre></div>
-</div>
+<li><p><strong>Install Optional Dependencies (If Needed)</strong></p>
+<p>Install PyMOL to let s_mmpbsa draw the B-factor figures.</p>
 </li>
 </ol>
-<p>### Linux System</p>
+</section>
+<section id="linux-system">
+<h3>Linux System<a class="headerlink" href="#linux-system" title="Link to this heading"></a></h3>
 <ol class="arabic">
 <li><p><strong>Download s_mmpbsa</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Download the latest version from GitHub</span>
@@ -178,27 +281,25 @@ chmod<span class="w"> </span>+x<span class="w"> </span>s_mmpbsa
 </div>
 </li>
 <li><p><strong>Add to System Path</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Add the folder containing s_mmpbsa to the system environment variable PATH so that s_mmpbsa can be run from any location.</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Add the folder containing s_mmpbsa to the environment variable PATH so that s_mmpbsa can be run from any location.</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:/path/to/s_mmpbsa/
 </pre></div>
 </div>
 </li>
-<li><p><strong>Install Necessary Dependencies</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install matplotlib and other necessary Python packages</span>
-
-<span class="c1">#### Ubuntu/Debian systems</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>python3-matplotlib<span class="w"> </span>build-essential<span class="w"> </span>python-pip
-<span class="c1">#### CentOS/Rocky systems</span>
-sudo<span class="w"> </span>dnf<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>python3-matplotlib<span class="w"> </span>python-pip
+<li><p><strong>Install Optional Dependencies (If Needed)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ubuntu/Debian systems: fontconfig for the plotting backend</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>libfontconfig1
 </pre></div>
 </div>
+<p>PyMOL can be installed as well, for the B-factor figures.</p>
 </li>
 </ol>
+</section>
 </section>
 <section id="verifying-installation">
 <h2>Verifying Installation<a class="headerlink" href="#verifying-installation" title="Link to this heading"></a></h2>
 <p>After installation is complete, you can verify whether s_mmpbsa is installed correctly by the following methods:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run in command line</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Show the welcome message and the version number</span>
 s_mmpbsa<span class="w"> </span>--version
 
 <span class="c1"># Or run s_mmpbsa directly</span>
@@ -209,52 +310,59 @@ s_mmpbsa
 </section>
 <section id="configuring-s-mmpbsa">
 <h2>Configuring s_mmpbsa<a class="headerlink" href="#configuring-s-mmpbsa" title="Link to this heading"></a></h2>
-<p>s_mmpbsa’s configuration file is <cite>settings.ini</cite>, which contains various setting parameters of the program. You can modify these parameters as needed to optimize program performance or adjust calculation settings.</p>
-<p>### Configuration File Location</p>
+<p>s_mmpbsa’s configuration file is <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code>, which contains various setting parameters of the program. You can modify these parameters as needed to optimize program performance or adjust calculation settings.</p>
+<section id="configuration-file-location">
+<h3>Configuration File Location<a class="headerlink" href="#configuration-file-location" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>The configuration file is usually located in the directory where the s_mmpbsa executable file is located</p></li>
-<li><p>The program will check the location of <cite>settings.ini</cite> when it starts, with priority: current directory &gt; program directory.</p></li>
-<li><p>If <cite>settings.ini</cite> is not found, the program will use default settings.</p></li>
+<li><p>The program will check the location of <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> when it starts, with priority: current directory &gt; program directory.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> is not found, the program will use default settings (a single thread and no PyMOL), so keep the shipped file next to the executable.</p></li>
 </ul>
-<p>### Main Configuration Parameters</p>
-<p>The configuration file contains the following main parameters:</p>
+</section>
+<section id="main-configuration-parameters">
+<h3>Main Configuration Parameters<a class="headerlink" href="#main-configuration-parameters" title="Link to this heading"></a></h3>
+<p>The configuration file contains the following main parameters (the complete list is in the <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a> chapter):</p>
 <ul class="simple">
-<li><p><strong>gmx_path</strong>: Path to the Gromacs program. If it is “built-in”, the program will use the gmx program in /programs/gmx/.</p></li>
-<li><p><strong>apbs_path</strong>: Path to the APBS program. If it is “built-in”, the program will use the apbs program in /programs/apbs/.</p></li>
-<li><p><strong>nkernels</strong>: Number of cores used for parallel computing</p></li>
-<li><p><strong>debug_mode</strong>: Whether to enable debug mode (y/n). When enabled, intermediate files will not be deleted.</p></li>
-<li><p><strong>r_cutoff</strong>: Cutoff distance for non-bonded interactions. 0 means no cutoff.</p></li>
-<li><p><strong>elec_screen</strong>: Electrostatic shielding method setting. 0 means not using electrostatic shielding. 1 means using Debye-Hückel shielding.</p></li>
+<li><p><strong>gmx_path</strong>: Path to a Gromacs program, only used as a fallback when the built-in tools cannot handle a run input file. It is empty by default, which disables it.</p></li>
+<li><p><strong>n_kernels</strong>: Number of threads used for parallel computing; option <code class="docutils literal notranslate"><span class="pre">-4</span></code> of the MM-PBSA Files menu changes it for the calculation that follows.</p></li>
+<li><p><strong>debug_mode</strong>: Whether to enable debug mode (y/n). When enabled, intermediate files will not be deleted. Off by default.</p></li>
+<li><p><strong>exit_on_error</strong>: Whether to stop with a non-zero exit code when a frame of the PB/SA calculation fails (y/n). Off by default: the run then continues, the failed frames are counted as zero PB/SA energy and a prominent warning is printed; the average binding energy of such a run is not reliable.</p></li>
+<li><p><strong>r_cutoff</strong>: Cutoff distance for the MM interaction. 0 means no cutoff.</p></li>
+<li><p><strong>do_elec_screen</strong>: Whether to use the electrostatic screening method in the MM calculation (y/n), on by default.</p></li>
+<li><p><strong>do_inter_entropy</strong>: Whether to calculate the interaction entropy (y/n), on by default.</p></li>
+<li><p><strong>use_gpu</strong>, <strong>gpu_precision</strong>, <strong>pb_fast_path</strong>: GPU acceleration, its float precision (<code class="docutils literal notranslate"><span class="pre">fp64</span></code> or <code class="docutils literal notranslate"><span class="pre">fp32</span></code>) and the optimized PB paths.</p></li>
 </ul>
+</section>
 </section>
 <section id="frequently-asked-questions">
 <h2>Frequently Asked Questions<a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h2>
-<p>### Gromacs Not Found</p>
-<p>If s_mmpbsa cannot find the Gromacs program, please ensure that:</p>
+<section id="gromacs-not-found">
+<h3>Gromacs Not Found<a class="headerlink" href="#gromacs-not-found" title="Link to this heading"></a></h3>
+<p>s_mmpbsa does not need a Gromacs installation: the built-in reader decodes every run input (tpr) file Gromacs itself accepts, tpx version 58 and later (Gromacs 4.0+), and the trajectory tools run in-process as well. The <code class="docutils literal notranslate"><span class="pre">gmx_path</span></code> setting is empty (turned off) by default.</p>
+<p>Only when the built-in tools cannot handle a file does s_mmpbsa report that it needs Gromacs. Either set <code class="docutils literal notranslate"><span class="pre">gmx_path</span></code> in settings.ini then:</p>
 <ol class="arabic simple">
-<li><p>Gromacs is installed correctly</p></li>
-<li><p>The directory containing the Gromacs executable file has been added to the system environment variable PATH</p></li>
-<li><p>The gmx_path parameter is set correctly in settings.ini</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gmx_path</span></code> is set to the Gromacs program, e.g. <code class="docutils literal notranslate"><span class="pre">gmx_path</span> <span class="pre">=</span> <span class="pre">&quot;gmx&quot;</span></code> when <code class="docutils literal notranslate"><span class="pre">gmx</span></code> is on the PATH, or an absolute path such as <code class="docutils literal notranslate"><span class="pre">gmx_path</span> <span class="pre">=</span> <span class="pre">&quot;/opt/gromacs/bin/gmx&quot;</span></code></p></li>
+<li><p>The program can be started (check the path, if it is an absolute one)</p></li>
 </ol>
-<p>### APBS Related Errors</p>
-<p>If there are issues with the built-in APBS kernel, you can try:</p>
-<ol class="arabic simple">
-<li><p>Ensure that the built-in APBS program has executable permissions</p></li>
-<li><p>Install an external APBS program</p></li>
-<li><p>Set the apbs_path parameter in settings.ini to point to the external APBS program</p></li>
-</ol>
-<p>### Python/matplotlib Related Errors</p>
-<p>If Python or matplotlib related errors occur when using analysis functions, please ensure that:</p>
-<ol class="arabic simple">
-<li><p>The correct version of Python is installed (Python 3.6 or higher recommended)</p></li>
-<li><p>The matplotlib package is installed</p></li>
-</ol>
-<p>### Performance Issues</p>
+<p>or re-convert the run input file once with <code class="docutils literal notranslate"><span class="pre">gmx</span> <span class="pre">convert-tpr</span> <span class="pre">-s</span> <span class="pre">old.tpr</span> <span class="pre">-o</span> <span class="pre">new.tpr</span></code> (using any machine that has Gromacs) and use the converted file.</p>
+</section>
+<section id="apbs-related-errors">
+<h3>APBS Related Errors<a class="headerlink" href="#apbs-related-errors" title="Link to this heading"></a></h3>
+<p>The APBS solver is part of the s_mmpbsa binary and needs no installation. If a PB/SA calculation fails, check the reported solver error (the <code class="docutils literal notranslate"><span class="pre">.apbs</span></code>/<code class="docutils literal notranslate"><span class="pre">.pqr</span></code> intermediate files are kept in the <code class="docutils literal notranslate"><span class="pre">&lt;system</span> <span class="pre">name&gt;/</span></code> directory when <code class="docutils literal notranslate"><span class="pre">debug_mode</span></code> is enabled), the PB settings (<code class="docutils literal notranslate"><span class="pre">PB_settings.yaml</span></code>) and the PB grid settings (<code class="docutils literal notranslate"><span class="pre">cfac</span></code>, <code class="docutils literal notranslate"><span class="pre">fadd</span></code>, <code class="docutils literal notranslate"><span class="pre">df</span></code>). Frames that fail are counted as zero energy and listed in a warning; set <code class="docutils literal notranslate"><span class="pre">exit_on_error</span> <span class="pre">=</span> <span class="pre">&quot;y&quot;</span></code> to stop the run instead.</p>
+</section>
+<section id="plotting-related-errors">
+<h3>Plotting Related Errors<a class="headerlink" href="#plotting-related-errors" title="Link to this heading"></a></h3>
+<p>No Python environment is needed for the figures. If the binding energy figure is missing on Linux, install fontconfig (<code class="docutils literal notranslate"><span class="pre">libfontconfig1</span></code>); if the B-factor figures are missing, check that PyMOL is installed and that <code class="docutils literal notranslate"><span class="pre">pymol_path</span></code> in settings.ini names it.</p>
+</section>
+<section id="performance-issues">
+<h3>Performance Issues<a class="headerlink" href="#performance-issues" title="Link to this heading"></a></h3>
 <p>If the calculation speed is slow, you can try:</p>
 <ol class="arabic simple">
-<li><p>Increase the value of the nkernels parameter in settings.ini to utilize more CPU cores</p></li>
+<li><p>Increase the value of the n_kernels parameter in settings.ini to utilize more CPU cores</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">use_gpu</span> <span class="pre">=</span> <span class="pre">&quot;y&quot;</span></code> in settings.ini to run the MM pairwise kernel and the PB multigrid solver on the GPU</p></li>
 <li><p>For large systems, consider increasing the calculation time interval (i.e., reducing the number of analyzed frames)</p></li>
 </ol>
+</section>
 </section>
 <section id="getting-help">
 <h2>Getting Help<a class="headerlink" href="#getting-help" title="Link to this heading"></a></h2>
@@ -287,6 +395,10 @@ s_mmpbsa
 <footer>
   <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
     
+    <a href="quick_start.html" class="btn btn-neutral float-right" title="Quick Start">下一章 <span class="fa fa-arrow-right"></span></a>
+    
+    
+    <a href="introduction.html" class="btn btn-neutral float-left" title="Introduction"><span class="fa fa-arrow-left"></span> 上一章</a>
     
   </div>
 
@@ -297,10 +409,10 @@ s_mmpbsa
         &copy; Copyright 2025, Supernova.
     </p>
   </div>
-  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 8.1.3 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
+  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 9.2.0 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
   <!-- 添加额外的页脚内容 -->
   <div class="extrafooter">
-    <p>如有任何问题或建议，请在 <a href="https://github.com/your_username/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
+    <p>如有任何问题或建议，请在 <a href="https://github.com/supernova4869/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
   </div>
   
 </footer>

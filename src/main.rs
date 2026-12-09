@@ -18,6 +18,7 @@ mod atom_property;
 mod coefficients;
 mod utils;
 mod gmx;
+mod threads;
 
 use std::{fs, io};
 use std::env;
@@ -288,7 +289,10 @@ fn env_check() -> Settings {
         }
     };
 
-    // Set global parallel kernels
+    // Set the global parallel kernels.  They serve the parallel work outside
+    // the MM-PBSA calculations (e.g. reading the run input file); the
+    // calculations run in the pool of `threads::install`, which follows the
+    // kernel number set later in the MM-PBSA Files menu (option -4).
     rayon::ThreadPoolBuilder::new()
         .num_threads(settings.n_kernels)
         .build_global()

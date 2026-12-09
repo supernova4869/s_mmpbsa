@@ -12,350 +12,608 @@
   <navMap>    
     <navPoint id="navPoint1" playOrder="1">
       <navLabel>
-        <text>欢迎使用 s_mmpbsa 文档</text>
+        <text>Welcome to s_mmpbsa Documentation</text>
       </navLabel>
       <content src="index.xhtml" />  
     </navPoint>
     <navPoint id="navPoint2" playOrder="2">
       <navLabel>
-        <text>介绍</text>
+        <text>Introduction</text>
       </navLabel>
       <content src="introduction.xhtml" />  
       <navPoint id="navPoint3" playOrder="2">
         <navLabel>
-          <text>介绍</text>
+          <text>Introduction</text>
         </navLabel>
         <content src="introduction.xhtml" />  
       </navPoint>
       <navPoint id="navPoint4" playOrder="3">
         <navLabel>
-          <text>MM-PBSA方法简介</text>
+          <text>Introduction to MM-PBSA Method</text>
         </navLabel>
-        <content src="introduction.xhtml#mm-pb-sa" />  
+        <content src="introduction.xhtml#introduction-to-mm-pbsa-method" />  
       </navPoint>
       <navPoint id="navPoint5" playOrder="4">
         <navLabel>
-          <text>为什么选择s_mmpbsa？</text>
+          <text>Why Choose s_mmpbsa?</text>
         </navLabel>
-        <content src="introduction.xhtml#s-mmpbsa" />  
+        <content src="introduction.xhtml#why-choose-s-mmpbsa" />  
       </navPoint>
       <navPoint id="navPoint6" playOrder="5">
         <navLabel>
-          <text>s_mmpbsa的基本工作流程</text>
+          <text>s_mmpbsa’s Basic Workflow</text>
         </navLabel>
-        <content src="introduction.xhtml#id4" />  
+        <content src="introduction.xhtml#s-mmpbsa-s-basic-workflow" />  
       </navPoint>
       <navPoint id="navPoint7" playOrder="6">
         <navLabel>
-          <text>应用场景</text>
+          <text>Application Scenarios</text>
         </navLabel>
-        <content src="introduction.xhtml#id5" />  
+        <content src="introduction.xhtml#application-scenarios" />  
       </navPoint>
       <navPoint id="navPoint8" playOrder="7">
         <navLabel>
-          <text>理论创新点</text>
+          <text>Theoretical Innovations</text>
         </navLabel>
-        <content src="introduction.xhtml#id6" />  
+        <content src="introduction.xhtml#theoretical-innovations" />  
       </navPoint>
       <navPoint id="navPoint9" playOrder="8">
         <navLabel>
-          <text>许可证信息</text>
+          <text>License Information</text>
         </navLabel>
-        <content src="introduction.xhtml#id7" />  
+        <content src="introduction.xhtml#license-information" />  
       </navPoint>
       <navPoint id="navPoint10" playOrder="9">
         <navLabel>
-          <text>引用s_mmpbsa</text>
+          <text>Citing s_mmpbsa</text>
         </navLabel>
-        <content src="introduction.xhtml#id8" />  
+        <content src="introduction.xhtml#citing-s-mmpbsa" />  
       </navPoint>
     </navPoint>
     <navPoint id="navPoint11" playOrder="10">
       <navLabel>
-        <text>安装</text>
+        <text>Installation</text>
       </navLabel>
       <content src="installation.xhtml" />  
       <navPoint id="navPoint12" playOrder="10">
         <navLabel>
-          <text>安装</text>
+          <text>Installation</text>
         </navLabel>
         <content src="installation.xhtml" />  
       </navPoint>
       <navPoint id="navPoint13" playOrder="11">
         <navLabel>
-          <text>系统要求</text>
+          <text>System Requirements</text>
         </navLabel>
-        <content src="installation.xhtml#id2" />  
+        <content src="installation.xhtml#system-requirements" />  
+        <navPoint id="navPoint14" playOrder="11">
+          <navLabel>
+            <text>System Requirements</text>
+          </navLabel>
+          <content src="installation.xhtml#system-requirements" />  
+        </navPoint>
+        <navPoint id="navPoint15" playOrder="12">
+          <navLabel>
+            <text>Operating System</text>
+          </navLabel>
+          <content src="installation.xhtml#operating-system" />  
+        </navPoint>
+        <navPoint id="navPoint16" playOrder="13">
+          <navLabel>
+            <text>Hardware Requirements</text>
+          </navLabel>
+          <content src="installation.xhtml#hardware-requirements" />  
+        </navPoint>
       </navPoint>
-      <navPoint id="navPoint14" playOrder="12">
+      <navPoint id="navPoint17" playOrder="14">
         <navLabel>
-          <text>软件依赖</text>
+          <text>Software Dependencies</text>
         </navLabel>
-        <content src="installation.xhtml#id3" />  
+        <content src="installation.xhtml#software-dependencies" />  
       </navPoint>
-      <navPoint id="navPoint15" playOrder="13">
+      <navPoint id="navPoint18" playOrder="15">
         <navLabel>
-          <text>安装步骤</text>
+          <text>Installation Methods</text>
         </navLabel>
-        <content src="installation.xhtml#id4" />  
+        <content src="installation.xhtml#installation-methods" />  
+        <navPoint id="navPoint19" playOrder="15">
+          <navLabel>
+            <text>Installation Methods</text>
+          </navLabel>
+          <content src="installation.xhtml#installation-methods" />  
+        </navPoint>
+        <navPoint id="navPoint20" playOrder="16">
+          <navLabel>
+            <text>Windows System</text>
+          </navLabel>
+          <content src="installation.xhtml#windows-system" />  
+        </navPoint>
+        <navPoint id="navPoint21" playOrder="17">
+          <navLabel>
+            <text>Linux System</text>
+          </navLabel>
+          <content src="installation.xhtml#linux-system" />  
+        </navPoint>
       </navPoint>
-      <navPoint id="navPoint16" playOrder="14">
+      <navPoint id="navPoint22" playOrder="18">
         <navLabel>
-          <text>验证安装</text>
+          <text>Verifying Installation</text>
         </navLabel>
-        <content src="installation.xhtml#id5" />  
+        <content src="installation.xhtml#verifying-installation" />  
       </navPoint>
-      <navPoint id="navPoint17" playOrder="15">
+      <navPoint id="navPoint23" playOrder="19">
         <navLabel>
-          <text>配置s_mmpbsa</text>
+          <text>Configuring s_mmpbsa</text>
         </navLabel>
-        <content src="installation.xhtml#s-mmpbsa" />  
+        <content src="installation.xhtml#configuring-s-mmpbsa" />  
+        <navPoint id="navPoint24" playOrder="19">
+          <navLabel>
+            <text>Configuring s_mmpbsa</text>
+          </navLabel>
+          <content src="installation.xhtml#configuring-s-mmpbsa" />  
+        </navPoint>
+        <navPoint id="navPoint25" playOrder="20">
+          <navLabel>
+            <text>Configuration File Location</text>
+          </navLabel>
+          <content src="installation.xhtml#configuration-file-location" />  
+        </navPoint>
+        <navPoint id="navPoint26" playOrder="21">
+          <navLabel>
+            <text>Main Configuration Parameters</text>
+          </navLabel>
+          <content src="installation.xhtml#main-configuration-parameters" />  
+        </navPoint>
       </navPoint>
-      <navPoint id="navPoint18" playOrder="16">
+      <navPoint id="navPoint27" playOrder="22">
         <navLabel>
-          <text>常见安装问题</text>
+          <text>Frequently Asked Questions</text>
         </navLabel>
-        <content src="installation.xhtml#id16" />  
+        <content src="installation.xhtml#frequently-asked-questions" />  
+        <navPoint id="navPoint28" playOrder="22">
+          <navLabel>
+            <text>Frequently Asked Questions</text>
+          </navLabel>
+          <content src="installation.xhtml#frequently-asked-questions" />  
+        </navPoint>
+        <navPoint id="navPoint29" playOrder="23">
+          <navLabel>
+            <text>Gromacs Not Found</text>
+          </navLabel>
+          <content src="installation.xhtml#gromacs-not-found" />  
+        </navPoint>
+        <navPoint id="navPoint30" playOrder="24">
+          <navLabel>
+            <text>APBS Related Errors</text>
+          </navLabel>
+          <content src="installation.xhtml#apbs-related-errors" />  
+        </navPoint>
+        <navPoint id="navPoint31" playOrder="25">
+          <navLabel>
+            <text>Plotting Related Errors</text>
+          </navLabel>
+          <content src="installation.xhtml#plotting-related-errors" />  
+        </navPoint>
+        <navPoint id="navPoint32" playOrder="26">
+          <navLabel>
+            <text>Performance Issues</text>
+          </navLabel>
+          <content src="installation.xhtml#performance-issues" />  
+        </navPoint>
       </navPoint>
-      <navPoint id="navPoint19" playOrder="17">
+      <navPoint id="navPoint33" playOrder="27">
         <navLabel>
-          <text>获取帮助</text>
+          <text>Getting Help</text>
         </navLabel>
-        <content src="installation.xhtml#id17" />  
+        <content src="installation.xhtml#getting-help" />  
       </navPoint>
     </navPoint>
-    <navPoint id="navPoint20" playOrder="18">
+    <navPoint id="navPoint34" playOrder="28">
       <navLabel>
-        <text>快速入门</text>
+        <text>Quick Start</text>
       </navLabel>
       <content src="quick_start.xhtml" />  
-      <navPoint id="navPoint21" playOrder="18">
+      <navPoint id="navPoint35" playOrder="28">
         <navLabel>
-          <text>快速入门</text>
+          <text>Quick Start</text>
         </navLabel>
         <content src="quick_start.xhtml" />  
       </navPoint>
-      <navPoint id="navPoint22" playOrder="19">
+      <navPoint id="navPoint36" playOrder="29">
         <navLabel>
-          <text>启动s_mmpbsa</text>
+          <text>Starting s_mmpbsa</text>
         </navLabel>
-        <content src="quick_start.xhtml#s-mmpbsa" />  
+        <content src="quick_start.xhtml#starting-s-mmpbsa" />  
       </navPoint>
-      <navPoint id="navPoint23" playOrder="20">
+      <navPoint id="navPoint37" playOrder="30">
         <navLabel>
-          <text>基本工作流程</text>
+          <text>Basic Workflow</text>
         </navLabel>
-        <content src="quick_start.xhtml#id2" />  
+        <content src="quick_start.xhtml#basic-workflow" />  
       </navPoint>
-      <navPoint id="navPoint24" playOrder="21">
+      <navPoint id="navPoint38" playOrder="31">
         <navLabel>
-          <text>加载输入文件</text>
+          <text>Loading Input Files</text>
         </navLabel>
-        <content src="quick_start.xhtml#id3" />  
+        <content src="quick_start.xhtml#loading-input-files" />  
       </navPoint>
-      <navPoint id="navPoint25" playOrder="22">
+      <navPoint id="navPoint39" playOrder="32">
         <navLabel>
-          <text>设置轨迹参数</text>
+          <text>Setting Trajectory Parameters</text>
         </navLabel>
-        <content src="quick_start.xhtml#id4" />  
+        <content src="quick_start.xhtml#setting-trajectory-parameters" />  
       </navPoint>
-      <navPoint id="navPoint26" playOrder="23">
+      <navPoint id="navPoint40" playOrder="33">
         <navLabel>
-          <text>设置MM-PBSA参数</text>
+          <text>Setting MM-PBSA Parameters</text>
         </navLabel>
-        <content src="quick_start.xhtml#mm-pb-sa" />  
+        <content src="quick_start.xhtml#setting-mm-pbsa-parameters" />  
       </navPoint>
-      <navPoint id="navPoint27" playOrder="24">
+      <navPoint id="navPoint41" playOrder="34">
         <navLabel>
-          <text>执行计算</text>
+          <text>Executing Calculation</text>
         </navLabel>
-        <content src="quick_start.xhtml#id5" />  
+        <content src="quick_start.xhtml#executing-calculation" />  
       </navPoint>
-      <navPoint id="navPoint28" playOrder="25">
+      <navPoint id="navPoint42" playOrder="35">
         <navLabel>
-          <text>分析结果</text>
+          <text>Analyzing Results</text>
         </navLabel>
-        <content src="quick_start.xhtml#id6" />  
+        <content src="quick_start.xhtml#analyzing-results" />  
       </navPoint>
-      <navPoint id="navPoint29" playOrder="26">
+      <navPoint id="navPoint43" playOrder="36">
         <navLabel>
-          <text>使用分析模式</text>
+          <text>Using Analysis Mode</text>
         </navLabel>
-        <content src="quick_start.xhtml#id7" />  
+        <content src="quick_start.xhtml#using-analysis-mode" />  
       </navPoint>
-      <navPoint id="navPoint30" playOrder="27">
+      <navPoint id="navPoint44" playOrder="37">
         <navLabel>
-          <text>示例：计算蛋白质-配体结合能</text>
+          <text>Example: Calculating Protein-Ligand Binding Energy</text>
         </navLabel>
-        <content src="quick_start.xhtml#id8" />  
+        <content src="quick_start.xhtml#example-calculating-protein-ligand-binding-energy" />  
       </navPoint>
-      <navPoint id="navPoint31" playOrder="28">
+      <navPoint id="navPoint45" playOrder="38">
         <navLabel>
-          <text>使用技巧</text>
+          <text>Usage Tips</text>
         </navLabel>
-        <content src="quick_start.xhtml#id9" />  
+        <content src="quick_start.xhtml#usage-tips" />  
       </navPoint>
-      <navPoint id="navPoint32" playOrder="29">
+      <navPoint id="navPoint46" playOrder="39">
         <navLabel>
-          <text>常见问题解答</text>
+          <text>Frequently Asked Questions</text>
         </navLabel>
-        <content src="quick_start.xhtml#id10" />  
+        <content src="quick_start.xhtml#frequently-asked-questions" />  
+        <navPoint id="navPoint47" playOrder="39">
+          <navLabel>
+            <text>Frequently Asked Questions</text>
+          </navLabel>
+          <content src="quick_start.xhtml#frequently-asked-questions" />  
+        </navPoint>
+        <navPoint id="navPoint48" playOrder="40">
+          <navLabel>
+            <text>How to handle large systems?</text>
+          </navLabel>
+          <content src="quick_start.xhtml#how-to-handle-large-systems" />  
+        </navPoint>
+        <navPoint id="navPoint49" playOrder="41">
+          <navLabel>
+            <text>How to improve calculation accuracy?</text>
+          </navLabel>
+          <content src="quick_start.xhtml#how-to-improve-calculation-accuracy" />  
+        </navPoint>
+        <navPoint id="navPoint50" playOrder="42">
+          <navLabel>
+            <text>How to interpret calculation results?</text>
+          </navLabel>
+          <content src="quick_start.xhtml#how-to-interpret-calculation-results" />  
+        </navPoint>
       </navPoint>
     </navPoint>
-    <navPoint id="navPoint33" playOrder="30">
+    <navPoint id="navPoint51" playOrder="43">
       <navLabel>
-        <text>使用指南</text>
+        <text>Usage</text>
       </navLabel>
       <content src="usage.xhtml" />  
-      <navPoint id="navPoint34" playOrder="30">
+      <navPoint id="navPoint52" playOrder="43">
         <navLabel>
-          <text>使用指南</text>
+          <text>Usage</text>
         </navLabel>
         <content src="usage.xhtml" />  
       </navPoint>
-      <navPoint id="navPoint35" playOrder="31">
+      <navPoint id="navPoint53" playOrder="44">
         <navLabel>
-          <text>命令行参数</text>
+          <text>Command Line Options</text>
         </navLabel>
-        <content src="usage.xhtml#id2" />  
+        <content src="usage.xhtml#command-line-options" />  
       </navPoint>
-      <navPoint id="navPoint36" playOrder="32">
+      <navPoint id="navPoint54" playOrder="45">
         <navLabel>
-          <text>交互式命令行界面</text>
+          <text>Interactive Command Line Interface</text>
         </navLabel>
-        <content src="usage.xhtml#id3" />  
+        <content src="usage.xhtml#interactive-command-line-interface" />  
       </navPoint>
-      <navPoint id="navPoint37" playOrder="33">
+      <navPoint id="navPoint55" playOrder="46">
         <navLabel>
-          <text>文件加载</text>
+          <text>MM-PBSA Files</text>
         </navLabel>
-        <content src="usage.xhtml#id4" />  
+        <content src="usage.xhtml#mm-pbsa-files" />  
       </navPoint>
-      <navPoint id="navPoint38" playOrder="34">
+      <navPoint id="navPoint56" playOrder="47">
         <navLabel>
-          <text>轨迹参数设置</text>
+          <text>Trajectory Parameters</text>
         </navLabel>
-        <content src="usage.xhtml#id5" />  
+        <content src="usage.xhtml#trajectory-parameters" />  
       </navPoint>
-      <navPoint id="navPoint39" playOrder="35">
+      <navPoint id="navPoint57" playOrder="48">
         <navLabel>
-          <text>MM-PBSA参数设置</text>
+          <text>MM-PBSA Parameters</text>
         </navLabel>
-        <content src="usage.xhtml#mm-pb-sa" />  
-        <navPoint id="navPoint40" playOrder="35">
+        <content src="usage.xhtml#mm-pbsa-parameters" />  
+        <navPoint id="navPoint58" playOrder="48">
           <navLabel>
-            <text>MM-PBSA参数设置</text>
+            <text>MM-PBSA Parameters</text>
           </navLabel>
-          <content src="usage.xhtml#mm-pb-sa" />  
+          <content src="usage.xhtml#mm-pbsa-parameters" />  
         </navPoint>
-        <navPoint id="navPoint41" playOrder="36">
+        <navPoint id="navPoint59" playOrder="49">
           <navLabel>
-            <text>PB参数设置</text>
+            <text>PB and SA parameters</text>
           </navLabel>
-          <content src="usage.xhtml#pb" />  
-        </navPoint>
-        <navPoint id="navPoint42" playOrder="37">
-          <navLabel>
-            <text>SA参数设置</text>
-          </navLabel>
-          <content src="usage.xhtml#sa" />  
+          <content src="usage.xhtml#pb-and-sa-parameters" />  
         </navPoint>
       </navPoint>
-      <navPoint id="navPoint43" playOrder="38">
+      <navPoint id="navPoint60" playOrder="50">
         <navLabel>
-          <text>执行计算</text>
+          <text>Executing the Calculation</text>
         </navLabel>
-        <content src="usage.xhtml#id6" />  
+        <content src="usage.xhtml#executing-the-calculation" />  
       </navPoint>
-      <navPoint id="navPoint44" playOrder="39">
+      <navPoint id="navPoint61" playOrder="51">
         <navLabel>
-          <text>结果分析</text>
+          <text>Result Analysis</text>
         </navLabel>
-        <content src="usage.xhtml#id7" />  
+        <content src="usage.xhtml#result-analysis" />  
       </navPoint>
-      <navPoint id="navPoint45" playOrder="40">
+      <navPoint id="navPoint62" playOrder="52">
         <navLabel>
-          <text>使用分析模式</text>
+          <text>Analysis Mode</text>
         </navLabel>
-        <content src="usage.xhtml#id8" />  
+        <content src="usage.xhtml#analysis-mode" />  
       </navPoint>
-      <navPoint id="navPoint46" playOrder="41">
+      <navPoint id="navPoint63" playOrder="53">
         <navLabel>
-          <text>丙氨酸扫描</text>
+          <text>Alanine Scanning</text>
         </navLabel>
-        <content src="usage.xhtml#id9" />  
+        <content src="usage.xhtml#alanine-scanning" />  
       </navPoint>
-      <navPoint id="navPoint47" playOrder="42">
+      <navPoint id="navPoint64" playOrder="54">
         <navLabel>
-          <text>对接重打分</text>
+          <text>Batch Mode with a Config File</text>
         </navLabel>
-        <content src="usage.xhtml#id10" />  
+        <content src="usage.xhtml#batch-mode-with-a-config-file" />  
       </navPoint>
-      <navPoint id="navPoint48" playOrder="43">
+      <navPoint id="navPoint65" playOrder="55">
         <navLabel>
-          <text>计算结果解读</text>
+          <text>settings.ini</text>
         </navLabel>
-        <content src="usage.xhtml#id11" />  
+        <content src="usage.xhtml#settings-ini" />  
       </navPoint>
-      <navPoint id="navPoint49" playOrder="44">
+      <navPoint id="navPoint66" playOrder="56">
         <navLabel>
-          <text>注意事项</text>
+          <text>Interpretation of Calculation Results</text>
         </navLabel>
-        <content src="usage.xhtml#id12" />  
+        <content src="usage.xhtml#interpretation-of-calculation-results" />  
       </navPoint>
-      <navPoint id="navPoint50" playOrder="45">
+      <navPoint id="navPoint67" playOrder="57">
         <navLabel>
-          <text>更多信息</text>
+          <text>Notes</text>
         </navLabel>
-        <content src="usage.xhtml#id13" />  
+        <content src="usage.xhtml#notes" />  
+      </navPoint>
+      <navPoint id="navPoint68" playOrder="58">
+        <navLabel>
+          <text>More Information</text>
+        </navLabel>
+        <content src="usage.xhtml#more-information" />  
       </navPoint>
     </navPoint>
-    <navPoint id="navPoint51" playOrder="46">
+    <navPoint id="navPoint69" playOrder="59">
       <navLabel>
-        <text>常见问题解答</text>
+        <text>API Documentation</text>
+      </navLabel>
+      <content src="api.xhtml" />  
+      <navPoint id="navPoint70" playOrder="59">
+        <navLabel>
+          <text>API Documentation</text>
+        </navLabel>
+        <content src="api.xhtml" />  
+      </navPoint>
+      <navPoint id="navPoint71" playOrder="60">
+        <navLabel>
+          <text>Project Structure</text>
+        </navLabel>
+        <content src="api.xhtml#project-structure" />  
+      </navPoint>
+      <navPoint id="navPoint72" playOrder="61">
+        <navLabel>
+          <text>Main Modules</text>
+        </navLabel>
+        <content src="api.xhtml#main-modules" />  
+      </navPoint>
+      <navPoint id="navPoint73" playOrder="62">
+        <navLabel>
+          <text>main Module</text>
+        </navLabel>
+        <content src="api.xhtml#main-module" />  
+      </navPoint>
+      <navPoint id="navPoint74" playOrder="63">
+        <navLabel>
+          <text>Menu Modules (fun_para_basic, fun_para_system, fun_para_mmpbsa)</text>
+        </navLabel>
+        <content src="api.xhtml#menu-modules-fun-para-basic-fun-para-system-fun-para-mmpbsa" />  
+      </navPoint>
+      <navPoint id="navPoint75" playOrder="64">
+        <navLabel>
+          <text>mmpbsa Module</text>
+        </navLabel>
+        <content src="api.xhtml#mmpbsa-module" />  
+      </navPoint>
+      <navPoint id="navPoint76" playOrder="65">
+        <navLabel>
+          <text>gpu Module</text>
+        </navLabel>
+        <content src="api.xhtml#gpu-module" />  
+      </navPoint>
+      <navPoint id="navPoint77" playOrder="66">
+        <navLabel>
+          <text>threads Module</text>
+        </navLabel>
+        <content src="api.xhtml#threads-module" />  
+      </navPoint>
+      <navPoint id="navPoint78" playOrder="67">
+        <navLabel>
+          <text>analysis Module</text>
+        </navLabel>
+        <content src="api.xhtml#analysis-module" />  
+      </navPoint>
+      <navPoint id="navPoint79" playOrder="68">
+        <navLabel>
+          <text>parameters Module</text>
+        </navLabel>
+        <content src="api.xhtml#parameters-module" />  
+      </navPoint>
+      <navPoint id="navPoint80" playOrder="69">
+        <navLabel>
+          <text>settings Module</text>
+        </navLabel>
+        <content src="api.xhtml#settings-module" />  
+      </navPoint>
+      <navPoint id="navPoint81" playOrder="70">
+        <navLabel>
+          <text>gmx Module</text>
+        </navLabel>
+        <content src="api.xhtml#gmx-module" />  
+      </navPoint>
+      <navPoint id="navPoint82" playOrder="71">
+        <navLabel>
+          <text>parse_tpr Module</text>
+        </navLabel>
+        <content src="api.xhtml#parse-tpr-module" />  
+      </navPoint>
+      <navPoint id="navPoint83" playOrder="72">
+        <navLabel>
+          <text>parse_ndx Module</text>
+        </navLabel>
+        <content src="api.xhtml#parse-ndx-module" />  
+      </navPoint>
+      <navPoint id="navPoint84" playOrder="73">
+        <navLabel>
+          <text>read_traj, parse_gro and parse_pdb Modules</text>
+        </navLabel>
+        <content src="api.xhtml#read-traj-parse-gro-and-parse-pdb-modules" />  
+      </navPoint>
+      <navPoint id="navPoint85" playOrder="74">
+        <navLabel>
+          <text>atom_property, atom_radius and coefficients Modules</text>
+        </navLabel>
+        <content src="api.xhtml#atom-property-atom-radius-and-coefficients-modules" />  
+      </navPoint>
+      <navPoint id="navPoint86" playOrder="75">
+        <navLabel>
+          <text>prepare_apbs and apbs_runner Modules</text>
+        </navLabel>
+        <content src="api.xhtml#prepare-apbs-and-apbs-runner-modules" />  
+      </navPoint>
+      <navPoint id="navPoint87" playOrder="76">
+        <navLabel>
+          <text>utils Module</text>
+        </navLabel>
+        <content src="api.xhtml#utils-module" />  
+      </navPoint>
+      <navPoint id="navPoint88" playOrder="77">
+        <navLabel>
+          <text>Built-in Crates</text>
+        </navLabel>
+        <content src="api.xhtml#built-in-crates" />  
+      </navPoint>
+      <navPoint id="navPoint89" playOrder="78">
+        <navLabel>
+          <text>Key Data Structures</text>
+        </navLabel>
+        <content src="api.xhtml#key-data-structures" />  
+      </navPoint>
+      <navPoint id="navPoint90" playOrder="79">
+        <navLabel>
+          <text>Using s_mmpbsa as a Library</text>
+        </navLabel>
+        <content src="api.xhtml#using-s-mmpbsa-as-a-library" />  
+      </navPoint>
+      <navPoint id="navPoint91" playOrder="80">
+        <navLabel>
+          <text>Extending s_mmpbsa</text>
+        </navLabel>
+        <content src="api.xhtml#extending-s-mmpbsa" />  
+      </navPoint>
+      <navPoint id="navPoint92" playOrder="81">
+        <navLabel>
+          <text>Contribution Guidelines</text>
+        </navLabel>
+        <content src="api.xhtml#contribution-guidelines" />  
+      </navPoint>
+      <navPoint id="navPoint93" playOrder="82">
+        <navLabel>
+          <text>More Information</text>
+        </navLabel>
+        <content src="api.xhtml#more-information" />  
+      </navPoint>
+    </navPoint>
+    <navPoint id="navPoint94" playOrder="83">
+      <navLabel>
+        <text>Frequently Asked Questions</text>
       </navLabel>
       <content src="faq.xhtml" />  
-      <navPoint id="navPoint52" playOrder="46">
+      <navPoint id="navPoint95" playOrder="83">
         <navLabel>
-          <text>常见问题解答</text>
+          <text>Frequently Asked Questions</text>
         </navLabel>
         <content src="faq.xhtml" />  
       </navPoint>
-      <navPoint id="navPoint53" playOrder="47">
+      <navPoint id="navPoint96" playOrder="84">
         <navLabel>
-          <text>安装问题</text>
+          <text>Installation Issues</text>
         </navLabel>
-        <content src="faq.xhtml#id2" />  
+        <content src="faq.xhtml#installation-issues" />  
       </navPoint>
-      <navPoint id="navPoint54" playOrder="48">
+      <navPoint id="navPoint97" playOrder="85">
         <navLabel>
-          <text>使用问题</text>
+          <text>Usage Issues</text>
         </navLabel>
-        <content src="faq.xhtml#id3" />  
+        <content src="faq.xhtml#usage-issues" />  
       </navPoint>
-      <navPoint id="navPoint55" playOrder="49">
+      <navPoint id="navPoint98" playOrder="86">
         <navLabel>
-          <text>技术问题</text>
+          <text>Technical Issues</text>
         </navLabel>
-        <content src="faq.xhtml#id4" />  
+        <content src="faq.xhtml#technical-issues" />  
       </navPoint>
-      <navPoint id="navPoint56" playOrder="50">
+      <navPoint id="navPoint99" playOrder="87">
         <navLabel>
-          <text>结果分析问题</text>
+          <text>Result Analysis Issues</text>
         </navLabel>
-        <content src="faq.xhtml#id5" />  
+        <content src="faq.xhtml#result-analysis-issues" />  
       </navPoint>
-      <navPoint id="navPoint57" playOrder="51">
+      <navPoint id="navPoint100" playOrder="88">
         <navLabel>
-          <text>其他问题</text>
+          <text>Other Issues</text>
         </navLabel>
-        <content src="faq.xhtml#id6" />  
+        <content src="faq.xhtml#other-issues" />  
       </navPoint>
-      <navPoint id="navPoint58" playOrder="52">
+      <navPoint id="navPoint101" playOrder="89">
         <navLabel>
-          <text>更多信息</text>
+          <text>More Information</text>
         </navLabel>
-        <content src="faq.xhtml#id7" />  
+        <content src="faq.xhtml#more-information" />  
       </navPoint>
     </navPoint>
   </navMap>

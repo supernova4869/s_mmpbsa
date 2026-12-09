@@ -263,7 +263,7 @@ pub struct ProgramSet {
     pub gpu_precision: String,
     /// Use the optimized PB paths (parallel coefficient fill, GPU buffer
     /// reuse, cached prolongation weights).  Old config files predate this
-    /// switch and default it to on.
+    /// switch and default it to off.
     #[serde(default = "default_pb_fast_path")]
     pub pb_fast_path: bool,
     /// Draw the progress bars of the embedded trajectory tools.  Old config
@@ -285,7 +285,7 @@ fn default_gpu_precision() -> String {
 }
 
 fn default_pb_fast_path() -> bool {
-    true
+    false
 }
 
 fn default_show_progress() -> bool {
@@ -593,7 +593,7 @@ impl fmt::Display for PBASet {
             \n  gamma {:7}  # Surface tension (kJ/mol-A^2)\
             \n  \
             \n  press {:7}  # Pressure (kJ/mol-A^3)\
-            \n  bconc {:7}  # Solvent bulk density (A^3)\
+            \n  bconc {:7}  # SA offset (kJ/mol), added once per molecule to E_np = gamma*SASA + bconc\
             \n  sdens {:7}\
             \n  dpos  {:7}\
             \n  grid  {:7} {:5} {:5}\
@@ -725,14 +725,15 @@ mod tests {
         let back: ProgramSet = serde_yaml::from_str(legacy).unwrap();
         assert_eq!(back.use_gpu, true);
         assert_eq!(back.show_progress, true);
-        assert_eq!(back.pb_fast_path, true);
+        assert_eq!(back.pb_fast_path, false);
         let explicit: ProgramSet =
             serde_yaml::from_str(format!("{legacy}\nuse_gpu: true").as_str()).unwrap();
         assert_eq!(explicit.use_gpu, true);
     }
 
     /// pb_fast_path must deserialize from configs: old files default it to
-    /// on, and an explicit off value must survive the round trip.
+    /// off (like settings.ini), and an explicit on value must survive the
+    /// round trip.
     #[test]
     fn pb_fast_path_is_optional_in_configs() {
         let legacy = "sys_name: system\n\
@@ -744,7 +745,7 @@ mod tests {
                       ndx: index.ndx\n\
                       ala_scan_range: \"\"";
         let back: ProgramSet = serde_yaml::from_str(legacy).unwrap();
-        assert_eq!(back.pb_fast_path, true, "old configs default pb_fast_path on");
+        assert_eq!(back.pb_fast_path, false, "old configs default pb_fast_path off");
 
         let off: ProgramSet =
             serde_yaml::from_str(format!("{legacy}\npb_fast_path: false").as_str()).unwrap();

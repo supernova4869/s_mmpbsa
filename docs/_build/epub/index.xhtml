@@ -6,9 +6,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>欢迎使用 s_mmpbsa 文档</title>
+    <title>Welcome to s_mmpbsa Documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="_static/epub.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
     <link rel="stylesheet" type="text/css" href="_static/style.css" />
 
@@ -38,7 +39,7 @@
     
 <div class="header">
   <div class="headertitle">
-    欢迎使用 s_mmpbsa 文档
+    Welcome to s_mmpbsa Documentation
   </div>
 </div>
   </div>
@@ -50,127 +51,151 @@
 <div role="main" class="document" itemscope="" itemtype="http://schema.org/Article">
   <div itemprop="articleBody">
     
-  <section id="s-mmpbsa">
-<h1>欢迎使用 s_mmpbsa 文档</h1>
-<p><strong>s_mmpbsa</strong> 是一个用于计算生物分子结合自由能的高效工具，专门用于分析Gromacs轨迹，采用分子力学泊松-玻尔兹曼表面积（MM-PBSA）方法。</p>
+  <section id="welcome-to-s-mmpbsa-documentation">
+<h1>Welcome to s_mmpbsa Documentation</h1>
+<p><strong>s_mmpbsa</strong> is an efficient tool for calculating biomolecular binding free energy, specifically designed for analyzing Gromacs trajectories using the Molecular Mechanics Poisson-Boltzmann Surface Area (MM-PBSA) method.</p>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">内容概述</span></p>
+<p class="caption" role="heading"><span class="caption-text">Content Overview</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="introduction.xhtml">介绍</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#mm-pb-sa">MM-PBSA方法简介</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#s-mmpbsa">为什么选择s_mmpbsa？</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#id4">s_mmpbsa的基本工作流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#id5">应用场景</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#id6">理论创新点</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#id7">许可证信息</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#id8">引用s_mmpbsa</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.xhtml">Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#introduction-to-mm-pbsa-method">Introduction to MM-PBSA Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#why-choose-s-mmpbsa">Why Choose s_mmpbsa?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#s-mmpbsa-s-basic-workflow">s_mmpbsa’s Basic Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#application-scenarios">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#theoretical-innovations">Theoretical Innovations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#license-information">License Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.xhtml#citing-s-mmpbsa">Citing s_mmpbsa</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="installation.xhtml">安装</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#id2">系统要求</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#id3">软件依赖</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#id4">安装步骤</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#id5">验证安装</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#s-mmpbsa">配置s_mmpbsa</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#id16">常见安装问题</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#id17">获取帮助</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.xhtml">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#system-requirements">System Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#software-dependencies">Software Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#installation-methods">Installation Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#verifying-installation">Verifying Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#configuring-s-mmpbsa">Configuring s_mmpbsa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.xhtml#getting-help">Getting Help</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="quick_start.xhtml">快速入门</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#s-mmpbsa">启动s_mmpbsa</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#id2">基本工作流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#id3">加载输入文件</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#id4">设置轨迹参数</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#mm-pb-sa">设置MM-PBSA参数</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#id5">执行计算</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#id6">分析结果</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#id7">使用分析模式</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#id8">示例：计算蛋白质-配体结合能</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#id9">使用技巧</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#id10">常见问题解答</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.xhtml">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#starting-s-mmpbsa">Starting s_mmpbsa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#basic-workflow">Basic Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#loading-input-files">Loading Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#setting-trajectory-parameters">Setting Trajectory Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#setting-mm-pbsa-parameters">Setting MM-PBSA Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#executing-calculation">Executing Calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#analyzing-results">Analyzing Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#using-analysis-mode">Using Analysis Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#example-calculating-protein-ligand-binding-energy">Example: Calculating Protein-Ligand Binding Energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#usage-tips">Usage Tips</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.xhtml#frequently-asked-questions">Frequently Asked Questions</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="usage.xhtml">使用指南</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id2">命令行参数</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id3">交互式命令行界面</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id4">文件加载</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id5">轨迹参数设置</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#mm-pb-sa">MM-PBSA参数设置</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id6">执行计算</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id7">结果分析</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id8">使用分析模式</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id9">丙氨酸扫描</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id10">对接重打分</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id11">计算结果解读</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id12">注意事项</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#id13">更多信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.xhtml">Usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#command-line-options">Command Line Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#interactive-command-line-interface">Interactive Command Line Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#mm-pbsa-files">MM-PBSA Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#trajectory-parameters">Trajectory Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#mm-pbsa-parameters">MM-PBSA Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#executing-the-calculation">Executing the Calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#result-analysis">Result Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#analysis-mode">Analysis Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#alanine-scanning">Alanine Scanning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#batch-mode-with-a-config-file">Batch Mode with a Config File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#settings-ini">settings.ini</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#interpretation-of-calculation-results">Interpretation of Calculation Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.xhtml#more-information">More Information</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="faq.xhtml">常见问题解答</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#id2">安装问题</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#id3">使用问题</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#id4">技术问题</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#id5">结果分析问题</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#id6">其他问题</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#id7">更多信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.xhtml">API Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#project-structure">Project Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#main-modules">Main Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#main-module">main Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#menu-modules-fun-para-basic-fun-para-system-fun-para-mmpbsa">Menu Modules (fun_para_basic, fun_para_system, fun_para_mmpbsa)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#mmpbsa-module">mmpbsa Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#gpu-module">gpu Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#threads-module">threads Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#analysis-module">analysis Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#parameters-module">parameters Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#settings-module">settings Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#gmx-module">gmx Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#parse-tpr-module">parse_tpr Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#parse-ndx-module">parse_ndx Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#read-traj-parse-gro-and-parse-pdb-modules">read_traj, parse_gro and parse_pdb Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#atom-property-atom-radius-and-coefficients-modules">atom_property, atom_radius and coefficients Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#prepare-apbs-and-apbs-runner-modules">prepare_apbs and apbs_runner Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#utils-module">utils Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#built-in-crates">Built-in Crates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#key-data-structures">Key Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#using-s-mmpbsa-as-a-library">Using s_mmpbsa as a Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#extending-s-mmpbsa">Extending s_mmpbsa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#contribution-guidelines">Contribution Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.xhtml#more-information">More Information</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.xhtml">Frequently Asked Questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#installation-issues">Installation Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#usage-issues">Usage Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#technical-issues">Technical Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#result-analysis-issues">Result Analysis Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#other-issues">Other Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.xhtml#more-information">More Information</a></li>
 </ul>
 </li>
 </ul>
 </div>
-<section id="id1">
-<h2>简介</h2>
-<p><strong>s_mmpbsa</strong> 提供了一个便捷的界面（类似 <cite>Multiwfn</cite>）来计算Gromacs轨迹的结合自由能。相比于其他同类工具，它具有安装简便、运行高效、跨平台等优势，且支持多种高级功能，如电荷筛选效应和构象熵的计算。</p>
+<section id="introduction">
+<h2>Introduction</h2>
+<p><strong>s_mmpbsa</strong> provides a user-friendly interface (similar to <cite>Multiwfn</cite>) for calculating binding free energy from Gromacs trajectories. Compared to other similar tools, it offers advantages such as easy installation, efficient operation, cross-platform compatibility, and supports advanced features like charge screening effects and conformational entropy calculation.</p>
 </section>
-<section id="id2">
-<h2>主要功能</h2>
+<section id="main-features">
+<h2>Main Features</h2>
 <ul class="simple">
-<li><p><strong>MD模拟结合能计算</strong>：从分子动力学模拟结果计算生物分子间的结合自由能</p></li>
-<li><p><strong>分子对接结果重打分</strong>：为分子对接结果提供更准确的结合能预测</p></li>
-<li><p><strong>蛋白质-配体复合物丙氨酸扫描</strong>：分析蛋白质中关键残基对结合的贡献</p></li>
+<li><p><strong>MD Simulation Binding Energy Calculation</strong>: Calculate binding free energy between biomolecules from molecular dynamics simulation results</p></li>
+<li><p><strong>Molecular Docking Result Rescoring</strong>: Provide more accurate binding energy predictions for molecular docking results</p></li>
+<li><p><strong>Protein-Ligand Complex Alanine Scanning</strong>: Analyze the contribution of key residues in proteins to binding</p></li>
 </ul>
 </section>
-<section id="id3">
-<h2>特点</h2>
+<section id="features">
+<h2>Features</h2>
 <ul class="simple">
-<li><p>开源免费，遵循LGPL许可证</p></li>
-<li><p>环境依赖少，Linux系统仅需Gromacs程序，绘图功能需Python环境</p></li>
-<li><p>使用Rust语言开发，性能优异</p></li>
-<li><p>交互式操作，无需编写参数文件</p></li>
-<li><p>考虑电荷筛选效应，如文献 [J. Chem. Inf. Model. 2021, 61, 2454] 所述</p></li>
-<li><p>考虑构象熵，如文献 [J. Chem. Phys. 2017, 146, 124124] 所述</p></li>
-<li><p>可存储分析结果，便于进一步的可重复分析</p></li>
+<li><p>Open source and free, under the LGPL license</p></li>
+<li><p>Minimal environment dependencies: the Gromacs tools and the PB/SA solver are built into the executable, and the figures are drawn without any Python environment</p></li>
+<li><p>Developed in Rust language for excellent performance</p></li>
+<li><p>Interactive operation, no need to write parameter files; batch use with a config file is supported as well</p></li>
+<li><p>Optional GPU acceleration of the MM pairwise kernel and the PB multigrid solver, with automatic fallback to the CPU</p></li>
+<li><p>Considers charge screening effects, as described in literature [J. Chem. Inf. Model. 2021, 61, 2454]</p></li>
+<li><p>Considers conformational entropy, as described in literature [J. Chem. Phys. 2017, 146, 124124]</p></li>
+<li><p>Can store analysis results for further reproducible analysis</p></li>
 </ul>
 </section>
-<section id="id4">
-<h2>开始使用</h2>
-<p>请参考 <a class="reference internal" href="installation.xhtml"><span class="doc">安装</span></a> 章节安装s_mmpbsa，然后查看 <a class="reference internal" href="quick_start.xhtml"><span class="doc">快速入门</span></a> 章节了解基本使用流程。</p>
-<p>对于详细的使用说明，请参阅 <a class="reference internal" href="usage.xhtml"><span class="doc">使用指南</span></a> 章节，其中包含了各种功能的使用方法和实例。</p>
+<section id="getting-started">
+<h2>Getting Started</h2>
+<p>Please refer to the <a class="reference internal" href="installation.xhtml"><span class="doc">Installation</span></a> chapter to install s_mmpbsa, and then check the <a class="reference internal" href="quick_start.xhtml"><span class="doc">Quick Start</span></a> chapter to learn the basic usage workflow.</p>
+<p>For detailed usage instructions, please refer to the <a class="reference internal" href="usage.xhtml"><span class="doc">Usage</span></a> chapter, which contains usage methods and examples of various functions.</p>
 </section>
-<section id="id5">
-<h2>获取帮助</h2>
-<p>如果您在使用过程中遇到任何问题，或者有任何改进建议，请联系开发者或加入QQ群：</p>
+<section id="getting-help">
+<h2>Getting Help</h2>
+<p>If you encounter any problems during use or have any suggestions for improvement, please contact the developer or join the QQ group:</p>
 <ul class="simple">
-<li><p><strong>开发者</strong>：张嘉兴博士 (<a class="reference external" href="mailto:zhangjiaxing7137&#37;&#52;&#48;tju&#46;edu&#46;cn">zhangjiaxing7137<span>&#64;</span>tju<span>&#46;</span>edu<span>&#46;</span>cn</a>, 天津大学)</p></li>
-<li><p><strong>QQ群</strong>：864191465</p></li>
+<li><p><strong>Developer</strong>: Dr. Jiaxing Zhang (<a class="reference external" href="mailto:zhangjiaxing7137&#37;&#52;&#48;tju&#46;edu&#46;cn">zhangjiaxing7137<span>&#64;</span>tju<span>&#46;</span>edu<span>&#46;</span>cn</a>, Tianjin University)</p></li>
+<li><p><strong>QQ Group</strong>: 864191465</p></li>
 </ul>
 </section>
-<section id="id6">
-<h2>引用</h2>
-<p>如果您在研究工作中使用了s_mmpbsa，请按照以下格式引用：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Jiaxing Zhang, s_mmpbsa, Version [your version], https://github.com/supernova4869/s_mmpbsa (accessed on yy-mm-dd)
+<section id="citation">
+<h2>Citation</h2>
+<p>The introduction paper of s_mmpbsa has been published. If you use s_mmpbsa in your research work, please cite it as follows:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Zhang, J.; Gu, T.; Li, C.; Qi, W. s_mmpbsa: A Lite and Cross-Platform MM-PBSA Program. Molecules 2026, 31, 1683. https://doi.org/10.3390/molecules31101683
 </pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">备注</p>
-<p>当s_mmpbsa的详细论文发表后，请引用相应的论文而非此处的网页。</p>
-</div>
 </section>
-<section id="id7">
-<h2>索引与表格</h2>
+<section id="index-and-tables">
+<h2>Index and Tables</h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="genindex.xhtml"><span class="std std-ref">索引</span></a></p></li>
-<li><p><a class="reference internal" href="py-modindex.xhtml"><span class="std std-ref">模块索引</span></a></p></li>
-<li><p><a class="reference internal" href="search.xhtml"><span class="std std-ref">搜索页面</span></a></p></li>
+<li><p><a class="reference internal" href="genindex.xhtml"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.xhtml"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.xhtml"><span class="std std-ref">Search Page</span></a></p></li>
 </ul>
 </section>
 </section>
@@ -188,7 +213,7 @@
 <footer>
   <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
     
-    <a href="introduction.xhtml" class="btn btn-neutral float-right" title="介绍">下一章 <span class="fa fa-arrow-right"></span></a>
+    <a href="introduction.xhtml" class="btn btn-neutral float-right" title="Introduction">下一章 <span class="fa fa-arrow-right"></span></a>
     
     
   </div>
@@ -200,10 +225,10 @@
         &copy; Copyright 2025, Supernova.
     </p>
   </div>
-  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 8.1.3 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
+  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 9.2.0 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
   <!-- 添加额外的页脚内容 -->
   <div class="extrafooter">
-    <p>如有任何问题或建议，请在 <a href="https://github.com/your_username/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
+    <p>如有任何问题或建议，请在 <a href="https://github.com/supernova4869/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
   </div>
   
 </footer>

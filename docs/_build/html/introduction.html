@@ -7,24 +7,27 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Introduction &mdash; s_mmpbsa 1.0.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+  <title>Introduction &mdash; s_mmpbsa 1.4.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/style.css?v=83ec55bd" />
+      <link rel="stylesheet" type="text/css" href="_static/style.css?v=f4995474" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=855fc74a"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=b04ae7d5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=31b82060"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="installation.html" />
+    <link rel="prev" title="Welcome to s_mmpbsa Documentation" href="index.html" />
 
 <script type="text/javascript">
   // 添加页面加载完成后的操作
@@ -59,14 +62,20 @@
   <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"> 版本</span>
-      v: 1.0
+      v: 1.4.2
       <span class="fa fa-caret-down"></span>
     </span>
     <div class="rst-other-versions">
+      
       <dl>
         <dt>版本</dt>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/stable/">稳定版</a></dd>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">开发版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/stable/">稳定版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/latest/">开发版</a></dd>
+      </dl>
+      <dl>
+        <dt>语言</dt>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">中文</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/latest/">English</a></dd>
       </dl>
     </div>
   </div>
@@ -74,29 +83,117 @@
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Content Overview</span></p>
-<ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction-to-mm-pbsa-method">Introduction to MM-PBSA Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#why-choose-s-mmpbsa">Why Choose s_mmpbsa?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#s-mmpbsa-s-basic-workflow">s_mmpbsa’s Basic Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#application-scenarios">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#theoretical-innovations">Theoretical Innovations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#license-information">License Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#citing-s-mmpbsa">Citing s_mmpbsa</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#system-requirements">System Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#operating-system">Operating System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#hardware-requirements">Hardware Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#software-dependencies">Software Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-methods">Installation Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#windows-system">Windows System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#linux-system">Linux System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#verifying-installation">Verifying Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#configuring-s-mmpbsa">Configuring s_mmpbsa</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#configuration-file-location">Configuration File Location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#main-configuration-parameters">Main Configuration Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#frequently-asked-questions">Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#gromacs-not-found">Gromacs Not Found</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#apbs-related-errors">APBS Related Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#plotting-related-errors">Plotting Related Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#performance-issues">Performance Issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#getting-help">Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#starting-s-mmpbsa">Starting s_mmpbsa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#basic-workflow">Basic Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#loading-input-files">Loading Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#setting-trajectory-parameters">Setting Trajectory Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#setting-mm-pbsa-parameters">Setting MM-PBSA Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#executing-calculation">Executing Calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#analyzing-results">Analyzing Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#using-analysis-mode">Using Analysis Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#example-calculating-protein-ligand-binding-energy">Example: Calculating Protein-Ligand Binding Energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#usage-tips">Usage Tips</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#frequently-asked-questions">Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-handle-large-systems">How to handle large systems?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-improve-calculation-accuracy">How to improve calculation accuracy?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-interpret-calculation-results">How to interpret calculation results?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#command-line-options">Command Line Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#interactive-command-line-interface">Interactive Command Line Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#mm-pbsa-files">MM-PBSA Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#trajectory-parameters">Trajectory Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#mm-pbsa-parameters">MM-PBSA Parameters</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage.html#pb-and-sa-parameters">PB and SA parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#executing-the-calculation">Executing the Calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#result-analysis">Result Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#analysis-mode">Analysis Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#alanine-scanning">Alanine Scanning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#batch-mode-with-a-config-file">Batch Mode with a Config File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#settings-ini">settings.ini</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#interpretation-of-calculation-results">Interpretation of Calculation Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#more-information">More Information</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API Documentation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#project-structure">Project Structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#main-modules">Main Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#main-module">main Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#menu-modules-fun-para-basic-fun-para-system-fun-para-mmpbsa">Menu Modules (fun_para_basic, fun_para_system, fun_para_mmpbsa)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#mmpbsa-module">mmpbsa Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#gpu-module">gpu Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#threads-module">threads Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#analysis-module">analysis Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#parameters-module">parameters Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#settings-module">settings Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#gmx-module">gmx Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#parse-tpr-module">parse_tpr Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#parse-ndx-module">parse_ndx Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#parse-xtc-module">parse_xtc Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#pdb-module">pdb Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#pbsa-module">pbsa Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#mm-module">mm Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#read-traj-parse-gro-and-parse-pdb-modules">read_traj, parse_gro and parse_pdb Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#atom-property-atom-radius-and-coefficients-modules">atom_property, atom_radius and coefficients Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#prepare-apbs-and-apbs-runner-modules">prepare_apbs and apbs_runner Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#utils-module">utils Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#settings-module">settings Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#key-data-structures">Key Data Structures</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api.html#smresult-structure">SMResult Structure</a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#built-in-crates">Built-in Crates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#key-data-structures">Key Data Structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#using-s-mmpbsa-as-a-library">Using s_mmpbsa as a Library</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#extending-s-mmpbsa">Extending s_mmpbsa</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#contribution-guidelines">Contribution Guidelines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#more-information">More Information</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently Asked Questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#installation-issues">Installation Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#usage-issues">Usage Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#technical-issues">Technical Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#result-analysis-issues">Result Analysis Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#other-issues">Other Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#more-information">More Information</a></li>
 </ul>
 </li>
 </ul>
@@ -117,8 +214,8 @@
   <section id="introduction">
 <h1>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h1>
 <p>This document introduces the background, principles and basic concepts of s_mmpbsa to help users understand the working principle and application scenarios of this tool.</p>
-<section id="introduction-to-mm-pb-sa-method">
-<h2>Introduction to MM-PBSA Method<a class="headerlink" href="#introduction-to-mm-pb-sa-method" title="Link to this heading"></a></h2>
+<section id="introduction-to-mm-pbsa-method">
+<h2>Introduction to MM-PBSA Method<a class="headerlink" href="#introduction-to-mm-pbsa-method" title="Link to this heading"></a></h2>
 <p><strong>MM-PBSA</strong> (Molecular Mechanics/Poisson-Boltzmann Surface Area) is a widely used method for calculating binding free energy of biomolecules. This method combines molecular mechanics (MM) and continuum solvent model (PB-SA), which can quickly and accurately predict the interaction strength between biomolecules.</p>
 <p>The basic principle of the MM-PBSA method is to evaluate the binding strength between molecules by calculating the free energy change before and after binding. Specifically, the binding free energy (ΔG) can be expressed as:</p>
 <div class="math notranslate nohighlight">
@@ -129,7 +226,7 @@
 <ul class="simple">
 <li><p><strong>E_{MM}</strong>: Molecular mechanics energy, including bond energy, angle energy, dihedral energy, van der Waals energy and electrostatic energy</p></li>
 <li><p><strong>G_{solv}</strong>: Solvation free energy, including polar solvation energy (calculated via Poisson-Boltzmann equation) and non-polar solvation energy (calculated via surface area)</p></li>
-<li><p><strong>TΔS</strong>: Entropy contribution term, usually calculated via normal mode analysis</p></li>
+<li><p><strong>TΔS</strong>: Entropy contribution term, usually calculated via normal mode analysis; s_mmpbsa calculates it with the interaction entropy (IE) method</p></li>
 </ul>
 </section>
 <section id="why-choose-s-mmpbsa">
@@ -154,11 +251,11 @@
 <h2>s_mmpbsa’s Basic Workflow<a class="headerlink" href="#s-mmpbsa-s-basic-workflow" title="Link to this heading"></a></h2>
 <p>s_mmpbsa’s workflow mainly includes the following steps:</p>
 <ol class="arabic simple">
-<li><p><strong>Input processing</strong>: Read Gromacs tpr, xtc and ndx files</p></li>
-<li><p><strong>Trajectory processing</strong>: Process molecular dynamics trajectories, including extracting coordinates and handling periodic boundary conditions</p></li>
-<li><p><strong>MM calculation</strong>: Calculate molecular mechanics energy (bond energy, van der Waals energy, electrostatic energy, etc.)</p></li>
+<li><p><strong>Input processing</strong>: Read Gromacs tpr, xtc and ndx files (a gro or pdb structure can be used instead of a trajectory)</p></li>
+<li><p><strong>Trajectory processing</strong>: Process molecular dynamics trajectories, including extracting the receptor-ligand complex, handling periodic boundary conditions and removing the overall rotation and translation</p></li>
+<li><p><strong>MM calculation</strong>: Calculate the molecular mechanics interaction energy between the receptor and the ligand (van der Waals energy and electrostatic energy)</p></li>
 <li><p><strong>PB-SA calculation</strong>: Calculate solvation free energy (polar and non-polar)</p></li>
-<li><p><strong>Entropy calculation</strong>: Calculate conformational entropy contribution (optional)</p></li>
+<li><p><strong>Entropy calculation</strong>: Calculate the entropy contribution with the interaction entropy method (optional)</p></li>
 <li><p><strong>Result analysis</strong>: Generate binding free energy reports and visualization results</p></li>
 </ol>
 </section>
@@ -179,7 +276,7 @@
 <ol class="arabic simple">
 <li><p><strong>Charge screening effect</strong>: Considered the charge screening effect in biomolecular environments, improving the accuracy of polar interaction calculations (Reference: J. Chem. Inf. Model. 2021, 61, 2454)</p></li>
 <li><p><strong>Conformational entropy calculation</strong>: Implemented an efficient conformational entropy calculation method, providing more comprehensive thermodynamic information for binding free energy prediction (Reference: J. Chem. Phys. 2017, 146, 124124)</p></li>
-<li><p><strong>Parallel computing optimization</strong>: Through the parallel features of the Rust language, significantly improved computing efficiency, especially for large biomolecular systems</p></li>
+<li><p><strong>Parallel computing optimization</strong>: Through the parallel features of the Rust language, significantly improved computing efficiency, especially for large biomolecular systems; the MM pairwise kernel and the PB multigrid solver can additionally run on the GPU</p></li>
 <li><p><strong>Result visualization</strong>: Provided rich result analysis and visualization functions, facilitating users to understand and interpret calculation results</p></li>
 </ol>
 </section>
@@ -189,11 +286,10 @@
 </section>
 <section id="citing-s-mmpbsa">
 <h2>Citing s_mmpbsa<a class="headerlink" href="#citing-s-mmpbsa" title="Link to this heading"></a></h2>
-<p>If you use s_mmpbsa in your research work, please cite it in the following format:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Jiaxing Zhang, s_mmpbsa, Version [your version], https://github.com/supernova4869/s_mmpbsa (accessed on yy-mm-dd)
+<p>The introduction paper of s_mmpbsa has been published. If you use s_mmpbsa in your research work, please cite it as follows:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Zhang, J.; Gu, T.; Li, C.; Qi, W. s_mmpbsa: A Lite and Cross-Platform MM-PBSA Program. Molecules 2026, 31, 1683. https://doi.org/10.3390/molecules31101683
 </pre></div>
 </div>
-<p>We are preparing a detailed academic paper on s_mmpbsa, and please cite the corresponding paper after its publication.</p>
 </section>
 </section>
 
@@ -217,6 +313,10 @@
 <footer>
   <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
     
+    <a href="installation.html" class="btn btn-neutral float-right" title="Installation">下一章 <span class="fa fa-arrow-right"></span></a>
+    
+    
+    <a href="index.html" class="btn btn-neutral float-left" title="Welcome to s_mmpbsa Documentation"><span class="fa fa-arrow-left"></span> 上一章</a>
     
   </div>
 
@@ -227,10 +327,10 @@
         &copy; Copyright 2025, Supernova.
     </p>
   </div>
-  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 8.1.3 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
+  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 9.2.0 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
   <!-- 添加额外的页脚内容 -->
   <div class="extrafooter">
-    <p>如有任何问题或建议，请在 <a href="https://github.com/your_username/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
+    <p>如有任何问题或建议，请在 <a href="https://github.com/supernova4869/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
   </div>
   
 </footer>

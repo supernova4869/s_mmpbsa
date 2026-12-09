@@ -79,9 +79,12 @@ pub fn fun_mmpbsa_calculations(time_list: &Vec<f64>, time_list_ie: &Vec<f64>, co
         apbs_pmgc::gpu_mg::warm_up();
     };
 
-    let result_wt = calculate_mmpbsa(time_list, time_list_ie, coordinates_ie, aps, &temp_dir, 
+    // Every calculation runs in the pool of the current kernel number (menu
+    // option -4), so a change made before this point takes effect here.
+    println!("Parallel kernels of the calculation: {}.", settings.n_kernels);
+    let result_wt = crate::threads::install(settings.n_kernels, || calculate_mmpbsa(time_list, time_list_ie, coordinates_ie, aps, &temp_dir, 
         &ndx_rec, &ndx_lig, residues, temperature, sys_name, "", 
-        use_parallel, use_mm_gpu, pbe_set, pba_set, settings, &ctx);
+        use_parallel, use_mm_gpu, pbe_set, pba_set, settings, &ctx));
 
     let mut result_ala_scan: Vec<SMResult> = vec![result_wt];
     if ala_list.len() > 0 {
@@ -107,9 +110,9 @@ pub fn fun_mmpbsa_calculations(time_list: &Vec<f64>, time_list_ie: &Vec<f64>, co
             let mutation = format!("-{}{}A", mutation, asr.nr);
             let sys_name = format!("{}{}", sys_name, mutation);
             println!("Running MM-PBSA calculations for {}...", sys_name.cyan());
-            let result_as = calculate_mmpbsa(time_list, time_list_ie, &new_coordinates_ie,
+            let result_as = crate::threads::install(settings.n_kernels, || calculate_mmpbsa(time_list, time_list_ie, &new_coordinates_ie,
                 &new_aps, &temp_dir, &new_ndx_rec, &new_ndx_lig, &new_residues, temperature,
-                &sys_name, &mutation, use_parallel, use_mm_gpu, pbe_set, pba_set, settings, &ctx);
+                &sys_name, &mutation, use_parallel, use_mm_gpu, pbe_set, pba_set, settings, &ctx));
             result_ala_scan.push(result_as);
         }
     };

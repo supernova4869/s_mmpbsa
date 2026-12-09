@@ -7,18 +7,19 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Usage &mdash; s_mmpbsa 1.0.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+  <title>Usage &mdash; s_mmpbsa 1.4.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/style.css?v=83ec55bd" />
+      <link rel="stylesheet" type="text/css" href="_static/style.css?v=f4995474" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=855fc74a"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=b04ae7d5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=31b82060"></script>
     <script src="_static/js/theme.js"></script>
@@ -60,14 +61,20 @@
   <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"> 版本</span>
-      v: 1.0
+      v: 1.4.2
       <span class="fa fa-caret-down"></span>
     </span>
     <div class="rst-other-versions">
+      
       <dl>
         <dt>版本</dt>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/stable/">稳定版</a></dd>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">开发版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/stable/">稳定版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/latest/">开发版</a></dd>
+      </dl>
+      <dl>
+        <dt>语言</dt>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">中文</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/latest/">English</a></dd>
       </dl>
     </div>
   </div>
@@ -77,7 +84,7 @@
               <p class="caption" role="heading"><span class="caption-text">Content Overview</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#introduction-to-mm-pb-sa-method">Introduction to MM-PBSA Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#introduction-to-mm-pbsa-method">Introduction to MM-PBSA Method</a></li>
 <li class="toctree-l2"><a class="reference internal" href="introduction.html#why-choose-s-mmpbsa">Why Choose s_mmpbsa?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="introduction.html#s-mmpbsa-s-basic-workflow">s_mmpbsa’s Basic Workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="introduction.html#application-scenarios">Application Scenarios</a></li>
@@ -87,12 +94,30 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#system-requirements">System Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#system-requirements">System Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#operating-system">Operating System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#hardware-requirements">Hardware Requirements</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#software-dependencies">Software Dependencies</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-methods">Installation Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-methods">Installation Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#windows-system">Windows System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#linux-system">Linux System</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#verifying-installation">Verifying Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#configuring-s-mmpbsa">Configuring s_mmpbsa</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#configuring-s-mmpbsa">Configuring s_mmpbsa</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#configuration-file-location">Configuration File Location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#main-configuration-parameters">Main Configuration Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#frequently-asked-questions">Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#gromacs-not-found">Gromacs Not Found</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#apbs-related-errors">APBS Related Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#plotting-related-errors">Plotting Related Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#performance-issues">Performance Issues</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#getting-help">Getting Help</a></li>
 </ul>
 </li>
@@ -101,29 +126,35 @@
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#basic-workflow">Basic Workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#loading-input-files">Loading Input Files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#setting-trajectory-parameters">Setting Trajectory Parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.html#setting-mm-pb-sa-parameters">Setting MM-PBSA Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#setting-mm-pbsa-parameters">Setting MM-PBSA Parameters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#executing-calculation">Executing Calculation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#analyzing-results">Analyzing Results</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#using-analysis-mode">Using Analysis Mode</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#example-calculating-protein-ligand-binding-energy">Example: Calculating Protein-Ligand Binding Energy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#usage-tips">Usage Tips</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.html#frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#frequently-asked-questions">Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-handle-large-systems">How to handle large systems?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-improve-calculation-accuracy">How to improve calculation accuracy?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-interpret-calculation-results">How to interpret calculation results?</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#command-line-parameters">Command Line Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#command-line-options">Command Line Options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#interactive-command-line-interface">Interactive Command Line Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#file-loading">File Loading</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#trajectory-parameter-setting">Trajectory Parameter Setting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#mm-pb-sa-parameter-setting">MM-PBSA Parameter Setting</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#pb-parameter-setting">PB Parameter Setting</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#sa-parameter-setting">SA Parameter Setting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mm-pbsa-files">MM-PBSA Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#trajectory-parameters">Trajectory Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mm-pbsa-parameters">MM-PBSA Parameters</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pb-and-sa-parameters">PB and SA parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#executing-calculation">Executing Calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#executing-the-calculation">Executing the Calculation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#result-analysis">Result Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#using-analysis-mode">Using Analysis Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#analysis-mode">Analysis Mode</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#alanine-scanning">Alanine Scanning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#batch-mode-with-a-config-file">Batch Mode with a Config File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#settings-ini">settings.ini</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#interpretation-of-calculation-results">Interpretation of Calculation Results</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#notes">Notes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#more-information">More Information</a></li>
@@ -133,20 +164,22 @@
 <li class="toctree-l2"><a class="reference internal" href="api.html#project-structure">Project Structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#main-modules">Main Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#main-module">main Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#menu-modules-fun-para-basic-fun-para-system-fun-para-mmpbsa">Menu Modules (fun_para_basic, fun_para_system, fun_para_mmpbsa)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#mmpbsa-module">mmpbsa Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#gpu-module">gpu Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#threads-module">threads Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#analysis-module">analysis Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#parameters-module">parameters Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#settings-module">settings Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#gmx-module">gmx Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#parse-tpr-module">parse_tpr Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#parse-ndx-module">parse_ndx Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#parse-xtc-module">parse_xtc Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#pdb-module">pdb Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#pbsa-module">pbsa Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#mm-module">mm Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#read-traj-parse-gro-and-parse-pdb-modules">read_traj, parse_gro and parse_pdb Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#atom-property-atom-radius-and-coefficients-modules">atom_property, atom_radius and coefficients Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#prepare-apbs-and-apbs-runner-modules">prepare_apbs and apbs_runner Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#utils-module">utils Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#settings-module">settings Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#key-data-structures">Key Data Structures</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api.html#smresult-structure">SMResult Structure</a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#built-in-crates">Built-in Crates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#key-data-structures">Key Data Structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#using-s-mmpbsa-as-a-library">Using s_mmpbsa as a Library</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#extending-s-mmpbsa">Extending s_mmpbsa</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#contribution-guidelines">Contribution Guidelines</a></li>
@@ -179,318 +212,432 @@
     
   <section id="usage">
 <h1>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h1>
-<p>This document details the various functions and usage methods of s_mmpbsa to help you deeply understand and fully utilize this tool for binding free energy calculations.</p>
-<section id="command-line-parameters">
-<h2>Command Line Parameters<a class="headerlink" href="#command-line-parameters" title="Link to this heading"></a></h2>
-<p>s_mmpbsa supports the following command line parameters:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Basic usage</span>
-s_mmpbsa<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span><span class="o">[</span>tpr<span class="w"> </span>file<span class="o">]</span>
+<p>This document details the functions and usage methods of s_mmpbsa, to help you make full use of this tool for binding free energy calculations.</p>
+<section id="command-line-options">
+<h2>Command Line Options<a class="headerlink" href="#command-line-options" title="Link to this heading"></a></h2>
+<p>The options printed by <code class="docutils literal notranslate"><span class="pre">s_mmpbsa</span> <span class="pre">-h</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: s_mmpbsa [OPTIONS]
 
-<span class="c1"># Options</span>
---version<span class="w">   </span>Display<span class="w"> </span>version<span class="w"> </span>information
+Options:
+  -f &lt;md.xtc&gt;                   input xtc file path
+  -s &lt;md.tpr&gt;                   input tpr file path
+  -n &lt;index.ndx&gt;                input ndx file path
+  -a, --analyze &lt;ANALYZE&gt;       enter analysis mode
+  -c, --config [&lt;config.yaml&gt;]  assign config file path
+  -v, --version                 show version info
+  -h, --help                    Print help
 </pre></div>
 </div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-s</span></code>: the run input (tpr) file. There is no positional argument: pass it with <code class="docutils literal notranslate"><span class="pre">-s</span></code>. When <code class="docutils literal notranslate"><span class="pre">-s</span></code> is omitted, s_mmpbsa asks for the tpr path first (enter <code class="docutils literal notranslate"><span class="pre">o</span></code> to load the last-opened file).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-f</span></code>: the trajectory file (<code class="docutils literal notranslate"><span class="pre">xtc</span></code>, <code class="docutils literal notranslate"><span class="pre">trr</span></code>, or a single structure as <code class="docutils literal notranslate"><span class="pre">gro</span></code>/<code class="docutils literal notranslate"><span class="pre">pdb</span></code>), and <code class="docutils literal notranslate"><span class="pre">-n</span></code>: the index file. Both are optional and can also be assigned in the first interactive menu.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-a</span></code>: the saved result file of a finished calculation (<code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;.sm</span></code>) to analyze; see <a class="reference internal" href="#analysis-mode"><span class="std std-ref">Analysis Mode</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-c</span></code> without a value writes a commented template <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> to the current directory and exits. <code class="docutils literal notranslate"><span class="pre">-c</span> <span class="pre">config.yaml</span></code> runs the whole calculation without the interactive menus (see <a class="reference internal" href="#config-file"><span class="std std-ref">Batch Mode with a Config File</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-v</span></code> (or <code class="docutils literal notranslate"><span class="pre">--version</span></code>) prints the banner with the version number and exits.</p></li>
+</ul>
 </section>
 <section id="interactive-command-line-interface">
 <h2>Interactive Command Line Interface<a class="headerlink" href="#interactive-command-line-interface" title="Link to this heading"></a></h2>
-<p>s_mmpbsa’s interactive command line interface is divided into the following main parts:</p>
+<p>s_mmpbsa’s interactive interface consists of four stages:</p>
 <ol class="arabic simple">
-<li><p><strong>File loading</strong>: Load tpr, xtc and ndx files</p></li>
-<li><p><strong>Trajectory parameter setting</strong>: Set receptor, ligand groups, time interval, etc.</p></li>
-<li><p><strong>MM-PBSA parameter setting</strong>: Set various parameters related to calculation</p></li>
-<li><p><strong>Calculation execution</strong>: Execute MM-PBSA calculation</p></li>
-<li><p><strong>Result analysis</strong>: Analyze and visualize calculation results</p></li>
+<li><p><strong>MM-PBSA Files</strong>: load the run input, trajectory and index files</p></li>
+<li><p><strong>Trajectory Parameters</strong>: select the receptor and ligand groups, the time range and the interval</p></li>
+<li><p><strong>MM-PBSA Parameters</strong>: set the parameters of the calculation</p></li>
+<li><p><strong>MM-PBSA analysis</strong>: analyze and visualize the results</p></li>
 </ol>
-<p>The operation methods and parameter settings of each part are described in detail below.</p>
+<p>Entering <code class="docutils literal notranslate"><span class="pre">-10</span></code> at a menu goes back one step (<code class="docutils literal notranslate"><span class="pre">-10</span></code> at the MM-PBSA Files menu exits the program). Menu selections may carry <code class="docutils literal notranslate"><span class="pre">#</span></code> comments.</p>
 </section>
-<section id="file-loading">
-<h2>File Loading<a class="headerlink" href="#file-loading" title="Link to this heading"></a></h2>
-<p>After starting s_mmpbsa, you first need to load the necessary input files:</p>
+<section id="mm-pbsa-files">
+<h2>MM-PBSA Files<a class="headerlink" href="#mm-pbsa-files" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-10 Exit program
+ -5 Toggle whether to enable GPU calculations
+ -4 Set number of parallel kernels
+ -3 Toggle whether to do PBSA calculations
+ -2 Toggle whether to do MM calculations
+ -1 Toggle whether to use debug mode
+  0 Go to next step
+  1 Assign trajectory file (xtc, trr, pdb, gro)
+  2 Assign index file (ndx)
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p><strong>Assign trajectory file</strong> (option 1): the default is <code class="docutils literal notranslate"><span class="pre">?md.xtc</span></code>, where <code class="docutils literal notranslate"><span class="pre">?</span></code> means the same directory as the tpr file. A trajectory (<code class="docutils literal notranslate"><span class="pre">xtc</span></code>, <code class="docutils literal notranslate"><span class="pre">trr</span></code>) is processed in the next step; a <code class="docutils literal notranslate"><span class="pre">gro</span></code> or <code class="docutils literal notranslate"><span class="pre">pdb</span></code> file is used as it is, as a single structure (for a <code class="docutils literal notranslate"><span class="pre">pdb</span></code> file with several models, each model is one frame), e.g. to rescore a docking pose. No time range, interval or PBC fixing applies to such a single-structure input.</p></li>
+<li><p><strong>Assign index file</strong> (option 2): the default is <code class="docutils literal notranslate"><span class="pre">?index.ndx</span></code>. If the file does not exist, the default index groups are generated from the tpr file.</p></li>
+<li><p><strong>Go to next step</strong> (option 0): available once both files are assigned.</p></li>
+<li><p>The toggles start from the values in <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> (<code class="docutils literal notranslate"><span class="pre">use_gpu</span></code>, <code class="docutils literal notranslate"><span class="pre">n_kernels</span></code>, <code class="docutils literal notranslate"><span class="pre">mm</span></code>/<code class="docutils literal notranslate"><span class="pre">pbsa</span></code>, <code class="docutils literal notranslate"><span class="pre">debug_mode</span></code>). A kernel number set with option <code class="docutils literal notranslate"><span class="pre">-4</span></code> is used by the calculation that follows.</p></li>
+</ol>
+</section>
+<section id="trajectory-parameters">
+<h2>Trajectory Parameters<a class="headerlink" href="#trajectory-parameters" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-10 Return
+ -1 Toggle whether to fix PBC conditions
+  0 Go to next step
+  1 Select receptor group
+  2 Select ligand group
+  3 Set start time to analyze
+  4 Set end time to analyze
+  5 Set time interval
+  6 Set IE sampling rate multiple
+</pre></div>
+</div>
+<ol class="arabic">
+<li><p><strong>Select receptor group</strong> (option 1) and <strong>select ligand group</strong> (option 2): the groups are listed with their numbers, input one number. Pressing Enter at the ligand group selects no ligand, and the calculation becomes a solvation energy calculation of the receptor alone (the menu then shows “solvation only”).</p></li>
+<li><p><strong>Set start time / end time / time interval</strong> (options 3, 4 and 5), all in ns: the start time defaults to 0, the end time defaults to the end of the trajectory (press Enter), and the interval defaults to 1 ns, i.e. one frame is analyzed every 1 ns.</p></li>
+<li><p><strong>Set IE sampling rate multiple</strong> (option 6) is only shown when the interaction entropy method is on: the frames used by the entropy calculation are sampled every “interval / multiple” (default 10, e.g. every 0.1 ns for an interval of 1 ns).</p></li>
+<li><p><strong>Toggle whether to fix PBC conditions</strong> (option -1): when on, the extracted trajectory is assembled and centered with <code class="docutils literal notranslate"><span class="pre">-pbc</span> <span class="pre">cluster</span> <span class="pre">-center</span></code>; when off, only whole molecules are restored (<code class="docutils literal notranslate"><span class="pre">-pbc</span> <span class="pre">whole</span></code>). The result is then fitted (rot+trans) to remove the overall rotation and translation.</p></li>
+<li><p><strong>Go to next step</strong> (option 0) processes the trajectory and writes the intermediate files:</p>
 <ul class="simple">
-<li><p><strong>tpr file</strong>: Gromacs topology parameter file, containing system topology information and atomic parameters</p></li>
-<li><p><strong>xtc file</strong>: Gromacs trajectory file, containing system coordinate information</p></li>
-<li><p><strong>ndx file</strong>: Gromacs index file, containing system grouping information</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.MMPBSA_&lt;traj&gt;_pbc.xtc</span></code> (PBC fixing on) or <code class="docutils literal notranslate"><span class="pre">.MMPBSA_&lt;traj&gt;_whole.xtc</span></code> (off): the extracted receptor-ligand complex</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.MMPBSA_&lt;tpr&gt;.tpr</span></code> and <code class="docutils literal notranslate"><span class="pre">.MMPBSA_&lt;index&gt;.ndx</span></code>: run input file and index of the extracted complex</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.MMPBSA_&lt;traj&gt;.xtc</span></code>: the trajectory the calculation runs on</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.MMPBSA_&lt;traj&gt;_struct.gro</span></code>: its initial structure</p></li>
 </ul>
-<p>Example operations for loading files:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Input tpr file path (can be absolute or relative path)</span>
-md.tpr
-
-<span class="c1"># Choose to load xtc file</span>
-<span class="m">1</span>
-md_centered.xtc<span class="w">  </span><span class="c1"># Input xtc file path, press Enter to use default md.xtc</span>
-
-<span class="c1"># Choose to load ndx file</span>
-<span class="m">2</span>
-index.ndx<span class="w">  </span><span class="c1"># Input ndx file path, press Enter to use default index.ndx</span>
-
-<span class="c1"># Proceed to next step</span>
-<span class="m">0</span>
+<p>s_mmpbsa prints the hint <code class="docutils literal notranslate"><span class="pre">vmd</span> <span class="pre">.MMPBSA_&lt;traj&gt;_struct.gro</span> <span class="pre">.MMPBSA_&lt;traj&gt;.xtc</span></code>: the processed trajectory may deviate from reality, so check it with a visualization program such as VMD before trusting the results.</p>
+</li>
+</ol>
+</section>
+<section id="mm-pbsa-parameters">
+<h2>MM-PBSA Parameters<a class="headerlink" href="#mm-pbsa-parameters" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-10 Return
+ -4 Output PBSA parameters
+ -3 Output LJ parameters
+ -2 Output initial structure (in tpr)
+ -1 Output atomic properties
+  0 Start MM-PBSA calculation
+  1 Whether use electric screening method
+  2 Whether use interaction entropy method
+  3 Select residues list for alanine scanning
+  4 Select atom radius type
+  5 Input atom distance cutoff for MM calculation (A)
+  6 Input coarse grid expand factor (cfac)
+  7 Input fine grid expand amount (fadd)
+  8 Input fine mesh spacing (df)
+  9 Load a PB parameter preset
+ 10 Prepare PB parameters for APBS
+ 11 Prepare SA parameters for APBS
 </pre></div>
 </div>
+<ol class="arabic simple">
+<li><p><strong>Electric screening method</strong> (option 1, on by default): the electrostatic term is screened by the Debye-Hückel factor of the mobile ions (J. Chem. Inf. Model. 2021, 61, 2454).</p></li>
+<li><p><strong>Interaction entropy method</strong> (option 2, on by default): calculates the entropy term -TΔS with the interaction entropy (IE) method (J. Chem. Phys. 2017, 146, 124124). Turning it off speeds the calculation up a lot, since the densely sampled IE frames are then not needed.</p></li>
+<li><p><strong>Residues list for alanine scanning</strong> (option 3): see <a class="reference internal" href="#alanine-scanning"><span class="std std-ref">Alanine Scanning</span></a>.</p></li>
+<li><p><strong>Atom radius type</strong> (option 4): <code class="docutils literal notranslate"><span class="pre">0</span></code> ff (radii derived from the force field), <code class="docutils literal notranslate"><span class="pre">1</span></code> amber, <code class="docutils literal notranslate"><span class="pre">2</span></code> Bondi, <code class="docutils literal notranslate"><span class="pre">3</span></code> mBondi (default), <code class="docutils literal notranslate"><span class="pre">4</span></code> mBondi2. The radii are used by the PB and SA calculations.</p></li>
+<li><p><strong>Atom distance cutoff for MM calculation</strong> (option 5): receptor-ligand pairs farther apart than this distance (Å) are skipped; the default <code class="docutils literal notranslate"><span class="pre">0</span></code> means no cutoff.</p></li>
+<li><p><strong>Coarse grid expand factor, fine grid expand amount, fine mesh spacing</strong> (options 6, 7 and 8): the PB grid settings <code class="docutils literal notranslate"><span class="pre">cfac</span></code> (default 1.5), <code class="docutils literal notranslate"><span class="pre">fadd</span></code> (default 5 Å) and <code class="docutils literal notranslate"><span class="pre">df</span></code> (default 0.5 Å), used for every frame. A smaller <code class="docutils literal notranslate"><span class="pre">df</span></code> is more accurate and slower.</p></li>
+<li><p><strong>PB parameter preset</strong> (option 9): <code class="docutils literal notranslate"><span class="pre">default</span></code> (linear PB, mdh boundary, smol surface, spl4 charges, df = 0.5 Å), <code class="docutils literal notranslate"><span class="pre">fast</span></code> (coarse mesh, df = 1.0 Å, for quickly scanning a system), <code class="docutils literal notranslate"><span class="pre">fine</span></code> (dense mesh, df = 0.25 Å) and <code class="docutils literal notranslate"><span class="pre">npbe</span></code> (nonlinear PB equation, for highly charged systems). <code class="docutils literal notranslate"><span class="pre">fast</span></code>, <code class="docutils literal notranslate"><span class="pre">fine</span></code> and <code class="docutils literal notranslate"><span class="pre">npbe</span></code> only change their own field (the mesh spacing or the PB equation); everything else you configured is kept. <code class="docutils literal notranslate"><span class="pre">default</span></code> resets the PB parameters to their defaults, keeping the temperature and the grid padding (<code class="docutils literal notranslate"><span class="pre">cfac</span></code>, <code class="docutils literal notranslate"><span class="pre">fadd</span></code>).</p></li>
+<li><p><strong>Prepare PB parameters / SA parameters for APBS</strong> (options 10 and 11): write <code class="docutils literal notranslate"><span class="pre">PB_settings.yaml</span></code> (commented) and <code class="docutils literal notranslate"><span class="pre">SA_settings.yaml</span></code> to the current directory. Edit the file, then press ENTER in s_mmpbsa to reload it; a misspelled value is rejected with the list of the valid choices. See <a class="reference internal" href="#pb-sa-parameters"><span class="std std-ref">PB and SA parameters</span></a>.</p></li>
+<li><p><strong>Output</strong> (options -1 to -4): write the atomic properties (<code class="docutils literal notranslate"><span class="pre">.paras_atom_properties.txt</span></code>), the initial structure (<code class="docutils literal notranslate"><span class="pre">.init_coordinate.txt</span></code>), the Lennard-Jones parameters (<code class="docutils literal notranslate"><span class="pre">.paras_LJ.txt</span></code>) and all PBSA parameters (<code class="docutils literal notranslate"><span class="pre">.paras_pbsa.txt</span></code>) to the current directory, e.g. to check the atom charges and radii.</p></li>
+</ol>
+<section id="pb-and-sa-parameters">
+<span id="pb-sa-parameters"></span><h3>PB and SA parameters<a class="headerlink" href="#pb-and-sa-parameters" title="Link to this heading"></a></h3>
+<p>The temperature of the PB and SA parameters is taken from the run input file (the reference temperature of the first coupling group, 298.15 K when the tpr file carries none).</p>
+<p><code class="docutils literal notranslate"><span class="pre">PB_settings.yaml</span></code> (the values below are the defaults):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">temp</span></code></p></td>
+<td><p>temperature (K)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pdie</span></code> / <code class="docutils literal notranslate"><span class="pre">sdie</span></code></p></td>
+<td><p>solute (2) / solvent (78.4) dielectric constant</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pb_solver</span></code></p></td>
+<td><p>PB equation: <code class="docutils literal notranslate"><span class="pre">lpbe</span></code> (linear, recommended) or <code class="docutils literal notranslate"><span class="pre">npbe</span></code> (nonlinear)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bcfl</span></code></p></td>
+<td><p>boundary condition: <code class="docutils literal notranslate"><span class="pre">zero</span></code>, <code class="docutils literal notranslate"><span class="pre">sdh</span></code>, <code class="docutils literal notranslate"><span class="pre">mdh</span></code> (default), <code class="docutils literal notranslate"><span class="pre">focus</span></code>, <code class="docutils literal notranslate"><span class="pre">mem</span></code>, <code class="docutils literal notranslate"><span class="pre">map</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">srfm</span></code></p></td>
+<td><p>surface definition: <code class="docutils literal notranslate"><span class="pre">mol</span></code>, <code class="docutils literal notranslate"><span class="pre">smol</span></code> (default), <code class="docutils literal notranslate"><span class="pre">spline</span></code>, <code class="docutils literal notranslate"><span class="pre">spline3</span></code>, <code class="docutils literal notranslate"><span class="pre">spline4</span></code>, <code class="docutils literal notranslate"><span class="pre">sacc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chgm</span></code></p></td>
+<td><p>charge mapping: <code class="docutils literal notranslate"><span class="pre">tril</span></code>, <code class="docutils literal notranslate"><span class="pre">spl2</span></code>, <code class="docutils literal notranslate"><span class="pre">spl4</span></code> (default)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">swin</span></code> / <code class="docutils literal notranslate"><span class="pre">srad</span></code> / <code class="docutils literal notranslate"><span class="pre">sdens</span></code></p></td>
+<td><p>spline window (0.3 Å), solvent probe radius (1.4 Å), surface density (10)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ions</span></code></p></td>
+<td><p>mobile ions, one <code class="docutils literal notranslate"><span class="pre">charge</span></code> (e) / <code class="docutils literal notranslate"><span class="pre">conc</span></code> (M) / <code class="docutils literal notranslate"><span class="pre">radius</span></code> (Å) block per species; 0.15 M of +1 (0.95 Å) and -1 (1.81 Å) ions by default</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calc_energy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">no</span></code>, <code class="docutils literal notranslate"><span class="pre">total</span></code> or <code class="docutils literal notranslate"><span class="pre">comps</span></code>; s_mmpbsa needs the per-atom values of <code class="docutils literal notranslate"><span class="pre">comps</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cfac</span></code> / <code class="docutils literal notranslate"><span class="pre">fadd</span></code> / <code class="docutils literal notranslate"><span class="pre">df</span></code></p></td>
+<td><p>grid settings; with a config file they are taken from here, in the interactive mode from the options 6, 7 and 8</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">SA_settings.yaml</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">temp</span></code></p></td>
+<td><p>temperature (K)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">srfm</span></code></p></td>
+<td><p>model of the solvent surface or volume: <code class="docutils literal notranslate"><span class="pre">sacc</span></code> (default), <code class="docutils literal notranslate"><span class="pre">mol</span></code>, <code class="docutils literal notranslate"><span class="pre">smol</span></code>, <code class="docutils literal notranslate"><span class="pre">spline</span></code>, <code class="docutils literal notranslate"><span class="pre">spline3</span></code>, <code class="docutils literal notranslate"><span class="pre">spline4</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">swin</span></code> / <code class="docutils literal notranslate"><span class="pre">srad</span></code> / <code class="docutils literal notranslate"><span class="pre">sdens</span></code></p></td>
+<td><p>spline window (0.3 Å), probe radius (1.4 Å), surface point density (10)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code></p></td>
+<td><p>surface tension, 0.0226778 kJ/mol/Å² (AMBER <code class="docutils literal notranslate"><span class="pre">surften</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bconc</span></code></p></td>
+<td><p>offset of the nonpolar term, 3.84982 kJ/mol (AMBER <code class="docutils literal notranslate"><span class="pre">surfoff</span></code>): the SA term is <code class="docutils literal notranslate"><span class="pre">gamma</span> <span class="pre">×</span> <span class="pre">SASA</span> <span class="pre">+</span> <span class="pre">bconc</span></code>, added once per molecule</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">press</span></code></p></td>
+<td><p>pressure of the volume term, 0 kJ/mol/Å³</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dpos</span></code> / <code class="docutils literal notranslate"><span class="pre">grid</span></code></p></td>
+<td><p>spacing of the volume integration grid (0.2 Å) and the explicit integration grid (keep <code class="docutils literal notranslate"><span class="pre">[0.1,</span> <span class="pre">0.1,</span> <span class="pre">0.1]</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calc_force</span></code> / <code class="docutils literal notranslate"><span class="pre">calc_energy</span></code></p></td>
+<td><p>apolar forces (<code class="docutils literal notranslate"><span class="pre">false</span></code>) and apolar energy output (<code class="docutils literal notranslate"><span class="pre">comps</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="trajectory-parameter-setting">
-<h2>Trajectory Parameter Setting<a class="headerlink" href="#trajectory-parameter-setting" title="Link to this heading"></a></h2>
-<p>After loading files, you need to set trajectory parameters, mainly including:</p>
+</section>
+<section id="executing-the-calculation">
+<h2>Executing the Calculation<a class="headerlink" href="#executing-the-calculation" title="Link to this heading"></a></h2>
+<p>Option <strong>0</strong> of the MM-PBSA Parameters menu asks for the system name (default <code class="docutils literal notranslate"><span class="pre">system</span></code>) and runs the calculation. A progress bar shows the current time, the current ΔH and the estimated remaining time. The MM part (interaction entropy first, when enabled) runs for the whole trajectory before the PB/SA terms, which are solved frame by frame.</p>
+<p>When the calculation finishes:</p>
 <ul class="simple">
-<li><p><strong>Receptor group</strong>: Choose which group to use as the receptor</p></li>
-<li><p><strong>Ligand group</strong>: Choose which group to use as the ligand</p></li>
-<li><p><strong>Time interval</strong>: Set the time interval for analysis</p></li>
-<li><p><strong>Skipped frames</strong>: Set the number of frames to skip before starting analysis</p></li>
-<li><p><strong>End analysis time point</strong>: Set the time point to end analysis</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;.sm</span></code>: all results (needed by the analysis mode). The file is written in the Python pickle format, so it can also be loaded with <code class="docutils literal notranslate"><span class="pre">pickle.load</span></code> for a further analysis of the stored energies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.MMPBSA_time_cost_&lt;name&gt;.txt</span></code>: the wall time of the calculation in seconds</p></li>
+<li><p>with <code class="docutils literal notranslate"><span class="pre">debug_mode</span></code> on, the intermediate PQR files, APBS inputs and solver outputs of the PB/SA calculation in the <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;/</span></code> directory</p></li>
 </ul>
-<p>Example operations for setting trajectory parameters:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Select receptor group</span>
-<span class="m">1</span>
-<span class="m">1</span><span class="w">  </span><span class="c1"># Input the number of the receptor group, for example 1 represents Protein group</span>
-
-<span class="c1"># Select ligand group</span>
-<span class="m">2</span>
-<span class="m">13</span><span class="w">  </span><span class="c1"># Input the number of the ligand group, for example 13 represents ligand</span>
-
-<span class="c1"># Set start time</span>
-<span class="m">3</span>
-<span class="m">0</span><span class="w">  </span><span class="c1"># Input the number of frames to skip, default is 0</span>
-
-<span class="c1"># Set end time</span>
-<span class="m">4</span>
-<span class="m">0</span><span class="w">  </span><span class="c1"># Input end time point, 0 means analyze until the end of the trajectory</span>
-
-<span class="c1"># Set time interval (unit: ns)</span>
-<span class="m">5</span>
-<span class="m">1</span><span class="w">  </span><span class="c1"># Input time interval, for example 1 means analyze once every 1ns</span>
-
-<span class="c1"># Proceed to next step</span>
-<span class="m">0</span>
-</pre></div>
-</div>
-</section>
-<section id="mm-pb-sa-parameter-setting">
-<h2>MM-PBSA Parameter Setting<a class="headerlink" href="#mm-pb-sa-parameter-setting" title="Link to this heading"></a></h2>
-<p>Next, set the relevant parameters for MM-PBSA calculation. s_mmpbsa provides multiple parameter setting options:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Display current parameter settings</span>
-<span class="m">1</span>
-
-<span class="c1"># Set temperature (unit: K)</span>
-<span class="m">2</span>
-<span class="m">298</span>.15<span class="w">  </span><span class="c1"># Input temperature, default is 298.15K</span>
-
-<span class="c1"># Set NaCl concentration (unit: mol/L)</span>
-<span class="m">3</span>
-<span class="m">0</span>.15<span class="w">  </span><span class="c1"># Input KCl concentration, default is 0.15mol/L</span>
-
-<span class="c1"># Set salt bridge search distance (unit: Å)</span>
-<span class="m">4</span>
-<span class="m">4</span>.0<span class="w">  </span><span class="c1"># Input salt bridge search distance, default is 4.0Å</span>
-
-<span class="c1"># Set hydrogen bond search distance (unit: Å)</span>
-<span class="m">5</span>
-<span class="m">3</span>.5<span class="w">  </span><span class="c1"># Input hydrogen bond search distance, default is 3.5Å</span>
-
-<span class="c1"># Set van der Waals cutoff distance (unit: Å)</span>
-<span class="m">6</span>
-<span class="m">14</span>.0<span class="w">  </span><span class="c1"># Input van der Waals cutoff distance, default is 14.0Å</span>
-
-<span class="c1"># Set number of parallel cores for MM calculation</span>
-<span class="m">7</span>
-<span class="m">4</span><span class="w">  </span><span class="c1"># Input number of parallel cores, default is the number of system CPU cores</span>
-
-<span class="c1"># Set PB parameters</span>
-<span class="m">8</span>
-<span class="c1"># Enter PB parameter setting submenu (see below for details)</span>
-
-<span class="c1"># Set SA parameters</span>
-<span class="m">9</span>
-<span class="c1"># Enter SA parameter setting submenu (see below for details)</span>
-
-<span class="c1"># Proceed to next step</span>
-<span class="m">0</span>
-</pre></div>
-</div>
-<section id="pb-parameter-setting">
-<h3>PB Parameter Setting<a class="headerlink" href="#pb-parameter-setting" title="Link to this heading"></a></h3>
-<p>In the PB parameter setting submenu, you can set the following parameters:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Display current PB parameter settings</span>
-<span class="m">1</span>
-
-<span class="c1"># Set solvent dielectric constant</span>
-<span class="m">2</span>
-<span class="m">78</span>.54<span class="w">  </span><span class="c1"># Input solvent dielectric constant, default is 78.54</span>
-
-<span class="c1"># Set solute dielectric constant</span>
-<span class="m">3</span>
-<span class="m">1</span>.0<span class="w">  </span><span class="c1"># Input solute dielectric constant, default is 1.0</span>
-
-<span class="c1"># Set grid spacing (unit: Å)</span>
-<span class="m">4</span>
-<span class="m">0</span>.5<span class="w">  </span><span class="c1"># Input grid spacing, default is 0.5Å</span>
-
-<span class="c1"># Set APBS executable file path</span>
-<span class="m">5</span>
-/usr/local/bin/apbs<span class="w">  </span><span class="c1"># Input APBS executable file path, press Enter to use built-in path</span>
-
-<span class="c1"># Return to previous menu</span>
-<span class="m">0</span>
-</pre></div>
-</div>
-</section>
-<section id="sa-parameter-setting">
-<h3>SA Parameter Setting<a class="headerlink" href="#sa-parameter-setting" title="Link to this heading"></a></h3>
-<p>In the SA parameter setting submenu, you can set the following parameters:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Display current SA parameter settings</span>
-<span class="m">1</span>
-
-<span class="c1"># Set surface tension (unit: kJ/(mol·Å²))</span>
-<span class="m">2</span>
-<span class="m">0</span>.0379<span class="w">  </span><span class="c1"># Input surface tension, default is 0.0379 kJ/(mol·Å²)</span>
-
-<span class="c1"># Set non-polar solvation parameter (unit: kJ/(mol·Å³))</span>
-<span class="m">3</span>
-<span class="m">0</span>.0<span class="w">  </span><span class="c1"># Input non-polar solvation parameter, default is 0.0 kJ/(mol·Å³)</span>
-
-<span class="c1"># Set SAS calculation method (0: Shrake-Rupley, 1: MSMS)</span>
-<span class="m">4</span>
-<span class="m">0</span><span class="w">  </span><span class="c1"># Input SAS calculation method, default is 0 (Shrake-Rupley)</span>
-
-<span class="c1"># Return to previous menu</span>
-<span class="m">0</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="executing-calculation">
-<h2>Executing Calculation<a class="headerlink" href="#executing-calculation" title="Link to this heading"></a></h2>
-<p>After setting up, start executing the MM-PBSA calculation. Before calculation, you need to input the system name:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Input system name</span>
-system<span class="w">  </span><span class="c1"># Input system name, default is system</span>
-
-<span class="c1"># A progress bar and current energy value will be displayed during calculation</span>
-<span class="c1"># After calculation is complete, you will automatically enter analysis mode</span>
-</pre></div>
-</div>
+<p>s_mmpbsa then enters the analysis menu. If a PB/SA frame fails, the error is reported and the frame counts as zero with a prominent warning (set <code class="docutils literal notranslate"><span class="pre">exit_on_error</span> <span class="pre">=</span> <span class="pre">&quot;y&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> to stop with a non-zero exit code instead); if every frame fails, the calculation is aborted.</p>
 </section>
 <section id="result-analysis">
-<h2>Result Analysis<a class="headerlink" href="#result-analysis" title="Link to this heading"></a></h2>
-<p>After calculation is complete, you can analyze the results. s_mmpbsa provides multiple analysis options:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generate pdb file containing residue binding energy information</span>
--1
-<span class="m">0</span><span class="w">  </span><span class="c1"># Input time point, 0 means average value</span>
-
-<span class="c1"># View result summary</span>
-<span class="m">1</span>
-
-<span class="c1"># Output energy change data over time</span>
-<span class="m">2</span>
-
-<span class="c1"># Output residue binding energy at a specific time point</span>
-<span class="m">3</span>
-<span class="m">0</span><span class="w">  </span><span class="c1"># Input time point, 0 means average value</span>
-<span class="m">1</span><span class="w">  </span><span class="c1"># Choose to output residues within 3Å range (0: all residues, 1: 3Å range, 2: 5Å range, 3: 10Å range)</span>
-
-<span class="c1"># Output binding energy of ligand atoms</span>
-<span class="m">4</span>
-
-<span class="c1"># Output hydrogen bond and salt bridge information</span>
-<span class="m">5</span>
-
-<span class="c1"># Output interaction energy matrix</span>
-<span class="m">6</span>
-
-<span class="c1"># Exit program</span>
-<span class="m">0</span>
+<span id="analysis-menu"></span><h2>Result Analysis<a class="headerlink" href="#result-analysis" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-1 Write residue-wised binding energy at specific time to pdb file
+ 0 Exit program
+ 1 View binding energy summary
+ 2 Output binding energy by trajectory
+ 3 Output binding energy by residue at specific time
+ 4 Output ligand binding energy by atom at specific time
 </pre></div>
 </div>
+<p>For “the time period to output”, input a single time point (e.g. <code class="docutils literal notranslate"><span class="pre">40</span></code>) or a period split by <code class="docutils literal notranslate"><span class="pre">-</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">3-5</span></code>); pressing Enter uses all the frames (the average). All energies are in kJ/mol.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MMPBSA_binding_energy_&lt;name&gt;.pdb</span></code>: the B-factor column of every atom is filled with its inverted (i.e. negated) per-atom binding energy, averaged over the selected time (range); the coordinates are those of the last selected frame. The companion <code class="docutils literal notranslate"><span class="pre">MMPBSA_binding_energy_&lt;name&gt;.pml</span></code> renders the figure with PyMOL (<code class="docutils literal notranslate"><span class="pre">MMPBSA_binding_energy_&lt;name&gt;.png</span></code>), when the PyMOL named by <code class="docutils literal notranslate"><span class="pre">pymol_path</span></code> in <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> is available; without a configured PyMOL only the pdb and pml files are written, so the script can be run in PyMOL later.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>time period</p></td>
+<td><p>the summary on the screen: ΔH, ΔMM, ΔPB, ΔSA, Δelec and ΔvdW (average ± standard deviation), and with the interaction entropy on also -TΔS, ΔG and Ki; written to <code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;(&lt;t0&gt;-&lt;t1&gt;ns).csv</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;_traj.csv</span></code>: the energy terms of every frame; <code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;_ΔH_traj.png</span></code>: the ΔH curve (not drawn on musl static Linux builds).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>time period, residue range</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;_res_&lt;range&gt;.csv</span></code>: the binding energy of every residue (sum of its atoms) at the selected time points. The residue range is input as e.g. <code class="docutils literal notranslate"><span class="pre">1-3,</span> <span class="pre">5</span></code>; Enter selects all residues and <code class="docutils literal notranslate"><span class="pre">?</span></code> lists them.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;_ligand.pdb</span></code>: the ligand atoms of the first frame with their per-atom binding energy (not inverted) in the B-factor column. Not available in a solvation-only calculation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>exit the program.</p></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="using-analysis-mode">
-<h2>Using Analysis Mode<a class="headerlink" href="#using-analysis-mode" title="Link to this heading"></a></h2>
-<p>s_mmpbsa also provides a special analysis mode, which can re-analyze already calculated results without re-calculating:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start analysis mode</span>
-s_mmpbsa
-a<span class="w">  </span><span class="c1"># Input &#39;a&#39; in the interactive interface to enter analysis mode</span>
-
-<span class="c1"># Input working directory path</span>
-./results<span class="w">  </span><span class="c1"># Input the directory containing .sm result files, default is current directory</span>
-
-<span class="c1"># Input temperature (unit: K)</span>
-<span class="m">298</span>.15<span class="w">  </span><span class="c1"># Input temperature, default is 298.15K</span>
-
-<span class="c1"># Input system name</span>
-system<span class="w">  </span><span class="c1"># Input the system name used during previous calculation, default is system</span>
-
-<span class="c1"># Subsequent analysis operations are the same as after normal calculation completion</span>
+<section id="analysis-mode">
+<span id="id1"></span><h2>Analysis Mode<a class="headerlink" href="#analysis-mode" title="Link to this heading"></a></h2>
+<p>The analysis mode re-analyzes the saved results of a finished calculation without recalculating:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>s_mmpbsa<span class="w"> </span>-a<span class="w"> </span>MMPBSA_&lt;name&gt;.sm
 </pre></div>
 </div>
+<p>The system name is taken from the file name, no other input is needed, and the analysis menu described above opens directly. The results of an alanine scanning (the wild type and all the mutants) are stored in the same file, so every analysis option is applied to each of them; the outputs of a mutant carry the mutation as a suffix, e.g. <code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;-D29A(0-10ns).csv</span></code>.</p>
 </section>
 <section id="alanine-scanning">
-<h2>Alanine Scanning<a class="headerlink" href="#alanine-scanning" title="Link to this heading"></a></h2>
-<p>s_mmpbsa also supports alanine scanning function, which can systematically mutate protein residues to alanine and calculate the binding free energy change before and after mutation.</p>
-<p>Steps for performing alanine scanning:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Prepare working directory</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span>ala_scan
-<span class="nb">cd</span><span class="w"> </span>ala_scan
-
-<span class="c1"># Copy necessary input files</span>
-cp<span class="w"> </span>../md.tpr<span class="w"> </span>../md_centered.xtc<span class="w"> </span>../index.ndx<span class="w"> </span>.
-
-<span class="c1"># Execute alanine scanning</span>
-s_mmpbsa<span class="w"> </span>md.tpr
-<span class="m">1</span>
-md_centered.xtc
-<span class="m">2</span>
-index.ndx
-<span class="m">0</span>
-<span class="m">1</span>
-<span class="m">1</span><span class="w">  </span><span class="c1"># Select receptor group (protein)</span>
-<span class="m">2</span>
-<span class="m">13</span><span class="w">  </span><span class="c1"># Select ligand group</span>
-<span class="m">5</span>
-<span class="m">1</span>
-<span class="m">0</span>
-<span class="m">0</span>
-system<span class="w">  </span><span class="c1"># System name</span>
--1<span class="w">  </span><span class="c1"># Generate pdb file (optional)</span>
-<span class="m">0</span><span class="w">  </span><span class="c1"># Exit analysis</span>
-a<span class="w">  </span><span class="c1"># Enter analysis mode</span>
-.<span class="w">  </span><span class="c1"># Use current directory</span>
-<span class="m">298</span>.15<span class="w">  </span><span class="c1"># Temperature</span>
-system<span class="w">  </span><span class="c1"># System name</span>
-<span class="m">0</span><span class="w">  </span><span class="c1"># Exit analysis</span>
-
-<span class="c1"># Now you can view the results of alanine scanning</span>
+<span id="id2"></span><h2>Alanine Scanning<a class="headerlink" href="#alanine-scanning" title="Link to this heading"></a></h2>
+<p>s_mmpbsa can mutate protein residues to alanine and calculate the binding free energies of the wild type and of every mutant in one run. Option <strong>3</strong> of the MM-PBSA Parameters menu opens the selection of the residues:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-1 Clear residues list
+ 0 Return
+ 1 Select residues within the first layer (0-4 A)
+ 2 Select residues within the second layer (4-6 A)
+ 3 Select residues within the third layer (6-8 A)
+ 4 Select residues within specific distance
+ 5 Directly input residues list
 </pre></div>
 </div>
+<ul class="simple">
+<li><p>Options 1 to 3 select the receptor residues by the distance of their Cα atom to the ligand (layers, ACS Catal. 2024, 14, 15, 11447–11456); option 4 asks for the distance; option 5 asks for a residue list such as <code class="docutils literal notranslate"><span class="pre">12,30-35</span></code>.</p></li>
+<li><p>No residue is mutated by default. Only the standard amino acids are mutated (glycine and alanine themselves are excluded); the selected residues are shown in the menu as e.g. <code class="docutils literal notranslate"><span class="pre">D29A,</span> <span class="pre">D130A</span></code>.</p></li>
+<li><p>Option <strong>-1</strong> clears the list, option <strong>0</strong> returns to the MM-PBSA Parameters menu, where option <strong>0</strong> starts the calculation of the wild type followed by every mutant.</p></li>
+</ul>
+<p>The energies of the wild type and the mutants are stored in one <code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;.sm</span></code> file, so the binding energy change of a mutation is the difference between the mutant and the wild type in the analysis outputs (e.g. <code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;-D29A(0-10ns).csv</span></code> vs. <code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;(0-10ns).csv</span></code>).</p>
+</section>
+<section id="batch-mode-with-a-config-file">
+<span id="config-file"></span><h2>Batch Mode with a Config File<a class="headerlink" href="#batch-mode-with-a-config-file" title="Link to this heading"></a></h2>
+<p>A whole calculation can be run without the interactive menus:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write a commented template to the current directory and exit</span>
+s_mmpbsa<span class="w"> </span>-c
+
+<span class="c1"># Edit config.yaml, then run it (no interactive input)</span>
+s_mmpbsa<span class="w"> </span>-c<span class="w"> </span>config.yaml
+
+<span class="c1"># Analyze the results afterwards</span>
+s_mmpbsa<span class="w"> </span>-a<span class="w"> </span>MMPBSA_&lt;name&gt;.sm
+</pre></div>
+</div>
+<p>The template documents every field. It is written with its own current values, among them <code class="docutils literal notranslate"><span class="pre">use_gpu:</span> <span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">pb_fast_path:</span> <span class="pre">false</span></code>, and the values of the config file override the corresponding <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> entries, so adjust them to your needs. The most important ones:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">program_set</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">sys_name</span></code>; <code class="docutils literal notranslate"><span class="pre">tpr</span></code>, <code class="docutils literal notranslate"><span class="pre">trj</span></code> and <code class="docutils literal notranslate"><span class="pre">ndx</span></code> (the index file is generated when missing); <code class="docutils literal notranslate"><span class="pre">calc_mm</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_pbsa</span></code>; <code class="docutils literal notranslate"><span class="pre">debug</span></code>; <code class="docutils literal notranslate"><span class="pre">use_gpu</span></code>, <code class="docutils literal notranslate"><span class="pre">gpu_precision</span></code> and <code class="docutils literal notranslate"><span class="pre">pb_fast_path</span></code>; <code class="docutils literal notranslate"><span class="pre">show_progress</span></code> (the progress bars of the trajectory processing); <code class="docutils literal notranslate"><span class="pre">ala_scan_range</span></code> (residues for the alanine scanning, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;12,30-35&quot;</span></code>; empty = none).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mm_set</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">rec_grp</span></code> and <code class="docutils literal notranslate"><span class="pre">lig_grp</span></code>, the <strong>names</strong> of the index groups (an empty <code class="docutils literal notranslate"><span class="pre">lig_grp</span></code> means a solvation-only calculation); <code class="docutils literal notranslate"><span class="pre">start_time</span></code>, <code class="docutils literal notranslate"><span class="pre">end_time</span></code> and <code class="docutils literal notranslate"><span class="pre">dt</span></code> in ns; <code class="docutils literal notranslate"><span class="pre">ie_multiple</span></code>; <code class="docutils literal notranslate"><span class="pre">cutoff</span></code> (<code class="docutils literal notranslate"><span class="pre">.inf</span></code> = no cutoff); <code class="docutils literal notranslate"><span class="pre">electric_screening</span></code>; <code class="docutils literal notranslate"><span class="pre">interaction_entropy</span></code>; <code class="docutils literal notranslate"><span class="pre">fix_pbc</span></code>; <code class="docutils literal notranslate"><span class="pre">radius_type</span></code> (<code class="docutils literal notranslate"><span class="pre">ff</span></code>, <code class="docutils literal notranslate"><span class="pre">amber</span></code>, <code class="docutils literal notranslate"><span class="pre">Bondi</span></code>, <code class="docutils literal notranslate"><span class="pre">mBondi</span></code> or <code class="docutils literal notranslate"><span class="pre">mBondi2</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">pbe_set</span></code> and <code class="docutils literal notranslate"><span class="pre">pba_set</span></code></dt><dd><p>The PB and SA parameters, the same keys as <code class="docutils literal notranslate"><span class="pre">PB_settings.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">SA_settings.yaml</span></code> (see <a class="reference internal" href="#pb-sa-parameters"><span class="std std-ref">PB and SA parameters</span></a>).</p>
+</dd>
+</dl>
+<p>The values of the config file override the corresponding <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> entries (<code class="docutils literal notranslate"><span class="pre">debug_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">use_gpu</span></code>, <code class="docutils literal notranslate"><span class="pre">gpu_precision</span></code>, <code class="docutils literal notranslate"><span class="pre">pb_fast_path</span></code>, <code class="docutils literal notranslate"><span class="pre">mm</span></code>/<code class="docutils literal notranslate"><span class="pre">pbsa</span></code>, <code class="docutils literal notranslate"><span class="pre">r_cutoff</span></code>, <code class="docutils literal notranslate"><span class="pre">fix_pbc</span></code>, <code class="docutils literal notranslate"><span class="pre">do_elec_screen</span></code>, <code class="docutils literal notranslate"><span class="pre">do_inter_entropy</span></code>, <code class="docutils literal notranslate"><span class="pre">radius_type</span></code>, <code class="docutils literal notranslate"><span class="pre">cfac</span></code>/<code class="docutils literal notranslate"><span class="pre">fadd</span></code>/<code class="docutils literal notranslate"><span class="pre">df</span></code>); the number of threads (<code class="docutils literal notranslate"><span class="pre">n_kernels</span></code>) and <code class="docutils literal notranslate"><span class="pre">exit_on_error</span></code> are still taken from <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code>. A misspelled value is reported with the list of the valid choices, and s_mmpbsa asks to edit the file and press ENTER to reload it. After the calculation, the results are saved and the program exits.</p>
+</section>
+<section id="settings-ini">
+<h2>settings.ini<a class="headerlink" href="#settings-ini" title="Link to this heading"></a></h2>
+<p>s_mmpbsa reads <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> at start-up, from the current directory first and otherwise from the directory of the executable; when neither exists, built-in defaults are used. The file is in TOML syntax and every line of the shipped file carries a comment.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">do_elec_screen</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;y&quot;</span></code></p></td>
+<td><p>electrostatic screening of the MM term; the initial state of the MM-PBSA Parameters option 1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">do_inter_entropy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;y&quot;</span></code></p></td>
+<td><p>interaction entropy; the initial state of the MM-PBSA Parameters option 2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">radius_type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>atom radius set: <code class="docutils literal notranslate"><span class="pre">0</span></code> ff, <code class="docutils literal notranslate"><span class="pre">1</span></code> amber, <code class="docutils literal notranslate"><span class="pre">2</span></code> Bondi, <code class="docutils literal notranslate"><span class="pre">3</span></code> mBondi, <code class="docutils literal notranslate"><span class="pre">4</span></code> mBondi2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">r_cutoff</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>cutoff distance (Å) of the MM calculation, <code class="docutils literal notranslate"><span class="pre">0</span></code> = no cutoff</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fix_pbc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;y&quot;</span></code></p></td>
+<td><p>fix the periodic boundary conditions of the trajectory first; the initial state of the Trajectory Parameters option <code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mm</span></code> / <code class="docutils literal notranslate"><span class="pre">pbsa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;y&quot;</span></code></p></td>
+<td><p>whether to calculate the MM term / the PB/SA term (the legacy names <code class="docutils literal notranslate"><span class="pre">calc_mm</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_pbsa</span></code> are also accepted)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cfac</span></code> / <code class="docutils literal notranslate"><span class="pre">fadd</span></code> / <code class="docutils literal notranslate"><span class="pre">df</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.5</span></code> / <code class="docutils literal notranslate"><span class="pre">5</span></code> / <code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>PB grid: coarse grid expansion factor, fine grid padding (Å), fine mesh spacing (Å)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_kernels</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>number of parallel threads of a calculation; option <code class="docutils literal notranslate"><span class="pre">-4</span></code> of the MM-PBSA Files menu changes it for the calculation that follows</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_gpu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;n&quot;</span></code></p></td>
+<td><p>run the MM pairwise kernel and the PB multigrid solver on the GPU, with automatic fallback to the CPU</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gpu_precision</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;fp64&quot;</span></code></p></td>
+<td><p>GPU float precision: <code class="docutils literal notranslate"><span class="pre">&quot;fp64&quot;</span></code> (double, needs the <code class="docutils literal notranslate"><span class="pre">SHADER_F64</span></code> GPU feature) or <code class="docutils literal notranslate"><span class="pre">&quot;fp32&quot;</span></code> (single, works on every GPU including AMD ones)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pb_fast_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;n&quot;</span></code></p></td>
+<td><p>optimized PB paths: one shared grid over all frames, parallel coefficient fill, GPU buffer reuse, cached prolongation weights (off unless turned on)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmx_path</span></code></p></td>
+<td><p>empty</p></td>
+<td><p>a GROMACS program, only used as a fallback when the built-in tools cannot handle a run input file; empty (off) by default</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pymol_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;pymol&quot;</span></code></p></td>
+<td><p>the PyMOL executable that renders the B-factor figures</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">debug_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;n&quot;</span></code></p></td>
+<td><p>keep the intermediate files</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">exit_on_error</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;n&quot;</span></code></p></td>
+<td><p>stop with a non-zero exit code when a frame of the PB/SA calculation fails, instead of counting it as zero</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">last_opened</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>the last opened tpr file, updated by the program (enter <code class="docutils literal notranslate"><span class="pre">o</span></code> at the tpr prompt to reuse it)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Default</strong> column lists the values of the <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> shipped with the program. For an absent key the built-in default is used instead, which differs only for <code class="docutils literal notranslate"><span class="pre">n_kernels</span></code> (1); when no <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> is found at all, <code class="docutils literal notranslate"><span class="pre">pymol_path</span></code> is unset as well, so keep the shipped file next to the executable.</p>
 </section>
 <section id="interpretation-of-calculation-results">
 <h2>Interpretation of Calculation Results<a class="headerlink" href="#interpretation-of-calculation-results" title="Link to this heading"></a></h2>
-<p>s_mmpbsa’s calculation results mainly include the following energy terms:</p>
+<p>s_mmpbsa reports the following energy terms (all in kJ/mol):</p>
 <ul class="simple">
-<li><p><strong>ΔG_bind</strong>: Total binding free energy</p></li>
-<li><p><strong>ΔH</strong>: Enthalpy change</p></li>
-<li><p><strong>TΔS</strong>: Entropy contribution (Note: s_mmpbsa does not directly calculate entropy at present, this value is usually set to 0 or estimated through other methods)</p></li>
-<li><p><strong>ΔE_vdw</strong>: Van der Waals interaction energy</p></li>
-<li><p><strong>ΔE_elec</strong>: Electrostatic interaction energy</p></li>
-<li><p><strong>ΔG_polar</strong>: Polar solvation free energy</p></li>
-<li><p><strong>ΔG_nonpolar</strong>: Non-polar solvation free energy</p></li>
+<li><p><strong>ΔH</strong>: enthalpy change, <code class="docutils literal notranslate"><span class="pre">ΔH</span> <span class="pre">=</span> <span class="pre">ΔMM</span> <span class="pre">+</span> <span class="pre">ΔPB</span> <span class="pre">+</span> <span class="pre">ΔSA</span></code></p></li>
+<li><p><strong>ΔMM</strong>: molecular mechanics interaction energy between the receptor and the ligand, <code class="docutils literal notranslate"><span class="pre">ΔMM</span> <span class="pre">=</span> <span class="pre">Δelec</span> <span class="pre">+</span> <span class="pre">ΔvdW</span></code></p></li>
+<li><p><strong>Δelec</strong> / <strong>ΔvdW</strong>: electrostatic (with the screening factor, when enabled) and van der Waals interaction energies</p></li>
+<li><p><strong>ΔPB</strong>: polar solvation contribution (the PB energy difference <code class="docutils literal notranslate"><span class="pre">solvent</span> <span class="pre">−</span> <span class="pre">vacuum</span></code>)</p></li>
+<li><p><strong>ΔSA</strong>: nonpolar solvation contribution from the solvent-accessible surface area (<code class="docutils literal notranslate"><span class="pre">gamma</span> <span class="pre">×</span> <span class="pre">SASA</span></code> plus a constant offset per molecule)</p></li>
+<li><p><strong>-TΔS</strong>: entropy contribution of the interaction entropy method (only when it is enabled)</p></li>
+<li><p><strong>ΔG</strong>: <code class="docutils literal notranslate"><span class="pre">ΔG</span> <span class="pre">=</span> <span class="pre">ΔH</span> <span class="pre">-</span> <span class="pre">TΔS</span></code>, and <strong>Ki</strong>: the corresponding inhibition constant in nM, <code class="docutils literal notranslate"><span class="pre">Ki</span> <span class="pre">=</span> <span class="pre">exp(ΔG/RT)</span> <span class="pre">×</span> <span class="pre">10⁹</span></code></p></li>
 </ul>
-<p>A larger negative value of binding free energy indicates stronger binding. Usually, ΔG_bind &lt; -10 kJ/mol indicates strong binding.</p>
+<p>The values are the differences <code class="docutils literal notranslate"><span class="pre">complex</span> <span class="pre">−</span> <span class="pre">(receptor</span> <span class="pre">+</span> <span class="pre">ligand)</span></code>. A larger negative value of the binding free energy indicates stronger binding.</p>
+<p>In a solvation-only calculation (no ligand group), ΔH is the sum of the non-bonded energy of the receptor group and its solvation energy, and the entropy terms are not calculated.</p>
 </section>
 <section id="notes">
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
-<p>When using s_mmpbsa, you need to pay attention to the following points:</p>
 <ol class="arabic simple">
-<li><p><strong>Trajectory quality</strong>: Ensure good trajectory quality, with correct PBC handling, centering and fitting operations.</p></li>
-<li><p><strong>Index file</strong>: Ensure that the index file contains correct receptor and ligand groups.</p></li>
-<li><p><strong>Parameter selection</strong>: For different systems, parameters may need to be adjusted to obtain more accurate results.</p></li>
-<li><p><strong>Parallel computing</strong>: Setting an appropriate nkernels value in settings.ini can utilize multi-core CPU to accelerate calculation.</p></li>
-<li><p><strong>Result verification</strong>: It is recommended to compare with experimental data or results from other calculation methods to verify the reliability of calculation results.</p></li>
+<li><p><strong>Trajectory quality</strong>: check the processed trajectory (<code class="docutils literal notranslate"><span class="pre">.MMPBSA_&lt;traj&gt;_struct.gro</span></code> and <code class="docutils literal notranslate"><span class="pre">.MMPBSA_&lt;traj&gt;.xtc</span></code>) with a visualization program, particularly for a multi-chain binder.</p></li>
+<li><p><strong>Index file</strong>: ensure that the index file contains the correct receptor and ligand groups. The group numbers start from 0.</p></li>
+<li><p><strong>Parameter selection</strong>: for different systems, parameters may need to be adjusted to obtain more accurate results.</p></li>
+<li><p><strong>Parallel computing</strong>: an appropriate <code class="docutils literal notranslate"><span class="pre">n_kernels</span></code> value in settings.ini utilizes the CPU cores of the calculations; option <code class="docutils literal notranslate"><span class="pre">-4</span></code> of the MM-PBSA Files menu changes the number for the calculation that follows.</p></li>
+<li><p><strong>Result verification</strong>: it is recommended to compare with experimental data or results from other calculation methods to verify the reliability of calculation results.</p></li>
 </ol>
 </section>
 <section id="more-information">
 <h2>More Information<a class="headerlink" href="#more-information" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="quick_start.html"><span class="doc">Quick Start</span></a>：Quick Start Guide</p></li>
-<li><p><a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>：Installation Instructions</p></li>
-<li><p><a class="reference internal" href="api.html"><span class="doc">API Documentation</span></a>：API Documentation (for developers)</p></li>
-<li><p><a class="reference internal" href="faq.html"><span class="doc">Frequently Asked Questions</span></a>：Frequently Asked Questions</p></li>
+<li><p><a class="reference internal" href="quick_start.html"><span class="doc">Quick Start</span></a>: Quick Start Guide</p></li>
+<li><p><a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>: Installation Instructions</p></li>
+<li><p><a class="reference internal" href="api.html"><span class="doc">API Documentation</span></a>: API Documentation (for developers)</p></li>
+<li><p><a class="reference internal" href="faq.html"><span class="doc">Frequently Asked Questions</span></a>: Frequently Asked Questions</p></li>
 </ul>
 </section>
 </section>
@@ -529,10 +676,10 @@ system<span class="w">  </span><span class="c1"># System name</span>
         &copy; Copyright 2025, Supernova.
     </p>
   </div>
-  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 8.1.3 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
+  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 9.2.0 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
   <!-- 添加额外的页脚内容 -->
   <div class="extrafooter">
-    <p>如有任何问题或建议，请在 <a href="https://github.com/your_username/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
+    <p>如有任何问题或建议，请在 <a href="https://github.com/supernova4869/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
   </div>
   
 </footer>

@@ -74,9 +74,9 @@ impl fmt::Display for TPR {
 
 impl TPR {
     /// Builds the system description straight out of a run input file, using
-    /// the vendored `gmx-rs-tools` reader instead of parsing `gmx dump` text.
+    /// the `gmx-rs-tools` reader instead of parsing `gmx dump` text.
     ///
-    /// This is the path taken for every run input file the vendored crate can
+    /// This is the path taken for every run input file the crate can
     /// decode, i.e. tpx version 58 and later (GROMACS 4.0 on); [`TPR::from`]
     /// after `gmx dump` is only a fallback, see `crate::gmx`.
     pub fn from_run_input(tpr_path: &str) -> Result<TPR, String> {
@@ -195,8 +195,7 @@ impl TPR {
         // `nrexcl = 3`); the pairs list carries its own Lennard-Jones
         // parameters (and sometimes a per-pair electrostatic scaling).  Each
         // interaction list entry holds the parameter index first, then the
-        // atom indices, exactly like the SETTLE handling in the vendored
-        // reader.
+        // atom indices, exactly like the SETTLE handling in the reader.
         let mut exclusions: Vec<Vec<usize>> = vec![Vec::new(); mtop.natoms];
         let mut pairs: Vec<Pair14> = Vec::new();
         let mut atom_base = 0usize;

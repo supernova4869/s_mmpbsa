@@ -7,23 +7,26 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick Start &mdash; s_mmpbsa 1.0.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+  <title>Quick Start &mdash; s_mmpbsa 1.4.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/style.css?v=83ec55bd" />
+      <link rel="stylesheet" type="text/css" href="_static/style.css?v=f4995474" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=855fc74a"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=b04ae7d5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=31b82060"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Usage" href="usage.html" />
+    <link rel="prev" title="Installation" href="installation.html" />
 
 <script type="text/javascript">
   // 添加页面加载完成后的操作
@@ -58,14 +61,20 @@
   <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"> 版本</span>
-      v: 1.0
+      v: 1.4.2
       <span class="fa fa-caret-down"></span>
     </span>
     <div class="rst-other-versions">
+      
       <dl>
         <dt>版本</dt>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/stable/">稳定版</a></dd>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">开发版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/stable/">稳定版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/latest/">开发版</a></dd>
+      </dl>
+      <dl>
+        <dt>语言</dt>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">中文</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/latest/">English</a></dd>
       </dl>
     </div>
   </div>
@@ -73,29 +82,117 @@
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Content Overview</span></p>
-<ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#introduction-to-mm-pbsa-method">Introduction to MM-PBSA Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#why-choose-s-mmpbsa">Why Choose s_mmpbsa?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#s-mmpbsa-s-basic-workflow">s_mmpbsa’s Basic Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#application-scenarios">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#theoretical-innovations">Theoretical Innovations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#license-information">License Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#citing-s-mmpbsa">Citing s_mmpbsa</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#system-requirements">System Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#operating-system">Operating System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#hardware-requirements">Hardware Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#software-dependencies">Software Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-methods">Installation Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#windows-system">Windows System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#linux-system">Linux System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#verifying-installation">Verifying Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#configuring-s-mmpbsa">Configuring s_mmpbsa</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#configuration-file-location">Configuration File Location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#main-configuration-parameters">Main Configuration Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#frequently-asked-questions">Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#gromacs-not-found">Gromacs Not Found</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#apbs-related-errors">APBS Related Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#plotting-related-errors">Plotting Related Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#performance-issues">Performance Issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#getting-help">Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#starting-s-mmpbsa">Starting s_mmpbsa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#basic-workflow">Basic Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#loading-input-files">Loading Input Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#setting-trajectory-parameters">Setting Trajectory Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#setting-mm-pbsa-parameters">Setting MM-PBSA Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#executing-calculation">Executing Calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#analyzing-results">Analyzing Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-analysis-mode">Using Analysis Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-calculating-protein-ligand-binding-energy">Example: Calculating Protein-Ligand Binding Energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#usage-tips">Usage Tips</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#frequently-asked-questions">Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-handle-large-systems">How to handle large systems?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-improve-calculation-accuracy">How to improve calculation accuracy?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-interpret-calculation-results">How to interpret calculation results?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#command-line-options">Command Line Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#interactive-command-line-interface">Interactive Command Line Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#mm-pbsa-files">MM-PBSA Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#trajectory-parameters">Trajectory Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#mm-pbsa-parameters">MM-PBSA Parameters</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage.html#pb-and-sa-parameters">PB and SA parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#executing-the-calculation">Executing the Calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#result-analysis">Result Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#analysis-mode">Analysis Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#alanine-scanning">Alanine Scanning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#batch-mode-with-a-config-file">Batch Mode with a Config File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#settings-ini">settings.ini</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#interpretation-of-calculation-results">Interpretation of Calculation Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#more-information">More Information</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API Documentation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#project-structure">Project Structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#main-modules">Main Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#main-module">main Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#menu-modules-fun-para-basic-fun-para-system-fun-para-mmpbsa">Menu Modules (fun_para_basic, fun_para_system, fun_para_mmpbsa)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#mmpbsa-module">mmpbsa Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#gpu-module">gpu Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#threads-module">threads Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#analysis-module">analysis Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#parameters-module">parameters Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#settings-module">settings Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#gmx-module">gmx Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#parse-tpr-module">parse_tpr Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#parse-ndx-module">parse_ndx Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#parse-xtc-module">parse_xtc Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#pdb-module">pdb Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#pbsa-module">pbsa Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#mm-module">mm Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#read-traj-parse-gro-and-parse-pdb-modules">read_traj, parse_gro and parse_pdb Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#atom-property-atom-radius-and-coefficients-modules">atom_property, atom_radius and coefficients Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#prepare-apbs-and-apbs-runner-modules">prepare_apbs and apbs_runner Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#utils-module">utils Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#settings-module">settings Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#key-data-structures">Key Data Structures</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api.html#smresult-structure">SMResult Structure</a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#built-in-crates">Built-in Crates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#key-data-structures">Key Data Structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#using-s-mmpbsa-as-a-library">Using s_mmpbsa as a Library</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#extending-s-mmpbsa">Extending s_mmpbsa</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#contribution-guidelines">Contribution Guidelines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#more-information">More Information</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently Asked Questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#installation-issues">Installation Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#usage-issues">Usage Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#technical-issues">Technical Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#result-analysis-issues">Result Analysis Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#other-issues">Other Issues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#more-information">More Information</a></li>
 </ul>
 </li>
 </ul>
@@ -119,11 +216,11 @@
 <section id="starting-s-mmpbsa">
 <h2>Starting s_mmpbsa<a class="headerlink" href="#starting-s-mmpbsa" title="Link to this heading"></a></h2>
 <p>After installation, you can start s_mmpbsa in the following ways:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run directly in the command line</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run directly in the command line (the tpr file path is asked for)</span>
 s_mmpbsa
 
 <span class="c1"># Or specify the tpr file path directly</span>
-s_mmpbsa<span class="w"> </span>md.tpr
+s_mmpbsa<span class="w"> </span>-s<span class="w"> </span>md.tpr
 </pre></div>
 </div>
 <p>After starting, you will see the welcome message of s_mmpbsa and then enter the interactive interface.</p>
@@ -132,7 +229,7 @@ s_mmpbsa<span class="w"> </span>md.tpr
 <h2>Basic Workflow<a class="headerlink" href="#basic-workflow" title="Link to this heading"></a></h2>
 <p>s_mmpbsa’s basic workflow includes the following steps:</p>
 <ol class="arabic simple">
-<li><p>Load input files (tpr, xtc and ndx files)</p></li>
+<li><p>Load input files (tpr, trajectory and ndx files)</p></li>
 <li><p>Set trajectory parameters (select receptor and ligand groups)</p></li>
 <li><p>Set MM-PBSA parameters</p></li>
 <li><p>Execute calculation</p></li>
@@ -142,83 +239,92 @@ s_mmpbsa<span class="w"> </span>md.tpr
 </section>
 <section id="loading-input-files">
 <h2>Loading Input Files<a class="headerlink" href="#loading-input-files" title="Link to this heading"></a></h2>
-<p>After starting s_mmpbsa, you first need to load the necessary input files:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Input tpr file path</span>
+<p>The run input (tpr) file is always needed; the trajectory (<code class="docutils literal notranslate"><span class="pre">xtc</span></code>, <code class="docutils literal notranslate"><span class="pre">trr</span></code>) and the index (<code class="docutils literal notranslate"><span class="pre">ndx</span></code>) file are assigned in the first menu, the <strong>MM-PBSA Files</strong> page:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Input tpr file path (asked for when s_mmpbsa starts without -s)</span>
 md.tpr
 
-<span class="c1"># Load xtc file (option 1)</span>
+<span class="c1"># Assign trajectory file (option 1)</span>
 <span class="m">1</span>
-md_centered.xtc<span class="w">  </span><span class="c1"># If the trajectory has been processed with PBC, you can input it directly; otherwise press Enter to use the default md.xtc</span>
+md_centered.xtc<span class="w">  </span><span class="c1"># Press Enter to use the default md.xtc in the directory of the tpr file</span>
 
-<span class="c1"># Load ndx file (option 2)</span>
+<span class="c1"># Assign index file (option 2)</span>
 <span class="m">2</span>
-index.ndx<span class="w">  </span><span class="c1"># Press Enter to use the default index.ndx</span>
+index.ndx<span class="w">  </span><span class="c1"># Press Enter to use the default index.ndx; it is generated from the tpr file when missing</span>
 
-<span class="c1"># Proceed to the next step (option 0)</span>
+<span class="c1"># Go to the next step (option 0)</span>
 <span class="m">0</span>
 </pre></div>
 </div>
 </section>
 <section id="setting-trajectory-parameters">
 <h2>Setting Trajectory Parameters<a class="headerlink" href="#setting-trajectory-parameters" title="Link to this heading"></a></h2>
-<p>After loading input files, you need to set trajectory parameters, mainly selecting receptor and ligand groups:</p>
+<p>On the <strong>Trajectory Parameters</strong> page, select the receptor and ligand groups:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Select receptor group (option 1)</span>
 <span class="m">1</span>
-<span class="o">[</span>Select<span class="w"> </span>the<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>receptor<span class="w"> </span>group,<span class="w"> </span><span class="k">for</span><span class="w"> </span>example<span class="w"> </span><span class="m">1</span><span class="w"> </span>represents<span class="w"> </span>Protein<span class="o">]</span>
+<span class="m">1</span><span class="w">  </span><span class="c1"># Input the number of the receptor group, e.g. 1 for Protein</span>
 
 <span class="c1"># Select ligand group (option 2)</span>
 <span class="m">2</span>
-<span class="o">[</span>Select<span class="w"> </span>the<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ligand<span class="w"> </span>group,<span class="w"> </span><span class="k">for</span><span class="w"> </span>example<span class="w"> </span><span class="m">13</span><span class="w"> </span>represents<span class="w"> </span>ligand<span class="o">]</span>
+<span class="m">13</span><span class="w">  </span><span class="c1"># Input the number of the ligand group, e.g. 13; press Enter for no ligand</span>
 
-<span class="c1"># Set time interval (option 5), usually analyze once every 1ns</span>
+<span class="c1"># Set time interval (option 5), usually analyze once every 1 ns (the default)</span>
 <span class="m">5</span>
 <span class="m">1</span><span class="w">  </span><span class="c1"># Time interval, unit is ns</span>
 
-<span class="c1"># Proceed to the next step (option 0)</span>
+<span class="c1"># Go to the next step (option 0)</span>
 <span class="m">0</span>
 </pre></div>
 </div>
+<p>The start time and the end time (options 3 and 4) default to the whole trajectory. Option 0 then extracts the receptor-ligand complex, fixes the periodic boundary conditions (<code class="docutils literal notranslate"><span class="pre">-pbc</span> <span class="pre">cluster</span> <span class="pre">-center</span></code>) and removes the overall rotation and translation; the hint printed afterwards shows how to check the processed trajectory with VMD.</p>
 </section>
-<section id="setting-mm-pb-sa-parameters">
-<h2>Setting MM-PBSA Parameters<a class="headerlink" href="#setting-mm-pb-sa-parameters" title="Link to this heading"></a></h2>
-<p>Next, set the relevant parameters for MM-PBSA calculation:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Under normal circumstances, you can use the default parameters</span>
-<span class="c1"># If you need to modify PB parameters, you can select option 8</span>
-<span class="c1"># If you need to modify SA parameters, you can select option 9</span>
+<section id="setting-mm-pbsa-parameters">
+<h2>Setting MM-PBSA Parameters<a class="headerlink" href="#setting-mm-pbsa-parameters" title="Link to this heading"></a></h2>
+<p>Next, set the relevant parameters for the MM-PBSA calculation. Under normal circumstances the defaults can be used:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load a PB parameter preset (option 9): default / fast / fine / npbe</span>
+<span class="m">9</span>
 
-<span class="c1"># Proceed to the next step (option 0)</span>
+<span class="c1"># Edit the PB parameters (option 10): a commented PB_settings.yaml is written,</span>
+<span class="c1"># edit it and press ENTER in s_mmpbsa to reload</span>
+<span class="m">10</span>
+
+<span class="c1"># Edit the SA parameters (option 11): a SA_settings.yaml is written, edit it and press ENTER</span>
+<span class="m">11</span>
+
+<span class="c1"># Start the calculation (option 0)</span>
 <span class="m">0</span>
 </pre></div>
 </div>
 </section>
 <section id="executing-calculation">
 <h2>Executing Calculation<a class="headerlink" href="#executing-calculation" title="Link to this heading"></a></h2>
-<p>After setting up, start executing the calculation:</p>
+<p>After choosing option 0, input the system name and wait for the calculation:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Input system name (default is system)</span>
 <span class="o">[</span>Press<span class="w"> </span>Enter<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>the<span class="w"> </span>default<span class="w"> </span>name<span class="w"> </span>or<span class="w"> </span>input<span class="w"> </span>a<span class="w"> </span>custom<span class="w"> </span>name<span class="o">]</span>
 
 <span class="c1"># Wait for calculation to complete</span>
-<span class="c1"># A progress bar and current energy value will be displayed during calculation</span>
+<span class="c1"># A progress bar and the current energy value will be displayed during calculation</span>
+<span class="c1"># The results are saved to MMPBSA_&lt;name&gt;.sm</span>
 </pre></div>
 </div>
 </section>
 <section id="analyzing-results">
 <h2>Analyzing Results<a class="headerlink" href="#analyzing-results" title="Link to this heading"></a></h2>
-<p>After calculation is complete, you can analyze the results:</p>
+<p>After calculation is complete, the <strong>MM-PBSA analysis</strong> page opens:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generate pdb file containing residue binding energy information (option -1)</span>
 -1
-<span class="o">[</span>Press<span class="w"> </span>Enter<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>the<span class="w"> </span>default<span class="w"> </span><span class="nb">time</span><span class="w"> </span>point<span class="w"> </span><span class="o">(</span>average<span class="w"> </span>value<span class="o">)</span><span class="w"> </span>or<span class="w"> </span>input<span class="w"> </span>a<span class="w"> </span>specific<span class="w"> </span><span class="nb">time</span><span class="w"> </span>point<span class="o">]</span>
+<span class="o">[</span>Press<span class="w"> </span>Enter<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>all<span class="w"> </span>the<span class="w"> </span>frames<span class="w"> </span><span class="o">(</span>average<span class="o">)</span><span class="w"> </span>or<span class="w"> </span>input<span class="w"> </span>a<span class="w"> </span><span class="nb">time</span><span class="w"> </span>point<span class="w"> </span>/<span class="w"> </span>period,<span class="w"> </span>e.g.<span class="w"> </span><span class="m">40</span><span class="w"> </span>or<span class="w"> </span><span class="m">3</span>-5<span class="o">]</span>
 
 <span class="c1"># View result summary (option 1)</span>
 <span class="m">1</span>
+<span class="o">[</span>Press<span class="w"> </span>Enter<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>all<span class="w"> </span>the<span class="w"> </span>frames<span class="w"> </span>or<span class="w"> </span>input<span class="w"> </span>a<span class="w"> </span><span class="nb">time</span><span class="w"> </span>period<span class="o">]</span>
 
 <span class="c1"># Output energy change data over time (option 2)</span>
 <span class="m">2</span>
 
-<span class="c1"># Output residue binding energy at a specific time point (option 3)</span>
+<span class="c1"># Output residue binding energy at specific time points (option 3)</span>
 <span class="m">3</span>
-<span class="o">[</span>Press<span class="w"> </span>Enter<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>the<span class="w"> </span>default<span class="w"> </span><span class="nb">time</span><span class="w"> </span>point<span class="w"> </span><span class="o">(</span>average<span class="w"> </span>value<span class="o">)</span><span class="w"> </span>or<span class="w"> </span>input<span class="w"> </span>a<span class="w"> </span>specific<span class="w"> </span><span class="nb">time</span><span class="w"> </span>point<span class="o">]</span>
-<span class="m">1</span><span class="w">  </span><span class="c1"># Select to output residues within 3Å range</span>
+<span class="o">[</span>Press<span class="w"> </span>Enter<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>all<span class="w"> </span>the<span class="w"> </span>frames<span class="w"> </span>or<span class="w"> </span>input<span class="w"> </span>a<span class="w"> </span><span class="nb">time</span><span class="w"> </span>period<span class="o">]</span>
+<span class="o">[</span>Press<span class="w"> </span>Enter<span class="w"> </span>to<span class="w"> </span>output<span class="w"> </span>all<span class="w"> </span>residues<span class="w"> </span>or<span class="w"> </span>input<span class="w"> </span>a<span class="w"> </span>range,<span class="w"> </span>e.g.<span class="w"> </span><span class="m">1</span>-3,<span class="w"> </span><span class="m">5</span><span class="o">]</span>
 
 <span class="c1"># Output binding energy of ligand atoms (option 4)</span>
 <span class="m">4</span>
@@ -230,30 +336,20 @@ index.ndx<span class="w">  </span><span class="c1"># Press Enter to use the defa
 </section>
 <section id="using-analysis-mode">
 <h2>Using Analysis Mode<a class="headerlink" href="#using-analysis-mode" title="Link to this heading"></a></h2>
-<p>s_mmpbsa also provides a special analysis mode, which can re-analyze already calculated results:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start analysis mode</span>
-s_mmpbsa
-a<span class="w">  </span><span class="c1"># Input &#39;a&#39; to enter analysis mode</span>
+<p>s_mmpbsa also provides a special analysis mode, which can re-analyze the saved results of a finished calculation without recalculating:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start analysis mode with the result file of the calculation</span>
+s_mmpbsa<span class="w"> </span>-a<span class="w"> </span>MMPBSA_system.sm
 
-<span class="c1"># Input working directory path (default is current directory)</span>
-<span class="o">[</span>Press<span class="w"> </span>Enter<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>current<span class="w"> </span>directory<span class="w"> </span>or<span class="w"> </span>input<span class="w"> </span>the<span class="w"> </span>directory<span class="w"> </span>containing<span class="w"> </span>.sm<span class="w"> </span>result<span class="w"> </span>files<span class="o">]</span>
-
-<span class="c1"># Input temperature (default is 298.15K)</span>
-<span class="o">[</span>Press<span class="w"> </span>Enter<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>default<span class="w"> </span>temperature<span class="w"> </span>or<span class="w"> </span>input<span class="w"> </span>custom<span class="w"> </span>temperature<span class="o">]</span>
-
-<span class="c1"># Input system name (default is system)</span>
-<span class="o">[</span>Press<span class="w"> </span>Enter<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span>default<span class="w"> </span>name<span class="w"> </span>or<span class="w"> </span>input<span class="w"> </span>the<span class="w"> </span>system<span class="w"> </span>name<span class="w"> </span>used<span class="w"> </span>during<span class="w"> </span>previous<span class="w"> </span>calculation<span class="o">]</span>
-
+<span class="c1"># The MM-PBSA analysis page opens directly</span>
 <span class="c1"># Subsequent analysis operations are the same as after normal calculation completion</span>
 </pre></div>
 </div>
 </section>
 <section id="example-calculating-protein-ligand-binding-energy">
 <h2>Example: Calculating Protein-Ligand Binding Energy<a class="headerlink" href="#example-calculating-protein-ligand-binding-energy" title="Link to this heading"></a></h2>
-<p>The following is a complete example of calculating protein-ligand binding energy:</p>
+<p>The following is a complete example of calculating protein-ligand binding energy, assuming 1 is the Protein group and 13 is the ligand group:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start s_mmpbsa and load files</span>
-s_mmpbsa
-md.tpr
+s_mmpbsa<span class="w"> </span>-s<span class="w"> </span>md.tpr
 <span class="m">1</span>
 md_centered.xtc
 <span class="m">2</span>
@@ -277,10 +373,13 @@ protein_ligand<span class="w">  </span><span class="c1"># System name</span>
 
 <span class="c1"># Analyze results</span>
 -1
+<span class="o">[</span><span class="nb">time</span><span class="w"> </span>point<span class="w"> </span><span class="k">for</span><span class="w"> </span>the<span class="w"> </span>pdb<span class="w"> </span>file:<span class="w"> </span><span class="nv">Enter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>average<span class="w"> </span>of<span class="w"> </span>all<span class="w"> </span>the<span class="w"> </span>frames<span class="o">]</span>
 <span class="m">1</span>
+<span class="o">[</span><span class="nb">time</span><span class="w"> </span>period<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>summary:<span class="w"> </span><span class="nv">Enter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>all<span class="w"> </span>the<span class="w"> </span>frames<span class="o">]</span>
 <span class="m">2</span>
 <span class="m">3</span>
-<span class="m">1</span>
+<span class="o">[</span><span class="nb">time</span><span class="w"> </span>period:<span class="w"> </span><span class="nv">Enter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>all<span class="w"> </span>the<span class="w"> </span>frames<span class="o">]</span>
+<span class="o">[</span>residue<span class="w"> </span>range:<span class="w"> </span><span class="nv">Enter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>all<span class="w"> </span>the<span class="w"> </span>residues<span class="o">]</span>
 <span class="m">4</span>
 <span class="m">0</span>
 </pre></div>
@@ -289,41 +388,48 @@ protein_ligand<span class="w">  </span><span class="c1"># System name</span>
 <section id="usage-tips">
 <h2>Usage Tips<a class="headerlink" href="#usage-tips" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
-<li><p><strong>Trajectory preparation</strong>: Before calculation, it is recommended to use Gromacs’ trjconv tool to process the trajectory, including removing PBC, centering and fitting operations, to obtain better calculation results.</p></li>
-<li><p><strong>Index file</strong>: Ensure that the index file contains correct receptor and ligand groups. If there is no ready-made index file, you can use Gromacs’ make_ndx tool to create one.</p></li>
-<li><p><strong>Time interval</strong>: For long MD simulations, you can appropriately increase the time interval to reduce the calculation amount. Usually analyzing once every 1-2ns can obtain good statistical results.</p></li>
-<li><p><strong>Parallel computing</strong>: Setting an appropriate nkernels value in settings.ini can utilize multi-core CPU to accelerate calculation.</p></li>
-<li><p><strong>Result visualization</strong>: The generated pdb file can be opened with software such as PyMOL to view the distribution of residue binding energy (colored by B factor).</p></li>
+<li><p><strong>Trajectory preparation</strong>: s_mmpbsa fixes the periodic boundary conditions and removes the overall rotation and translation of the extracted complex itself, so a pre-processed trajectory is not required. Still check the processed trajectory (<code class="docutils literal notranslate"><span class="pre">.MMPBSA_&lt;traj&gt;_struct.gro</span></code> and <code class="docutils literal notranslate"><span class="pre">.MMPBSA_&lt;traj&gt;.xtc</span></code>) with a visualization program such as VMD before trusting the results.</p></li>
+<li><p><strong>Index file</strong>: ensure that the index file contains correct receptor and ligand groups. If there is no ready-made index file, press Enter at option 2 of the MM-PBSA Files page and the default groups are generated from the tpr file.</p></li>
+<li><p><strong>Time interval</strong>: for long MD simulations, you can appropriately increase the time interval to reduce the calculation amount. Usually analyzing once every 1-2 ns can obtain good statistical results.</p></li>
+<li><p><strong>Parallel computing</strong>: setting an appropriate <code class="docutils literal notranslate"><span class="pre">n_kernels</span></code> value in settings.ini, or with option <code class="docutils literal notranslate"><span class="pre">-4</span></code> of the MM-PBSA Files menu, can utilize multi-core CPU to accelerate calculation; <code class="docutils literal notranslate"><span class="pre">use_gpu</span> <span class="pre">=</span> <span class="pre">&quot;y&quot;</span></code> additionally runs the MM pairwise kernel and the PB multigrid solver on the GPU.</p></li>
+<li><p><strong>Result visualization</strong>: the generated pdb file can be opened with software such as PyMOL to view the distribution of residue binding energy (colored by B factor).</p></li>
 </ol>
 </section>
 <section id="frequently-asked-questions">
 <h2>Frequently Asked Questions<a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h2>
-<p>### How to handle large systems?</p>
+<section id="how-to-handle-large-systems">
+<h3>How to handle large systems?<a class="headerlink" href="#how-to-handle-large-systems" title="Link to this heading"></a></h3>
 <p>For large systems, you can try the following optimization measures:</p>
 <ul class="simple">
 <li><p>Increase the time interval to reduce the number of analyzed frames</p></li>
-<li><p>Increase the nkernels value to utilize more CPU cores</p></li>
-<li><p>Use smaller cutoff distance (by modifying the r_cutoff parameter)</p></li>
+<li><p>Increase the <code class="docutils literal notranslate"><span class="pre">n_kernels</span></code> value in settings.ini to utilize more CPU cores</p></li>
+<li><p>Turn on the GPU calculation (<code class="docutils literal notranslate"><span class="pre">use_gpu</span> <span class="pre">=</span> <span class="pre">&quot;y&quot;</span></code>)</p></li>
+<li><p>Use a smaller cutoff distance for the MM calculation (option 5 of the MM-PBSA Parameters page, or <code class="docutils literal notranslate"><span class="pre">r_cutoff</span></code> in settings.ini)</p></li>
 </ul>
-<p>### How to improve calculation accuracy?</p>
+</section>
+<section id="how-to-improve-calculation-accuracy">
+<h3>How to improve calculation accuracy?<a class="headerlink" href="#how-to-improve-calculation-accuracy" title="Link to this heading"></a></h3>
 <p>Methods to improve calculation accuracy include:</p>
 <ul class="simple">
 <li><p>Ensure good trajectory quality and correct PBC handling</p></li>
 <li><p>Increase the number of sampling points, i.e., reduce the time interval</p></li>
-<li><p>Adjust PB parameters, such as grid size, solvent dielectric constant, etc.</p></li>
+<li><p>Use a finer PB mesh (the <code class="docutils literal notranslate"><span class="pre">fine</span></code> preset, or a smaller <code class="docutils literal notranslate"><span class="pre">df</span></code>)</p></li>
+<li><p>Adjust PB parameters, such as the solute dielectric constant, salt concentration, etc.</p></li>
 </ul>
-<p>### How to interpret calculation results?</p>
-<p>A larger negative value of binding free energy indicates stronger binding. Usually, the calculation results will give the following energy terms:</p>
+</section>
+<section id="how-to-interpret-calculation-results">
+<h3>How to interpret calculation results?<a class="headerlink" href="#how-to-interpret-calculation-results" title="Link to this heading"></a></h3>
+<p>A larger negative value of binding free energy indicates stronger binding. The summary (analysis option 1) gives the following energy terms, all in kJ/mol:</p>
 <ul class="simple">
-<li><p>ΔG_bind: Total binding free energy</p></li>
-<li><p>ΔH: Enthalpy change</p></li>
-<li><p>TΔS: Entropy contribution</p></li>
-<li><p>ΔE_vdw: Van der Waals interaction energy</p></li>
-<li><p>ΔE_elec: Electrostatic interaction energy</p></li>
-<li><p>ΔG_polar: Polar solvation free energy</p></li>
-<li><p>ΔG_nonpolar: Non-polar solvation free energy</p></li>
+<li><p>ΔH: enthalpy change, <code class="docutils literal notranslate"><span class="pre">ΔMM</span> <span class="pre">+</span> <span class="pre">ΔPB</span> <span class="pre">+</span> <span class="pre">ΔSA</span></code></p></li>
+<li><p>ΔMM: molecular mechanics interaction energy (<code class="docutils literal notranslate"><span class="pre">Δelec</span> <span class="pre">+</span> <span class="pre">ΔvdW</span></code>)</p></li>
+<li><p>ΔPB / ΔSA: polar / nonpolar solvation contribution</p></li>
+<li><p>-TΔS: entropy contribution of the interaction entropy method</p></li>
+<li><p>ΔG: binding free energy, <code class="docutils literal notranslate"><span class="pre">ΔH</span> <span class="pre">-</span> <span class="pre">TΔS</span></code></p></li>
+<li><p>Ki: the corresponding inhibition constant in nM</p></li>
 </ul>
 <p>For more detailed information, please refer to the <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a> chapter.</p>
+</section>
 </section>
 </section>
 
@@ -347,6 +453,10 @@ protein_ligand<span class="w">  </span><span class="c1"># System name</span>
 <footer>
   <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
     
+    <a href="usage.html" class="btn btn-neutral float-right" title="Usage">下一章 <span class="fa fa-arrow-right"></span></a>
+    
+    
+    <a href="installation.html" class="btn btn-neutral float-left" title="Installation"><span class="fa fa-arrow-left"></span> 上一章</a>
     
   </div>
 
@@ -357,10 +467,10 @@ protein_ligand<span class="w">  </span><span class="c1"># System name</span>
         &copy; Copyright 2025, Supernova.
     </p>
   </div>
-  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 8.1.3 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
+  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 9.2.0 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
   <!-- 添加额外的页脚内容 -->
   <div class="extrafooter">
-    <p>如有任何问题或建议，请在 <a href="https://github.com/your_username/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
+    <p>如有任何问题或建议，请在 <a href="https://github.com/supernova4869/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
   </div>
   
 </footer>

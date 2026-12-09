@@ -33,6 +33,8 @@ make.bat html
 
 After building is complete, you can find the generated HTML documentation in the `docs/_build/html` directory. Open the `index.html` file with a browser to view the complete documentation.
 
+The Chinese manual (the `*_zh.rst` pages) is built with `make html-zh` into `docs/_build/zh/html`; open its `index_zh.html`. See [README_DOCS.md](README_DOCS.md).
+
 ## Documentation Structure
 
 This documentation contains the following main sections:
@@ -40,7 +42,7 @@ This documentation contains the following main sections:
 - **Homepage**: Project overview and main feature introduction
 - **Introduction**: Basic principles of the MM-PBSA method and advantages of s_mmpbsa
 - **Installation**: System requirements and installation steps
-- **Quick Start**: Basic usage流程 and examples
+- **Quick Start**: Basic usage workflow and examples
 - **Usage Guide**: Detailed feature descriptions and parameter settings
 - **API Documentation**: Developer reference documentation
 - **FAQ**: Frequently asked questions and answers
@@ -56,8 +58,8 @@ If you find errors in the documentation or have suggestions for improvement, we 
 
 If you have any questions, please contact the project maintainer:
 
-- Email: email@example.com
-- QQ Group: 123456789
+- Email: zhangjiaxing7137@tju.edu.cn
+- QQ Group: 864191465
 
 ## License
 

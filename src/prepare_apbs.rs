@@ -560,17 +560,23 @@ mod tests {
         assert_eq!(names.len(), 3, "no complex/ligand calcs expected: {names:?}");
     }
 
-    /// Detector for a pre-existing APOLAR flake (present on pristine HEAD,
-    /// unrelated to the warm start): the same frame solved twice with an
-    /// intermediate frame in between occasionally disagrees — e.g. com_SAS
-    /// atom 0 flips between 84.3585 and 84.5109 A^2 — when solver runs from
-    /// concurrent test threads interleave.  Suspect: the process-global
-    /// SURF_CACHE in apbs-generic (single-entry per-atom-surface cache).
-    /// Ignored so the suite stays green; run explicitly when investigating:
-    /// `cargo test --bin s_mmpbsa sas_concurrency_detector -- --nocapture`
+    /// The same frame solved twice, with an intermediate frame in between,
+    /// gives bit-identical SAS values — also while the other tests run their
+    /// own solves on their threads.
+    ///
+    /// The SAS values used to flip between two discretizations: the APOLAR
+    /// calculation received the surfaces that the PB dielectric of the same
+    /// molecule had built on its larger reference sphere whenever that entry
+    /// was still in the process-global surface cache, and built its own
+    /// otherwise.  The cache is keyed by the reference sphere as well now
+    /// (see `surfaces_are_not_shared_across_reference_spheres` in
+    /// apbs-generic).  Only the APOLAR calcs are compared: the second solve
+    /// of frame B is warm-started from its first one, so its ELEC values
+    /// merely agree within the solver tolerance (see
+    /// `warm_start_seeds_the_next_frame_and_matches_cold_start`).
     #[test]
-    #[ignore = "pre-existing APOLAR/SURF_CACHE concurrency flake, see comment"]
-    fn sas_concurrency_detector() {
+    fn sas_solve_is_reproducible_between_other_solves() {
+        use crate::apbs_runner::SolverCalcKind;
         let aps = tiny_aps([0.4, -0.2, -0.2]);
         let coord_a =
             Array2::from_shape_vec((3, 3), vec![0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 9.0, 0.0, 0.0])
@@ -595,10 +601,18 @@ mod tests {
         let r1 = run_apbs_in_process_text(&text_b, &mols_b).unwrap();
         let _a = run_apbs_in_process_text(&text_a, &mols_a).unwrap();
         let r2 = run_apbs_in_process_text(&text_b, &mols_b).unwrap();
-        for (c1, c2) in r1.calcs.iter().zip(r2.calcs.iter()) {
-            assert_eq!(c1.name, c2.name);
-            for (i, (&v1, &v2)) in c1.per_atom.iter().zip(c2.per_atom.iter()).enumerate() {
-                assert_eq!(v1.to_bits(), v2.to_bits(), "{} atom {i}: {v1} vs {v2}", c1.name);
+        let apolar = |run: &crate::apbs_runner::SolverRun| -> Vec<(String, Vec<f64>)> {
+            run.calcs.iter()
+                .filter(|c| c.kind == SolverCalcKind::Apolar)
+                .map(|c| (c.name.clone(), c.per_atom.clone()))
+                .collect()
+        };
+        let (first, second) = (apolar(&r1), apolar(&r2));
+        assert_eq!(first.len(), 3, "com/rec/lig SAS calcs expected");
+        for ((name, v1), (_, v2)) in first.iter().zip(second.iter()) {
+            assert_eq!(v1.len(), v2.len(), "{name}");
+            for (i, (&a, &b)) in v1.iter().zip(v2.iter()).enumerate() {
+                assert_eq!(a.to_bits(), b.to_bits(), "{name} atom {i}: {a} vs {b}");
             }
         }
     }
@@ -657,9 +671,7 @@ mod tests {
             "frame B must seed from frame A's potentials"
         );
         // The same six ELEC calcs, in the same order.  Only ELEC results are
-        // compared: the warm start only touches PB solves, and the APOLAR
-        // (SAS) path has a pre-existing concurrency flake of its own (see
-        // the ignored sas_concurrency_detector test below).
+        // compared: the warm start only touches PB solves.
         use crate::apbs_runner::SolverCalcKind;
         let cold_elec: Vec<_> = cold
             .calcs

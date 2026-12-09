@@ -62,7 +62,7 @@ impl Settings {
             exit_on_error: false,
             use_gpu: false,
             gpu_precision: "fp64".to_string(),
-            pb_fast_path: true,
+            pb_fast_path: false,
             last_opened: String::new(),
         }
     }
@@ -109,7 +109,9 @@ impl Settings {
         let use_gpu = get_settings_bool(&use_gpu);
         let gpu_precision = parse_param(&setting_values, "gpu_precision", "\"fp64\"".to_string());
         let gpu_precision = gpu_precision.trim_matches('"').to_string();
-        let pb_fast_path = parse_param(&setting_values, "pb_fast_path", "\"y\"".to_string());
+        // pb_fast_path is off unless the key turns it on, like Settings::new()
+        // and the pb_fast_path = "n" line of the shipped settings.ini.
+        let pb_fast_path = parse_param(&setting_values, "pb_fast_path", "\"n\"".to_string());
         let pb_fast_path = get_settings_bool(&pb_fast_path);
         let last_opened = parse_param(&setting_values, "last_opened", "\"\"".to_string());
         let last_opened = last_opened[1..last_opened.len() - 1].to_string();
@@ -256,17 +258,22 @@ mod tests {
     }
 
     #[test]
-    fn pb_fast_path_defaults_on_and_can_be_disabled() {
+    fn pb_fast_path_defaults_off_and_can_be_enabled() {
+        // An absent key must mean the same as the "n" of the shipped
+        // settings.ini (the pre-1.4.2 default was "y").
+        let settings = Settings::new();
+        assert!(!settings.pb_fast_path, "pb_fast_path must default to off");
+
         let path = std::env::temp_dir().join("s_mmpbsa_settings_pb_fast.ini");
         fs::write(&path, "mm = \"y\"\n").unwrap();
         let settings = Settings::from(&path);
         fs::remove_file(&path).ok();
-        assert!(settings.pb_fast_path, "pb_fast_path must default to on");
+        assert!(!settings.pb_fast_path, "an absent pb_fast_path key must default to off");
 
-        fs::write(&path, "pb_fast_path = \"n\"\n").unwrap();
+        fs::write(&path, "pb_fast_path = \"y\"\n").unwrap();
         let settings = Settings::from(&path);
         fs::remove_file(&path).ok();
-        assert!(!settings.pb_fast_path);
+        assert!(settings.pb_fast_path);
     }
 
     #[test]

@@ -147,16 +147,22 @@ pub fn analyze_controller(sm_results: &SMResults, sys_name: &str, settings: &Set
                     continue;
                 }
                 println!("Writing pdb and pml file(s)...");
+                let mut drawn = false;
                 for sm_result in &sm_results.sm_results {
                     let def_name = format!("MMPBSA_binding_energy_{}.pdb", sys_name);
                     write_pdb_with_bf(sm_result, &def_name, &ts_ids, &env::current_dir().unwrap(), 
                             &(0..sm_result.atom_res.len()).collect(), true);
                     let pml_name = format!("MMPBSA_binding_energy_{}.pml", sys_name);
                     let png_name = format!("MMPBSA_binding_energy_{}", sys_name);
-                    write_pml(&pml_name, &def_name, &png_name, &env::current_dir().unwrap(), settings);
+                    drawn |= write_pml(&pml_name, &def_name, &png_name, &env::current_dir().unwrap(), settings);
                 }
                 println!("Finished writing pdb file(s) with binding energy information.");
-                println!("Finished drawing figures with pml file(s) by PyMOL.");
+                if drawn {
+                    println!("Finished drawing figures with pml file(s) by PyMOL.");
+                } else if pymol_program(settings).is_none() {
+                    println!("PyMOL is not configured, so the pml file(s) were written but not run.");
+                    println!("Open them in PyMOL, or set `pymol_path` in settings.ini and run this option again, to draw the figures.");
+                }
             },
             Ok(0) => {
                 println!("");
@@ -229,7 +235,17 @@ fn get_time_index(time_range: &Vec<f64>, tmin: f64, tmax: f64) -> Vec<usize> {
     }).collect()
 }
 
-fn write_pml(pml_name: &String, def_name: &String, png_name: &String, wd: &Path, settings: &Settings) {
+/// The PyMOL program named by `pymol_path`, when one is configured.  The
+/// setting is absent when no settings.ini was found, and an empty entry also
+/// means "not configured".
+fn pymol_program(settings: &Settings) -> Option<&str> {
+    settings.pymol_path.as_deref().map(str::trim).filter(|p| !p.is_empty())
+}
+
+/// Writes the PyMOL script of one figure and runs PyMOL on it.  Returns
+/// whether PyMOL was launched: without a configured PyMOL the script is
+/// still written and only the run is skipped.
+fn write_pml(pml_name: &String, def_name: &String, png_name: &String, wd: &Path, settings: &Settings) -> bool {
     let mut pml_file = fs::File::create(wd.join(pml_name)).unwrap();
     writeln!(pml_file, "cmd.load(\"{}\", \"complex\")", def_name).unwrap();
     writeln!(pml_file, "select protein, polymer.protein").unwrap();
@@ -241,16 +257,22 @@ fn write_pml(pml_name: &String, def_name: &String, png_name: &String, wd: &Path,
     writeln!(pml_file, "ray 1920, 1080, async=1").unwrap();
     writeln!(pml_file, "png {}, 1920, 1080, 300, 1, 1", png_name).unwrap();
     writeln!(pml_file, "quit").unwrap();
-    let result = Command::new(settings.pymol_path.as_ref().unwrap())
+    let pymol_path = match pymol_program(settings) {
+        Some(path) => path,
+        None => return false,
+    };
+    let result = Command::new(pymol_path)
         .args(vec!["-cq", wd.join(pml_name).as_os_str().to_str().unwrap()])
         .stdout(Stdio::null())
         .spawn();
     match result {
         Ok(mut child) => {
             child.wait().ok();
+            true
         }
         Err(_) => {
-            eprintln!("The configured PyMOL '{}' not found.", settings.pymol_path.as_ref().unwrap());
+            eprintln!("The configured PyMOL '{}' not found.", pymol_path);
+            false
         }
     }
 }
@@ -557,5 +579,37 @@ mod plotting {
 mod plotting {
     pub fn draw_chart(_results: &super::SMResult, _wd: &super::Path, _sys_name: &String) {
         println!("MUSL mode: skipping chart drawing");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Analysis option -1 used to panic when no settings.ini was found: the
+    /// pml script must still be written and only the PyMOL run be skipped.
+    #[test]
+    fn pml_is_written_without_a_configured_pymol() {
+        let wd = env::temp_dir().join("s_mmpbsa_pml_without_pymol");
+        fs::create_dir_all(&wd).unwrap();
+        let pml_name = "test.pml".to_string();
+        let settings = Settings::new();
+        assert!(settings.pymol_path.is_none());
+
+        let launched = write_pml(&pml_name, &"test.pdb".to_string(), &"test".to_string(), &wd, &settings);
+
+        assert!(!launched);
+        let script = fs::read_to_string(wd.join(&pml_name)).unwrap();
+        assert!(script.starts_with("cmd.load(\"test.pdb\", \"complex\")"));
+        fs::remove_dir_all(&wd).unwrap();
+    }
+
+    #[test]
+    fn pymol_program_treats_blank_entries_as_not_configured() {
+        let mut settings = Settings::new();
+        settings.pymol_path = Some("  ".to_string());
+        assert!(pymol_program(&settings).is_none());
+        settings.pymol_path = Some("pymol".to_string());
+        assert_eq!(pymol_program(&settings), Some("pymol"));
     }
 }

@@ -10,6 +10,7 @@
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 import os
+import re
 import sys
 import sphinx_rtd_theme
 
@@ -22,9 +23,13 @@ project = "s_mmpbsa"
 copyright = "2025, Supernova"
 author = "Supernova"
 
-# The full version, including alpha/beta/rc tags
-release = "1.0.0"
-version = "1.0"
+# The full version, including alpha/beta/rc tags.
+# Read from Cargo.toml, the single source of truth, so the documented
+# version cannot lag behind the program.
+_repo_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+with open(os.path.join(_repo_root, "Cargo.toml"), encoding="utf-8") as _cargo:
+    release = re.search(r'^version\s*=\s*"([^"]+)"', _cargo.read(), re.MULTILINE).group(1)
+version = release
 
 
 # -- General configuration ---------------------------------------------------
@@ -55,6 +60,32 @@ templates_path = ["_templates"]
 # This is also used if you do content translation via gettext catalogs.
 # Usually you set "language" from the command line for these cases.
 language = "en_US"
+
+# The two languages have their own source files: the English pages are
+# `<page>.rst`, the Chinese ones `<page>_zh.rst`.  Each build contains one
+# language, chosen by the `language` setting (see `_select_language` below).
+# Read the Docs builds the Chinese translation of the project with
+# `-D language=zh_CN`; a local build does the same with `make html-zh`.
+zh_pages = [
+    "index_zh", "introduction_zh", "installation_zh", "quick_start_zh",
+    "usage_zh", "api_zh", "faq_zh",
+]
+en_pages = [page[:-3] for page in zh_pages]
+
+
+def _select_language(app, config):
+    """Build the Chinese pages for language=zh_CN, the English ones otherwise."""
+    is_zh = config.language.lower().replace("-", "_") == "zh_cn"
+    config.root_doc = "index_zh" if is_zh else "index"
+    # The pages of the other language are left out of the build entirely, so
+    # that neither site carries untranslated pages.
+    config.exclude_patterns += [f"{page}.rst" for page in (en_pages if is_zh else zh_pages)]
+    # Used by _templates/layout.html for the version and language links.
+    config.html_context["site_language"] = "zh_CN" if is_zh else "en"
+
+
+def setup(app):
+    app.connect("config-inited", _select_language)
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.

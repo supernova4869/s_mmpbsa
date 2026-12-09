@@ -7,7 +7,7 @@ program_set:
   debug: false                          # keep intermediate PB/SA files
   use_gpu: true                         # run the MM pairwise kernel on the GPU (CPU fallback when unsupported)
   gpu_precision: fp32                   # GPU floating-point precision: "fp64" (default, double, requires SHADER_F64) or "fp32" (single, all GPUs incl. AMD, slight precision loss); automatically switched to fp32 when an AMD GPU is detected
-  pb_fast_path: true                    # use the optimized PB paths (parallel coefficient fill, GPU buffer reuse, cached prolongation weights); off = plain serial fill and fresh per-solve GPU buffers
+  pb_fast_path: true                    # use the optimized PB paths: one shared grid over all frames (union bounds, exact warm start), parallel coefficient fill, GPU buffer reuse, cached prolongation weights; off = every frame gridded from its own bounds with the plain serial fill
   show_progress: true                   # show the progress bars of trajectory processing (trjconv/reading)
   trj: md.xtc                           # trajectory file (xtc/trr/gro/pdb)
   tpr: md.tpr                           # run input file
@@ -18,7 +18,7 @@ mm_set:
   electric_screening: true              # electrostatic screening (J. Chem. Inf. Model. 2021, 61, 2454)
   interaction_entropy: true             # interaction entropy (-TDS); turning it off speeds the run up a lot
   rec_grp: Protein                      # receptor group name of the index file
-  lig_grp: ''                           # ligand group name; empty = solvation-only calculation
+  lig_grp: BEC                           # ligand group name; empty = solvation-only calculation
   start_time: 0.0                       # first time to analyze (ns)
   end_time: .inf                        # last time to analyze (ns); .inf = until the end
   dt: 1.0                               # time interval between analyzed frames (ns)
@@ -54,7 +54,7 @@ pba_set:
   srad: 1.4                             # probe radius (A)
   gamma: 0.0226778                      # surface tension (kJ/mol/A^2)
   press: 0.0                            # pressure for the SAV term (kJ/mol/A^3)
-  bconc: 3.84982                        # solvent bulk density (A^-3)
+  bconc: 3.84982                        # SA offset beta (kJ/mol) of E_np = gamma*SASA + beta, added once per molecule (AMBER surfoff)
   sdens: 10.0                           # surface point density
   dpos: 0.2                             # spacing of the volume-integration grid (A)
   grid: [0.1, 0.1, 0.1]                 # explicit apolar integration grid spacing (A); keep [0.1, 0.1, 0.1]

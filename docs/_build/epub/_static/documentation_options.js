@@ -1,6 +1,6 @@
 const DOCUMENTATION_OPTIONS = {
-    VERSION: '1.0.0',
-    LANGUAGE: 'zh-CN',
+    VERSION: '1.4.2',
+    LANGUAGE: 'en-US',
     COLLAPSE_INDEX: false,
     BUILDER: 'epub',
     FILE_SUFFIX: '.xhtml',

@@ -9,7 +9,7 @@ This documentation contains the following main sections:
 - **Homepage**: Project overview and main feature introduction
 - **Introduction**: Basic principles of the MM-PBSA method and advantages of s_mmpbsa
 - **Installation**: System requirements and installation steps
-- **Quick Start**: Basic usage流程 and examples
+- **Quick Start**: Basic usage workflow and examples
 - **Usage Guide**: Detailed feature descriptions and parameter settings
 - **API Documentation**: Developer reference documentation
 - **FAQ**: Frequently asked questions and answers
@@ -89,8 +89,35 @@ make.bat epub
 
 Project documentation is also hosted on the ReadTheDocs platform, and you can access it directly in your browser:
 
-- Stable version: https://s-mmpbsa.readthedocs.io/en/stable/
-- Development version: https://s-mmpbsa.readthedocs.io/en/latest/
+- English:
+  - Stable version: https://s-mmpbsa.readthedocs.io/en/stable/
+  - Development version: https://s-mmpbsa.readthedocs.io/en/latest/
+- Chinese:
+  - Stable version: https://s-mmpbsa.readthedocs.io/zh_CN/stable/
+  - Development version: https://s-mmpbsa.readthedocs.io/zh_CN/latest/
+
+## Building the Chinese Manual
+
+The two languages have their own source files (`<page>.rst` in English, `<page>_zh.rst` in Chinese), and every build contains one language: `make html` builds the English manual, `make html-zh` builds the Chinese one with `language=zh_CN`, with a Chinese table of contents, entry page and cross-references.
+
+```bash
+cd docs
+make html-zh
+```
+
+The output is written to `docs/_build/zh/html`; open its `index_zh.html` in a browser. `make epub-zh` and `make latex-zh` give the EPUB and LaTeX output of the Chinese manual. On Windows, call Sphinx directly:
+
+```batch
+cd docs
+sphinx-build -M html . _build\zh -D language=zh_CN
+```
+
+Read the Docs publishes the Chinese manual the same way. There every language is a project of its own:
+
+1. Add a second project that imports the same repository, and select Chinese (zh_CN) in the Language dropdown of its settings.
+2. Log in, open the page of the main (English) project (`https://app.readthedocs.org/projects/s-mmpbsa/`), go to its Translations page and add the Chinese project as a translation.
+
+Read the Docs then builds that translation project with `sphinx-build -D language=zh_CN`, and `docs/conf.py` uses `index_zh` as the entry page and includes only the `*_zh.rst` pages; the Chinese manual is served under `https://s-mmpbsa.readthedocs.io/zh_CN/<version>/`.
 
 ## Contributing to Documentation
 
@@ -105,5 +132,5 @@ The documentation is written in reStructuredText format, and the main content fi
 
 If you have any questions, please contact the project maintainer:
 
-- Email: email@example.com
-- QQ Group: 123456789
+- Email: zhangjiaxing7137@tju.edu.cn
+- QQ Group: 864191465

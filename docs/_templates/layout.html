@@ -27,6 +27,7 @@
 </div>
 {% endif %}
 {% endif %}
+{%- set site_version = current_version if READTHEDOCS and current_version else 'latest' %}
 <div class="searchbox" role="search">
   <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
@@ -35,10 +36,16 @@
       <span class="fa fa-caret-down"></span>
     </span>
     <div class="rst-other-versions">
+      {# 版本链接指向当前语言的站点；site_language 由 conf.py 按 language 设置 #}
       <dl>
         <dt>版本</dt>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/stable/">稳定版</a></dd>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">开发版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/{{ site_language }}/stable/">稳定版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/{{ site_language }}/latest/">开发版</a></dd>
+      </dl>
+      <dl>
+        <dt>语言</dt>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/{{ site_version }}/">中文</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/{{ site_version }}/">English</a></dd>
       </dl>
     </div>
   </div>
@@ -96,7 +103,7 @@
   {%- block extrafooter %}
   <!-- 添加额外的页脚内容 -->
   <div class="extrafooter">
-    <p>如有任何问题或建议，请在 <a href="https://github.com/your_username/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
+    <p>如有任何问题或建议，请在 <a href="https://github.com/supernova4869/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
   </div>
   {% endblock %}
 </footer>

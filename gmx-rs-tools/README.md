@@ -26,17 +26,16 @@ in-memory serializer from GROMACS 2021 on).
 
 ## Building and running
 
-The crate uses `indicatif` (and, through it, `console`) for the progress bar of
-the streaming tools; everything else is implemented from scratch.  Both crates
-are in the local registry, so the build works offline:
+The crate is a member of the s_mmpbsa workspace and is linked into the
+`s_mmpbsa` executable as a library; `s_mmpbsa/src/gmx.rs` is the code that
+drives it.  `cargo build --release` in the repository root builds it together
+with s_mmpbsa.  The crate uses `indicatif` (and, through it, `console`) for the
+progress bar of the streaming tools; everything else is implemented from
+scratch.
 
-```console
-$ cd rust/gmx-rs-tools
-$ cargo build --release
-$ ./target/release/gmx-rs-tools            # usage
-```
-
-The binary is a multicall driver, like `gmx`:
+The command front ends form a multicall driver, like `gmx` (the `[[bin]]`
+target of the standalone `gmx-rs-tools` binary is commented out in
+`Cargo.toml`; s_mmpbsa calls the same front ends in-process):
 
 ```console
 $ gmx-rs-tools dump -f traj.xtc

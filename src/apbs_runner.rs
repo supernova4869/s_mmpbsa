@@ -694,7 +694,10 @@ fn warm_start_enabled() -> bool {
     }
 }
 
-/// Whether warm-start seeding runs with the pb_fast_path (default on).
+/// Whether warm-start seeding runs with the pb_fast_path setting.  The
+/// switch starts as on so that solver runs without a settings file (the unit
+/// tests) exercise the optimized path; s_mmpbsa applies the setting, which
+/// defaults to off, through `set_pb_warm_start` when it starts.
 /// The test override (`set_warm_start_override`) takes precedence.
 static WARM_START_PB_FAST: AtomicBool = AtomicBool::new(true);
 

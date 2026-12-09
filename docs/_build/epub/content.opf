@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<package xmlns="http://www.idpf.org/2007/opf" version="3.0" xml:lang="zh_CN"
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" xml:lang="en_US"
  unique-identifier="unknown"
  prefix="ibooks: http://vocabulary.itunes.apple.com/rdf/ibooks/vocabulary-extensions-1.0/">
   <metadata xmlns:opf="http://www.idpf.org/2007/opf"
         xmlns:dc="http://purl.org/dc/elements/1.1/">
-    <dc:language>zh_CN</dc:language>
+    <dc:language>en_US</dc:language>
     <dc:title>s_mmpbsa</dc:title>
     <dc:description>unknown</dc:description>
     <dc:creator>Supernova</dc:creator>
@@ -12,9 +12,9 @@
     <dc:publisher>Supernova</dc:publisher>
     <dc:rights>2025, Supernova</dc:rights>
     <dc:identifier id="unknown">unknown</dc:identifier>
-    <dc:date>2025-09-01T04:08:34Z</dc:date>
-    <meta property="dcterms:modified">2025-09-01T04:08:34Z</meta>
-    <meta property="ibooks:version">1.0</meta>
+    <dc:date>2026-12-09T10:33:02Z</dc:date>
+    <meta property="dcterms:modified">2026-12-09T10:33:02Z</meta>
+    <meta property="ibooks:version">1.4.2</meta>
     <meta property="ibooks:specified-fonts">true</meta>
     <meta property="ibooks:binding">true</meta>
     <meta property="ibooks:scroll-axis">vertical</meta>
@@ -39,7 +39,8 @@
     <item id="epub-14" href="_static/minus.png" media-type="image/png" />
     <item id="epub-15" href="_static/plus.png" media-type="image/png" />
     <item id="epub-16" href="_static/pygments.css" media-type="text/css" />
-    <item id="epub-17" href="_static/style.css" media-type="text/css" />
+    <item id="epub-17" href="_static/sphinx_autodoc_typehints.css" media-type="text/css" />
+    <item id="epub-18" href="_static/style.css" media-type="text/css" />
   </manifest>
   <spine toc="ncx" page-progression-direction="ltr">
     <itemref idref="epub-3" />
@@ -47,9 +48,9 @@
     <itemref idref="epub-4" />
     <itemref idref="epub-6" />
     <itemref idref="epub-7" />
+    <itemref idref="epub-0" />
     <itemref idref="epub-1" />
     <itemref idref="epub-2" />
-    <itemref idref="epub-0" linear="no" />
   </spine>
   <guide>
     <reference type="toc" title="Table of Contents" href="index.xhtml" />

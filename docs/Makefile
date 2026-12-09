@@ -18,3 +18,11 @@ help:
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
 %: Makefile
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+
+# The Chinese manual (the *_zh.rst pages): built with language=zh_CN, the way
+# Read the Docs builds the zh_CN translation of the project.  The output goes
+# to _build/zh/<format>, apart from the English one.
+#   make html-zh
+.PHONY: html-zh epub-zh latex-zh
+html-zh epub-zh latex-zh:
+	@$(SPHINXBUILD) -M $(@:%-zh=%) "$(SOURCEDIR)" "$(BUILDDIR)/zh" $(SPHINXOPTS) -D language=zh_CN $(O)

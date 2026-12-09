@@ -2,7 +2,7 @@
 //!
 //! `s_mmpbsa` used to shell out to `gmx dump`, `gmx trjconv`,
 //! `gmx convert-tpr` and `gmx make_ndx`.  Those four tools are now provided by
-//! the vendored `gmx-rs-tools` crate (the Rust port in `gmx-rs-tools/`), which
+//! the `gmx-rs-tools` crate (the Rust port in `gmx-rs-tools/`), which
 //! is linked into the s_mmpbsa binary, so no external GROMACS program is
 //! needed.
 //!
@@ -244,13 +244,16 @@ fn gmx_or_advice(settings: &Settings, tpr_path: &str) -> String {
     }
 }
 
-/// Explains what to do when GROMACS is needed but not configured.
+/// Explains what to do when the built-in tools could not read a run input
+/// file and no usable GROMACS program is available (none configured, or the
+/// configured one failed).
 fn no_gmx_advice() -> ! {
     println!(
-        "s_mmpbsa needs GROMACS only for run input files written before GROMACS 2021.\n\
-         Either set `gmx_path` in settings.ini to the gmx program, or re-convert the run\n\
-         input file once on a machine that has GROMACS with\n\
-         `gmx convert-tpr -s old.tpr -o new.tpr` and use the converted file."
+        "s_mmpbsa reads run input files (GROMACS 4.0 and later) with its built-in tools;\n\
+         an external GROMACS program is used only as a fallback for files they cannot read.\n\
+         Check that the file is an intact run input file, or set `gmx_path` in settings.ini\n\
+         to a working gmx program (the file can also be re-written with\n\
+         `gmx convert-tpr -s old.tpr -o new.tpr`)."
     );
     println!("Press ENTER to exit.");
     let _ = std::io::stdin().read_line(&mut String::new());

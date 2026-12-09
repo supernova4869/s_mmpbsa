@@ -1,7 +1,7 @@
 //! Reads the processed trajectory that the MM-PBSA calculation runs on.
 //!
 //! Coordinates used to be decoded with the `xdrfile` crate, i.e. the C library
-//! bundled with the GROMACS sources.  They are now read through the vendored
+//! bundled with the GROMACS sources.  They are now read through the
 //! `gmx-rs-tools` reader, the same streaming reader that `trjconv` and
 //! `dump -f` use, so trajectories are handled by the code that is already
 //! linked into the binary (and the crate's C dependency is gone).

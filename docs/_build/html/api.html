@@ -7,18 +7,19 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>API Documentation &mdash; s_mmpbsa 1.0.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+  <title>API Documentation &mdash; s_mmpbsa 1.4.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/style.css?v=83ec55bd" />
+      <link rel="stylesheet" type="text/css" href="_static/style.css?v=f4995474" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=855fc74a"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=b04ae7d5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=31b82060"></script>
     <script src="_static/js/theme.js"></script>
@@ -60,14 +61,20 @@
   <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"> 版本</span>
-      v: 1.0
+      v: 1.4.2
       <span class="fa fa-caret-down"></span>
     </span>
     <div class="rst-other-versions">
+      
       <dl>
         <dt>版本</dt>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/stable/">稳定版</a></dd>
-        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">开发版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/stable/">稳定版</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/latest/">开发版</a></dd>
+      </dl>
+      <dl>
+        <dt>语言</dt>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/zh_CN/latest/">中文</a></dd>
+        <dd><a href="https://s-mmpbsa.readthedocs.io/en/latest/">English</a></dd>
       </dl>
     </div>
   </div>
@@ -77,7 +84,7 @@
               <p class="caption" role="heading"><span class="caption-text">Content Overview</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#introduction-to-mm-pb-sa-method">Introduction to MM-PBSA Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#introduction-to-mm-pbsa-method">Introduction to MM-PBSA Method</a></li>
 <li class="toctree-l2"><a class="reference internal" href="introduction.html#why-choose-s-mmpbsa">Why Choose s_mmpbsa?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="introduction.html#s-mmpbsa-s-basic-workflow">s_mmpbsa’s Basic Workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="introduction.html#application-scenarios">Application Scenarios</a></li>
@@ -87,12 +94,30 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#system-requirements">System Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#system-requirements">System Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#operating-system">Operating System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#hardware-requirements">Hardware Requirements</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#software-dependencies">Software Dependencies</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-methods">Installation Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-methods">Installation Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#windows-system">Windows System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#linux-system">Linux System</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#verifying-installation">Verifying Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#configuring-s-mmpbsa">Configuring s_mmpbsa</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#configuring-s-mmpbsa">Configuring s_mmpbsa</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#configuration-file-location">Configuration File Location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#main-configuration-parameters">Main Configuration Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#frequently-asked-questions">Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#gromacs-not-found">Gromacs Not Found</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#apbs-related-errors">APBS Related Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#plotting-related-errors">Plotting Related Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#performance-issues">Performance Issues</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#getting-help">Getting Help</a></li>
 </ul>
 </li>
@@ -101,29 +126,35 @@
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#basic-workflow">Basic Workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#loading-input-files">Loading Input Files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#setting-trajectory-parameters">Setting Trajectory Parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.html#setting-mm-pb-sa-parameters">Setting MM-PBSA Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#setting-mm-pbsa-parameters">Setting MM-PBSA Parameters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#executing-calculation">Executing Calculation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#analyzing-results">Analyzing Results</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#using-analysis-mode">Using Analysis Mode</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#example-calculating-protein-ligand-binding-energy">Example: Calculating Protein-Ligand Binding Energy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quick_start.html#usage-tips">Usage Tips</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quick_start.html#frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#frequently-asked-questions">Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-handle-large-systems">How to handle large systems?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-improve-calculation-accuracy">How to improve calculation accuracy?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quick_start.html#how-to-interpret-calculation-results">How to interpret calculation results?</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#command-line-parameters">Command Line Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#command-line-options">Command Line Options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#interactive-command-line-interface">Interactive Command Line Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#file-loading">File Loading</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#trajectory-parameter-setting">Trajectory Parameter Setting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#mm-pb-sa-parameter-setting">MM-PBSA Parameter Setting</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usage.html#pb-parameter-setting">PB Parameter Setting</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage.html#sa-parameter-setting">SA Parameter Setting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#mm-pbsa-files">MM-PBSA Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#trajectory-parameters">Trajectory Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#mm-pbsa-parameters">MM-PBSA Parameters</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage.html#pb-and-sa-parameters">PB and SA parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#executing-calculation">Executing Calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#executing-the-calculation">Executing the Calculation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#result-analysis">Result Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#using-analysis-mode">Using Analysis Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#analysis-mode">Analysis Mode</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#alanine-scanning">Alanine Scanning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#batch-mode-with-a-config-file">Batch Mode with a Config File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#settings-ini">settings.ini</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#interpretation-of-calculation-results">Interpretation of Calculation Results</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#notes">Notes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#more-information">More Information</a></li>
@@ -133,20 +164,22 @@
 <li class="toctree-l2"><a class="reference internal" href="#project-structure">Project Structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#main-modules">Main Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#main-module">main Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#menu-modules-fun-para-basic-fun-para-system-fun-para-mmpbsa">Menu Modules (fun_para_basic, fun_para_system, fun_para_mmpbsa)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#mmpbsa-module">mmpbsa Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gpu-module">gpu Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#threads-module">threads Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#analysis-module">analysis Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#parameters-module">parameters Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#settings-module">settings Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gmx-module">gmx Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#parse-tpr-module">parse_tpr Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#parse-ndx-module">parse_ndx Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#parse-xtc-module">parse_xtc Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#pdb-module">pdb Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#pbsa-module">pbsa Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#mm-module">mm Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#read-traj-parse-gro-and-parse-pdb-modules">read_traj, parse_gro and parse_pdb Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#atom-property-atom-radius-and-coefficients-modules">atom_property, atom_radius and coefficients Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#prepare-apbs-and-apbs-runner-modules">prepare_apbs and apbs_runner Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#utils-module">utils Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#settings-module">settings Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#key-data-structures">Key Data Structures</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#smresult-structure">SMResult Structure</a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="#built-in-crates">Built-in Crates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#key-data-structures">Key Data Structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#using-s-mmpbsa-as-a-library">Using s_mmpbsa as a Library</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#extending-s-mmpbsa">Extending s_mmpbsa</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#contribution-guidelines">Contribution Guidelines</a></li>
@@ -182,26 +215,42 @@
 <p>This document provides detailed information about the internal structure and main functions of s_mmpbsa for developers, helping you understand, extend or modify the functionality of s_mmpbsa.</p>
 <section id="project-structure">
 <h2>Project Structure<a class="headerlink" href="#project-structure" title="Link to this heading"></a></h2>
-<p>s_mmpbsa’s project structure is as follows:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>s_mmpbsa/
-├──<span class="w"> </span>src/
-│<span class="w">   </span>├──<span class="w"> </span>main.rs<span class="w">           </span><span class="c1"># Program entry point</span>
-│<span class="w">   </span>├──<span class="w"> </span>mmpbsa.rs<span class="w">         </span><span class="c1"># Main implementation of MM-PBSA calculations</span>
-│<span class="w">   </span>├──<span class="w"> </span>analysis.rs<span class="w">    </span><span class="c1"># Result analysis functionality</span>
-│<span class="w">   </span>├──<span class="w"> </span>parse_tpr.rs<span class="w">      </span><span class="c1"># TPR file parsing</span>
-│<span class="w">   </span>├──<span class="w"> </span>parse_ndx.rs<span class="w">      </span><span class="c1"># NDX file parsing</span>
-│<span class="w">   </span>├──<span class="w"> </span>parse_xtc.rs<span class="w">      </span><span class="c1"># XTC file parsing</span>
-│<span class="w">   </span>├──<span class="w"> </span>pdb.rs<span class="w">            </span><span class="c1"># PDB file processing</span>
-│<span class="w">   </span>├──<span class="w"> </span>pbsa.rs<span class="w">           </span><span class="c1"># PB/SA calculations</span>
-│<span class="w">   </span>├──<span class="w"> </span>mm.rs<span class="w">             </span><span class="c1"># MM calculations</span>
-│<span class="w">   </span>├──<span class="w"> </span>utils.rs<span class="w">          </span><span class="c1"># Utility functions</span>
-│<span class="w">   </span>└──<span class="w"> </span>settings.rs<span class="w">       </span><span class="c1"># Settings management</span>
-├──<span class="w"> </span>examples/<span class="w">             </span><span class="c1"># Example files</span>
-├──<span class="w"> </span>docs/<span class="w">                 </span><span class="c1"># Documentation</span>
-├──<span class="w"> </span>Cargo.toml<span class="w">            </span><span class="c1"># Rust dependency management</span>
-└──<span class="w"> </span>README.md<span class="w">             </span><span class="c1"># Project description</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>s_mmpbsa/
+├── src/                     # the s_mmpbsa binary
+│   ├── main.rs              # Program entry point, command line, config file, settings
+│   ├── fun_para_basic.rs    # "MM-PBSA Files" menu
+│   ├── fun_para_system.rs   # "Trajectory Parameters" menu, trajectory preprocessing
+│   ├── fun_para_mmpbsa.rs   # "MM-PBSA Parameters" menu
+│   ├── mmpbsa.rs            # MM-PBSA calculation, MM energies, alanine scanning
+│   ├── gpu.rs               # GPU (wgpu) MM pairwise kernel
+│   ├── analysis.rs          # Analysis menu, result files, figures
+│   ├── parameters.rs        # Config file, PB and SA parameter sets
+│   ├── settings.rs          # settings.ini
+│   ├── gmx.rs               # Gromacs tools, run in-process
+│   ├── threads.rs           # Thread pool of the MM-PBSA calculations
+│   ├── parse_tpr.rs         # Run input (tpr) file description
+│   ├── parse_ndx.rs         # NDX index files
+│   ├── parse_gro.rs         # GRO files
+│   ├── parse_pdb.rs         # PDB files
+│   ├── read_traj.rs         # Trajectory reader
+│   ├── atom_property.rs     # Per-atom charges, radii, LJ parameters, exclusions
+│   ├── atom_radius.rs       # Atom radius sets (dat/*.dat)
+│   ├── coefficients.rs      # Electrostatic screening coefficient
+│   ├── prepare_apbs.rs      # APBS input and grid of one frame
+│   ├── apbs_runner.rs       # In-process driver of the APBS solver
+│   └── utils.rs             # Utility functions
+├── apbs/                    # Rust port of APBS (apbs-rs, workspace members)
+│   ├── apbs-generic/        # Data structures, input parser
+│   ├── apbs-mg/             # Multigrid PB solver
+│   └── apbs-pmgc/           # Solver kernels, GPU multigrid
+├── gmx-rs-tools/            # Rust port of the Gromacs tools (workspace member)
+├── dat/                     # Atom radius data (ff, amber, Bondi, mBondi, mBondi2)
+├── examples/                # Example files
+├── docs/                    # Documentation
+└── Cargo.toml               # Rust dependency management (workspace)
 </pre></div>
 </div>
+<p>A run goes through the following stages: <code class="docutils literal notranslate"><span class="pre">main</span></code> parses the command line, loads <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> and the optional config file and reads the run input file (<code class="docutils literal notranslate"><span class="pre">gmx::load_tpr</span></code>); the three menu modules (<code class="docutils literal notranslate"><span class="pre">fun_para_basic</span></code>, <code class="docutils literal notranslate"><span class="pre">fun_para_system</span></code>, <code class="docutils literal notranslate"><span class="pre">fun_para_mmpbsa</span></code>) collect the files and parameters, <code class="docutils literal notranslate"><span class="pre">fun_para_system</span></code> preprocesses the trajectory, <code class="docutils literal notranslate"><span class="pre">mmpbsa::fun_mmpbsa_calculations</span></code> runs the calculation and <code class="docutils literal notranslate"><span class="pre">analysis::analyze_controller</span></code> offers the analysis of the results.</p>
 </section>
 <section id="main-modules">
 <h2>Main Modules<a class="headerlink" href="#main-modules" title="Link to this heading"></a></h2>
@@ -209,230 +258,418 @@
 </section>
 <section id="main-module">
 <h2>main Module<a class="headerlink" href="#main-module" title="Link to this heading"></a></h2>
-<p>The main module is the program’s entry point, responsible for handling command line parameters, initializing the environment and coordinating the work of other modules.</p>
+<p>The main module is the program’s entry point, responsible for handling command line parameters, initializing the environment and handing the work to the other modules.</p>
 <p><strong>Main Functions</strong>:
-- Parse command line parameters
-- Initialize program environment
-- Load input files
-- Coordinate MM-PBSA calculations
-- Provide interactive command line interface</p>
+- Parse command line parameters with clap (<code class="docutils literal notranslate"><span class="pre">-f</span></code>, <code class="docutils literal notranslate"><span class="pre">-s</span></code>, <code class="docutils literal notranslate"><span class="pre">-n</span></code>, <code class="docutils literal notranslate"><span class="pre">-a</span></code>, <code class="docutils literal notranslate"><span class="pre">-c</span></code>, <code class="docutils literal notranslate"><span class="pre">-v</span></code>)
+- Read <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> and the optional <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>, and start the thread pool and the GPU solver
+- Enter the analysis mode (<code class="docutils literal notranslate"><span class="pre">-a</span></code>) by loading a saved <code class="docutils literal notranslate"><span class="pre">.sm</span></code> file
+- Load the run input file and open the first interactive menu</p>
 <p><strong>Core Functions</strong>:</p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// Program entry point</span>
 <span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
 
 <span class="c1">// Display welcome message</span>
-<span class="k">fn</span><span class="w"> </span><span class="nf">welcome</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">welcome</span><span class="p">(</span><span class="n">version</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">today</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 
-<span class="c1">// Verify file validity</span>
-<span class="k">fn</span><span class="w"> </span><span class="nf">confirm_file_validity</span><span class="p">(</span><span class="n">path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// Read settings.ini, start the thread pool and check the dat/ folder</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">env_check</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Settings</span><span class="w"> </span><span class="p">{}</span>
 
-<span class="c1">// Get built-in program path</span>
-<span class="k">fn</span><span class="w"> </span><span class="nf">get_built_in_gmx</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// Verify that a file exists and has one of the expected extensions</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">confirm_file_validity</span><span class="p">(</span><span class="n">file_name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">ext_list</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">tpr_path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// Resolve a path starting with "?" to the directory of the tpr file</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">convert_ask_dir</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">tpr_path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+</section>
+<section id="menu-modules-fun-para-basic-fun-para-system-fun-para-mmpbsa">
+<h2>Menu Modules (fun_para_basic, fun_para_system, fun_para_mmpbsa)<a class="headerlink" href="#menu-modules-fun-para-basic-fun-para-system-fun-para-mmpbsa" title="Link to this heading"></a></h2>
+<p>The three menu modules implement the interactive interface described in the <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a> chapter.</p>
+<p><strong>fun_para_basic</strong> (MM-PBSA Files):</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">set_para_basic_tpr</span><span class="p">(</span><span class="n">tpr</span><span class="p">:</span><span class="w"> </span><span class="nc">TPR</span><span class="p">,</span><span class="w"> </span><span class="n">trj_path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">tpr_path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">String</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">ndx_path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Config</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">Settings</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+<p><strong>fun_para_system</strong> (Trajectory Parameters): collects the receptor and ligand groups and the time range, then <code class="docutils literal notranslate"><span class="pre">prepare_system</span></code> extracts the complex with <code class="docutils literal notranslate"><span class="pre">gmx::trjconv</span></code> and <code class="docutils literal notranslate"><span class="pre">gmx::convert_tpr</span></code>, fits it and reads the coordinates (<code class="docutils literal notranslate"><span class="pre">read_traj::read_traj</span></code>). A <code class="docutils literal notranslate"><span class="pre">pdb</span></code> or <code class="docutils literal notranslate"><span class="pre">gro</span></code> input skips this preprocessing and is used as it is.</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">set_para_trj</span><span class="p">(</span><span class="n">trj</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">tpr</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">TPR</span><span class="p">,</span><span class="w"> </span><span class="n">ndx_name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Config</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">tpr_path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">Settings</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// Renumber the receptor and ligand atoms to be continuous, starting at 0</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">normalize_index</span><span class="p">(</span><span class="n">ndx_rec</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">ndx_lig</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+<p><strong>fun_para_mmpbsa</strong> (MM-PBSA Parameters): the calculation switches, the alanine scanning residues, the grid settings, the PB presets, and the <code class="docutils literal notranslate"><span class="pre">PB_settings.yaml</span></code> / <code class="docutils literal notranslate"><span class="pre">SA_settings.yaml</span></code> files. With a config file (<code class="docutils literal notranslate"><span class="pre">-c</span></code>) the calculation starts directly and the program exits after saving the results.</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">set_para_mmpbsa</span><span class="p">(</span><span class="n">time_list</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">time_list_ie</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">coordinates_ie</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Array3</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">tpr</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">TPR</span><span class="p">,</span><span class="w"> </span><span class="n">ndx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Index</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Config</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">aps</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">AtomProperties</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">ndx_rec</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ndx_lig</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">receptor_grp</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w"> </span><span class="n">ligand_grp</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">residues</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Residue</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">Settings</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 </pre></div>
 </div>
 </section>
 <section id="mmpbsa-module">
 <h2>mmpbsa Module<a class="headerlink" href="#mmpbsa-module" title="Link to this heading"></a></h2>
-<p>The mmpbsa module implements the core functionality of MM-PBSA calculations, including energy calculation, alanine scanning, etc.</p>
+<p>The mmpbsa module implements the core functionality of MM-PBSA calculations, including the MM energies, the PB/SA calculation of every frame and alanine scanning.</p>
 <p><strong>Main Functions</strong>:
-- Execute MM-PBSA calculations
+- Run the MM part of the whole trajectory (the interaction entropy frames first, when enabled), then the PB/SA terms frame by frame
+- Calculate the MM energies on the CPU (serial or rayon-parallel) or on the GPU
+- Prepare and solve the PB/SA calculation of a frame and reduce it to per-atom PB and SA terms
 - Implement alanine scanning
-- Manage temporary files
-- Coordinate MM and PB/SA calculations</p>
+- Report the frames whose PB/SA calculation failed</p>
 <p><strong>Core Functions</strong>:</p>
-<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// Execute MM-PBSA calculations</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">fun_mmpbsa_calculations</span><span class="p">(</span><span class="n">tpr_path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">SMResult</span><span class="p">,</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Error</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{}</span>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// Execute the MM-PBSA calculation of the wild type and every alanine mutant,</span>
+<span class="c1">// save MMPBSA_&lt;sys_name&gt;.sm and return all results</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">fun_mmpbsa_calculations</span><span class="p">(</span><span class="n">time_list</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">time_list_ie</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">coordinates_ie</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Array3</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">temp_dir</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">PathBuf</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">sys_name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">aps</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">AtomProperties</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">ndx_rec</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ndx_lig</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">ala_list</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">i32</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">residues</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Residue</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">temperature</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">pbe_set</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">PBESet</span><span class="p">,</span><span class="w"> </span><span class="n">pba_set</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">PBASet</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Settings</span><span class="p">)</span>
+<span class="w">    </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">SMResults</span><span class="w"> </span><span class="p">{}</span>
 
-<span class="c1">// Implement alanine mutation</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">ala_mutate</span><span class="p">(</span><span class="n">tpr_path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Error</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// Calculate one system (the wild type or a mutant)</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">calculate_mmpbsa</span><span class="p">(</span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">SMResult</span><span class="w"> </span><span class="p">{}</span>
 
-<span class="c1">// Set progress bar style</span>
-<span class="k">fn</span><span class="w"> </span><span class="nf">set_style</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">indicatif</span><span class="p">::</span><span class="n">ProgressStyle</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// Mutate one residue to alanine: keep the backbone and CB, rebuild HB3, drop the rest of the side chain</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">ala_mutate</span><span class="p">(</span><span class="n">aps</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">AtomProperties</span><span class="p">,</span><span class="w"> </span><span class="n">asr</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Residue</span><span class="p">,</span><span class="w"> </span><span class="n">exclude_list</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">],</span><span class="w"> </span><span class="n">coordinates</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Array3</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">              </span><span class="n">ndx_rec</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ndx_lig</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">Array3</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">AtomProperties</span><span class="p">,</span><span class="w"> </span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 
-<span class="c1">// Calculate MM-PBSA energy</span>
-<span class="k">fn</span><span class="w"> </span><span class="nf">calculate_mmpbsa</span><span class="p">(</span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">SMResult</span><span class="p">,</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Error</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// Receptor-ligand MM energies of one frame: unscaled per-atom (electrostatic, van der Waals) terms</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">calc_mm</span><span class="p">(</span><span class="n">ndx_rec</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ndx_lig</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">aps</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">AtomProperties</span><span class="p">,</span>
+<span class="w">           </span><span class="n">coord</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">ArrayView2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">r_cutoff_sq</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">coeff</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Coefficients</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Settings</span><span class="p">,</span>
+<span class="w">           </span><span class="n">use_parallel</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">use_mm_gpu</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;&amp;</span><span class="k">crate</span><span class="p">::</span><span class="n">gpu</span><span class="p">::</span><span class="n">GpuContext</span><span class="o">&gt;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 
-<span class="c1">// Calculate MM energy</span>
-<span class="k">fn</span><span class="w"> </span><span class="nf">calc_mm</span><span class="p">(</span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(</span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">),</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Error</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// The same for one group without a ligand (intra-receptor non-bonded energy,</span>
+<span class="c1">// with the bonded exclusions and the explicit 1-4 pairs of the run input file)</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">calc_mm_self</span><span class="p">(</span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 
-<span class="c1">// Calculate PB/SA energy</span>
-<span class="k">fn</span><span class="w"> </span><span class="nf">calc_pbsa</span><span class="p">(</span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(</span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">),</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Error</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// PB/SA terms of one frame: None when the frame failed</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">calc_pbsa</span><span class="p">(</span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="p">(</span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+<p>The GPU kernel is only used above 10 million receptor-ligand atom pairs (<code class="docutils literal notranslate"><span class="pre">GPU_MM_PAIR_THRESHOLD</span></code>); below that, or when the GPU is not usable, the CPU implementation runs. Every calculation (the wild type and each mutant) runs on the thread pool of the current kernel number, see the threads module.</p>
+</section>
+<section id="gpu-module">
+<h2>gpu Module<a class="headerlink" href="#gpu-module" title="Link to this heading"></a></h2>
+<p>The gpu module implements the MM pairwise kernel as a wgpu compute shader, for the receptor-ligand (<code class="docutils literal notranslate"><span class="pre">calc_mm_gpu</span></code>) and the single-group (<code class="docutils literal notranslate"><span class="pre">calc_mm_self_gpu</span></code>) sums.</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// The shared GPU context of the requested precision: false = fp64, true = fp32;</span>
+<span class="c1">// None when no suitable GPU is found</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">mm_context</span><span class="p">(</span><span class="n">f32_mode</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;&amp;'</span><span class="nb">static</span><span class="w"> </span><span class="n">GpuContext</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">calc_mm_gpu</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">GpuContext</span><span class="p">,</span><span class="w"> </span><span class="n">n_atoms</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w"> </span><span class="n">rec_props</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">AtomEntry</span><span class="p">],</span><span class="w"> </span><span class="n">lig_props</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">AtomEntry</span><span class="p">],</span>
+<span class="w">                   </span><span class="n">c6</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">ndarray</span><span class="p">::</span><span class="n">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">c12</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">ndarray</span><span class="p">::</span><span class="n">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">r_cutoff_sq</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">                   </span><span class="n">use_screen</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">lambda_d</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(</span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">),</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+</section>
+<section id="threads-module">
+<h2>threads Module<a class="headerlink" href="#threads-module" title="Link to this heading"></a></h2>
+<p>The threads module runs the MM-PBSA calculations on a thread pool of the current kernel number. rayon’s global pool is created once when the program starts and cannot be resized, so the calculations use a pool of their own, which is rebuilt whenever <code class="docutils literal notranslate"><span class="pre">n_kernels</span></code> (<code class="docutils literal notranslate"><span class="pre">settings.ini</span></code>, changeable in the MM-PBSA Files menu with option <code class="docutils literal notranslate"><span class="pre">-4</span></code>) differs from the previous calculation. The parallel parts of a calculation (the MM pairwise sums, the SA terms and the kernels of the PB solver) all run on this pool.</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// Run a calculation on the pool of `n_kernels` threads</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">install</span><span class="o">&lt;</span><span class="n">R</span><span class="p">:</span><span class="w"> </span><span class="nb">Send</span><span class="o">&gt;</span><span class="p">(</span><span class="n">n_kernels</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">:</span><span class="w"> </span><span class="nc">impl</span><span class="w"> </span><span class="nb">FnOnce</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">R</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">Send</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">R</span><span class="w"> </span><span class="p">{}</span>
 </pre></div>
 </div>
 </section>
 <section id="analysis-module">
 <h2>analysis Module<a class="headerlink" href="#analysis-module" title="Link to this heading"></a></h2>
-<p>The analysis module implements result analysis functionality, including processing, visualization and export of results.</p>
-<p><strong>Main Functions</strong>:
-- Process MM-PBSA calculation results
-- Provide result visualization
-- Export result data
-- Support various analysis operations</p>
+<p>The analysis module implements the analysis menu and writes the result files (energy tables, pdb files with energies in the B-factor column) and the figure of the binding energy over time, which is drawn with <code class="docutils literal notranslate"><span class="pre">plotters</span></code> and skipped on musl targets. The B-factor figure is rendered by PyMOL through a generated pml script; when no PyMOL is configured (<code class="docutils literal notranslate"><span class="pre">pymol_path</span></code> in <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code>), the pdb and pml files are still written and only the rendering is skipped.</p>
 <p><strong>Core Data Structures and Functions</strong>:</p>
-<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// Data structure for storing MM-PBSA calculation results</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">SMResult</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">dh</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">          </span><span class="c1">// Enthalpy change</span>
-<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">mm</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">          </span><span class="c1">// MM energy</span>
-<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">pb</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">          </span><span class="c1">// PB energy</span>
-<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">sa</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">          </span><span class="c1">// SA energy</span>
-<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">time</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">        </span><span class="c1">// Time points</span>
-<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">residues</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">,</span><span class="w">    </span><span class="c1">// Residue names</span>
-<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">res_energy</span><span class="p">:</span><span class="w"> </span><span class="nc">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="c1">// Residue energies</span>
-<span class="w">    </span><span class="c1">// ... other fields</span>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// All results of a run: the wild type followed by every alanine mutant</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">SMResults</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">sm_results</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">SMResult</span><span class="o">&gt;</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="c1">// Main controller for analysis functionality</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">analyze_controller</span><span class="p">(</span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">SMResult</span><span class="p">,</span><span class="w"> </span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Error</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// The results of one system</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">SMResult</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">temperature</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">                 </span><span class="c1">// K</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">mutation</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span><span class="w">                 </span><span class="c1">// "", or e.g. "-D29A" for an alanine mutant</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">atom_names</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">,</span><span class="w">          </span><span class="c1">// Atom names</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">atom_res</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w">             </span><span class="c1">// Residue of every atom</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">residues</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Residue</span><span class="o">&gt;</span><span class="p">,</span><span class="w">           </span><span class="c1">// Residue list</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">ndx_lig</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="c1">// Ligand atoms</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">times</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">                  </span><span class="c1">// Time points of the PB/SA calculation (ns)</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">times_ie</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">               </span><span class="c1">// Time points of the interaction entropy frames (ns)</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">coordinates</span><span class="p">:</span><span class="w"> </span><span class="nc">Array3</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">         </span><span class="c1">// Coordinates of the PB/SA frames (A)</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">dh</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">                  </span><span class="c1">// Enthalpy change: mm + pb + sa</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">mm</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">                  </span><span class="c1">// MM energy: elec + vdw</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">pb</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">                  </span><span class="c1">// PB (polar solvation) energy</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">sa</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">                  </span><span class="c1">// SA (nonpolar solvation) energy</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">elec</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">                </span><span class="c1">// Electrostatic interaction energy</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">vdw</span><span class="p">:</span><span class="w"> </span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Van der Waals interaction energy</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">mm_ie</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w">       </span><span class="c1">// MM energies of the interaction entropy frames</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">dh_atom</span><span class="p">:</span><span class="w"> </span><span class="nc">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">             </span><span class="c1">// Per-atom terms of the above, one row per frame</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">mm_atom</span><span class="p">:</span><span class="w"> </span><span class="nc">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">pb_atom</span><span class="p">:</span><span class="w"> </span><span class="nc">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">sa_atom</span><span class="p">:</span><span class="w"> </span><span class="nc">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">elec_atom</span><span class="p">:</span><span class="w"> </span><span class="nc">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">vdw_atom</span><span class="p">:</span><span class="w"> </span><span class="nc">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">}</span>
 
-<span class="c1">// Get time range</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">get_time_range</span><span class="p">(</span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">SMResult</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// Build the per-frame sums from the per-atom terms</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">SMResult</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">SMResult</span><span class="w"> </span><span class="p">{}</span>
 
-<span class="c1">// Get index corresponding to time point</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">get_time_index</span><span class="p">(</span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">SMResult</span><span class="p">,</span><span class="w"> </span><span class="n">time</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// Serialize the results to MMPBSA_&lt;name&gt;.sm (Python pickle format)</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">SMResults</span><span class="p">::</span><span class="n">to_bin</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Path</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// Load a saved result file (analysis mode, -a)</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">SMResults</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">result_serialize</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">SMResults</span><span class="p">,</span><span class="w"> </span><span class="n">serde_pickle</span><span class="p">::</span><span class="n">Error</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// The analysis menu, shown after a calculation and in the analysis mode</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">analyze_controller</span><span class="p">(</span><span class="n">sm_results</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">SMResults</span><span class="p">,</span><span class="w"> </span><span class="n">sys_name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Settings</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// Frames inside a time period [tmin, tmax]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">get_time_index</span><span class="p">(</span><span class="n">time_range</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">tmin</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">tmax</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+</section>
+<section id="parameters-module">
+<h2>parameters Module<a class="headerlink" href="#parameters-module" title="Link to this heading"></a></h2>
+<p>The parameters module defines the config file and the PB and SA parameter sets, all read and written as YAML.</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// The config file passed with -c</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Config</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">program_set</span><span class="p">:</span><span class="w"> </span><span class="nc">ProgramSet</span><span class="p">,</span><span class="w">  </span><span class="c1">// sys_name, files, calculation switches, GPU, pb_fast_path, ala_scan_range</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">mm_set</span><span class="p">:</span><span class="w"> </span><span class="nc">MMSet</span><span class="p">,</span><span class="w">            </span><span class="c1">// groups, time range, interval, cutoff, entropy, radii, fix_pbc</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">pbe_set</span><span class="p">:</span><span class="w"> </span><span class="nc">PBESet</span><span class="p">,</span><span class="w">          </span><span class="c1">// PB parameters</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">pba_set</span><span class="p">:</span><span class="w"> </span><span class="nc">PBASet</span><span class="p">,</span><span class="w">          </span><span class="c1">// SA parameters</span>
+<span class="p">}</span>
+
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">Config</span><span class="p">::</span><span class="n">new</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Config</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">Config</span><span class="p">::</span><span class="n">load</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nb">AsRef</span><span class="o">&lt;</span><span class="n">Path</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">Config</span><span class="p">,</span><span class="w"> </span><span class="n">serde_yaml</span><span class="p">::</span><span class="n">Error</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// Writes the commented template of `s_mmpbsa -c`</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">Config</span><span class="p">::</span><span class="n">save</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nb">AsRef</span><span class="o">&lt;</span><span class="n">Path</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// PB parameters; the enums PBSolver, Bcfl, Srfm, Chgm and CalcEnergy</span>
+<span class="c1">// are the choices accepted in the YAML files</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">PBESet</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* temp, pdie, sdie, pb_solver, bcfl, srfm, chgm, swin, srad,</span>
+<span class="cm">                       sdens, ions, calc_energy, cfac, fadd, df */</span><span class="w"> </span><span class="p">}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">PBESet</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">temp</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">PBESet</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">PBESet</span><span class="p">::</span><span class="n">load</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nb">AsRef</span><span class="o">&lt;</span><span class="n">Path</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">PBESet</span><span class="p">,</span><span class="w"> </span><span class="n">serde_yaml</span><span class="p">::</span><span class="n">Error</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="c1">// Writes the commented PB_settings.yaml of the MM-PBSA Parameters menu</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">PBESet</span><span class="p">::</span><span class="n">save</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nb">AsRef</span><span class="o">&lt;</span><span class="n">Path</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// SA parameters (temp, srfm, swin, srad, gamma, press, bconc, sdens, dpos, grid, ...)</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">PBASet</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">temp</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">PBASet</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">PBASet</span><span class="p">::</span><span class="n">load</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nb">AsRef</span><span class="o">&lt;</span><span class="n">Path</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">PBASet</span><span class="p">,</span><span class="w"> </span><span class="n">serde_yaml</span><span class="p">::</span><span class="n">Error</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">PBASet</span><span class="p">::</span><span class="n">save</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nb">AsRef</span><span class="o">&lt;</span><span class="n">Path</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// The named PB presets of the menu: Default, FastScreening, FineMesh, Nonlinear</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">PbePreset</span><span class="p">::</span><span class="n">all</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">[(</span><span class="n">PbePreset</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">);</span><span class="w"> </span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">PbePreset</span><span class="p">::</span><span class="n">apply</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">pbe</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PBESet</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+</section>
+<section id="settings-module">
+<h2>settings Module<a class="headerlink" href="#settings-module" title="Link to this heading"></a></h2>
+<p>The settings module is responsible for the <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> file: where it is looked up (current directory first, then the directory of the executable) and how it is read.</p>
+<p><strong>Main Functions</strong>:
+- Read settings.ini
+- Provide the default settings (<code class="docutils literal notranslate"><span class="pre">Settings::new</span></code>)
+- Locate the settings file and the executable</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Settings</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* elec_screen, inter_entropy, radius_type, r_cutoff, fix_pbc, calc_mm,</span>
+<span class="cm">                         calc_pbsa, gmx_path, cfac, fadd, df, pymol_path, n_kernels,</span>
+<span class="cm">                         debug_mode, exit_on_error, use_gpu, gpu_precision, pb_fast_path,</span>
+<span class="cm">                         last_opened */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">Settings</span><span class="p">::</span><span class="n">new</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Settings</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">Settings</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">settings_file</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">PathBuf</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Settings</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// The settings.ini in use: the one of the current directory, else the one</span>
+<span class="c1">// next to the executable, else None</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">get_settings_in_use</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">PathBuf</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// The settings.ini next to the executable</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">get_base_settings</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">PathBuf</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+</section>
+<section id="gmx-module">
+<h2>gmx Module<a class="headerlink" href="#gmx-module" title="Link to this heading"></a></h2>
+<p>The gmx module provides the Gromacs tools s_mmpbsa needs. They come from the <code class="docutils literal notranslate"><span class="pre">gmx-rs-tools</span></code> crate of the workspace and run in-process; the Gromacs program named by <code class="docutils literal notranslate"><span class="pre">gmx_path</span></code> in <code class="docutils literal notranslate"><span class="pre">settings.ini</span></code> is only executed as a fallback when an in-process tool fails, and it is off by default.</p>
+<p><strong>Main Functions</strong>:</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// Load the system description of a run input file (every tpx version</span>
+<span class="c1">// Gromacs accepts, i.e. 58 and later); `gmx dump` is only the fallback</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">load_tpr</span><span class="p">(</span><span class="n">tpr_path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Settings</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">TPR</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// Generate the default index groups of a run input file</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">make_ndx</span><span class="p">(</span><span class="n">options</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">],</span><span class="w"> </span><span class="n">wd</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Path</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Settings</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// Extract and manipulate a trajectory (trjconv)</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">trjconv</span><span class="p">(</span><span class="n">options</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">],</span><span class="w"> </span><span class="n">wd</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Path</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Settings</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">others</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">],</span><span class="w"> </span><span class="n">verbose</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// Write a subset run input file (convert-tpr)</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">convert_tpr</span><span class="p">(</span><span class="n">options</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">],</span><span class="w"> </span><span class="n">wd</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Path</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Settings</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 </pre></div>
 </div>
 </section>
 <section id="parse-tpr-module">
 <h2>parse_tpr Module<a class="headerlink" href="#parse-tpr-module" title="Link to this heading"></a></h2>
-<p>The parse_tpr module is responsible for parsing Gromacs TPR files and extracting system topology information and atomic parameters.</p>
+<p>The parse_tpr module describes the system of a run input file: the molecule types and blocks, the Lennard-Jones parameters, the atoms with their charges, the residues, the reference temperature, the coordinates, the bonded exclusions and the explicit 1-4 pairs.</p>
 <p><strong>Main Functions</strong>:
-- Parse TPR file format
-- Extract atomic types, charges, masses, etc.
-- Build system topology structure
-- Provide access interface to topology data</p>
+- <code class="docutils literal notranslate"><span class="pre">TPR::from_run_input</span></code>: read a run input file with the gmx-rs-tools reader, for every tpx version Gromacs itself accepts
+- <code class="docutils literal notranslate"><span class="pre">TPR::from</span></code>: parse the text output of <code class="docutils literal notranslate"><span class="pre">gmx</span> <span class="pre">dump</span> <span class="pre">-s</span></code>, the fallback path
+- Provide access to the topology data</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">TPR</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">n_atoms</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">molecule_blocks_num</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">molecule_blocks</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">MolBlock</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">atom_types_num</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">lj_sr_params</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">LJType</span><span class="o">&gt;</span><span class="p">,</span><span class="w">   </span><span class="c1">// LJ parameters of every atom type pair</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">molecule_types</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">MoleculeType</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">temp</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">                    </span><span class="c1">// Reference temperature (K), 0 when the file has none</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">coordinates</span><span class="p">:</span><span class="w"> </span><span class="nc">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">     </span><span class="c1">// Coordinates of the run input file (A)</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">fudge_qq</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">                </span><span class="c1">// Electrostatic 1-4 scaling factor of the force field</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">exclusions</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w">  </span><span class="c1">// Bonded exclusions per atom</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">pairs</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Pair14</span><span class="o">&gt;</span><span class="p">,</span><span class="w">           </span><span class="c1">// Explicit 1-4 pairs with their own LJ parameters</span>
+<span class="p">}</span>
+
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">TPR</span><span class="p">::</span><span class="n">from_run_input</span><span class="p">(</span><span class="n">tpr_path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">TPR</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">TPR</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">dump</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">TPR</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
 </section>
 <section id="parse-ndx-module">
 <h2>parse_ndx Module<a class="headerlink" href="#parse-ndx-module" title="Link to this heading"></a></h2>
-<p>The parse_ndx module is responsible for parsing Gromacs NDX files and extracting system grouping information.</p>
-<p><strong>Main Functions</strong>:
-- Parse NDX file format
-- Extract group names and atomic indices
-- Provide access interface to grouping data</p>
+<p>The parse_ndx module is responsible for parsing Gromacs NDX index files and extracting the groups.</p>
+<p><strong>Core Data Structures and Functions</strong>:</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// One index group; the atom indexes start at 0</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">IndexGroup</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">indexes</span><span class="p">:</span><span class="w"> </span><span class="nc">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Index</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">groups</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">IndexGroup</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">Index</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">index_file</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Index</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">Index</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">groups</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">IndexGroup</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Index</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">Index</span><span class="p">::</span><span class="n">to_ndx</span><span class="o">&lt;</span><span class="n">P</span><span class="p">:</span><span class="w"> </span><span class="nb">AsRef</span><span class="o">&lt;</span><span class="n">Path</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">file_name</span><span class="p">:</span><span class="w"> </span><span class="nc">P</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
 </section>
-<section id="parse-xtc-module">
-<h2>parse_xtc Module<a class="headerlink" href="#parse-xtc-module" title="Link to this heading"></a></h2>
-<p>The parse_xtc module is responsible for parsing Gromacs XTC files and extracting system coordinate information.</p>
-<p><strong>Main Functions</strong>:
-- Parse XTC file format
-- Extract atomic coordinate data
-- Support random access of trajectories
-- Handle large trajectory files</p>
+<section id="read-traj-parse-gro-and-parse-pdb-modules">
+<h2>read_traj, parse_gro and parse_pdb Modules<a class="headerlink" href="#read-traj-parse-gro-and-parse-pdb-modules" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">read_traj</span></code> reads a trajectory with the streaming reader of gmx-rs-tools (<code class="docutils literal notranslate"><span class="pre">CoordinateReader</span></code>), so no Gromacs installation is needed. <code class="docutils literal notranslate"><span class="pre">parse_gro</span></code> and <code class="docutils literal notranslate"><span class="pre">parse_pdb</span></code> read a single structure, which is then calculated as one frame.</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// Frame times (ps) and coordinates (n_frames, n_atoms, 3) in nm</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">read_traj</span><span class="p">(</span><span class="n">trj</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Array3</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">GRO</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">atom_num</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">atoms</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">GroAtom</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">box_vec</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">GRO</span><span class="p">::</span><span class="n">from</span><span class="o">&lt;</span><span class="n">P</span><span class="p">:</span><span class="w"> </span><span class="nb">AsRef</span><span class="o">&lt;</span><span class="n">Path</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span><span class="w"> </span><span class="nc">P</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">GRO</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">PDB</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">pub</span><span class="w"> </span><span class="n">models</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">PDBModel</span><span class="o">&gt;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">PDB</span><span class="p">::</span><span class="n">from</span><span class="o">&lt;</span><span class="n">P</span><span class="p">:</span><span class="w"> </span><span class="nb">AsRef</span><span class="o">&lt;</span><span class="n">Path</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">fname</span><span class="p">:</span><span class="w"> </span><span class="nc">P</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">PDB</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
 </section>
-<section id="pdb-module">
-<h2>pdb Module<a class="headerlink" href="#pdb-module" title="Link to this heading"></a></h2>
-<p>The pdb module is responsible for handling PDB files, including reading, modifying and writing PDB files.</p>
-<p><strong>Main Functions</strong>:
-- Read PDB files
-- Modify atomic coordinates and properties in PDB files
-- Write PDB files
-- Support encoding energy information into PDB files</p>
+<section id="atom-property-atom-radius-and-coefficients-modules">
+<h2>atom_property, atom_radius and coefficients Modules<a class="headerlink" href="#atom-property-atom-radius-and-coefficients-modules" title="Link to this heading"></a></h2>
+<p>These modules hold what the energy calculation needs per atom.</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">AtomProperties</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">c6</span><span class="p">:</span><span class="w"> </span><span class="nc">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w">                 </span><span class="c1">// LJ parameters, [type_id, type_id]</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">c12</span><span class="p">:</span><span class="w"> </span><span class="nc">Array2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">at_map</span><span class="p">:</span><span class="w"> </span><span class="nc">HashMap</span><span class="o">&lt;</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="c1">// Atom type name -&gt; type id</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">radius_type</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">atom_props</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">AtomProperty</span><span class="o">&gt;</span><span class="p">,</span><span class="w">   </span><span class="c1">// One entry per atom</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">exclusions</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w">     </span><span class="c1">// From the run input file</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">pairs14</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Pair14</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">fudge_qq</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">AtomProperty</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">charge</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">radius</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">type_id</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">at_type</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">resname</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">resid</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1">// Build the properties of the atoms of the receptor-ligand complex</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">AtomProperties</span><span class="p">::</span><span class="n">from_tpr</span><span class="p">(</span><span class="n">tpr</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">TPR</span><span class="p">,</span><span class="w"> </span><span class="n">ndx_com</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">AtomProperties</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// Apply an atom radius set: "ff", "amber", "Bondi", "mBondi" or "mBondi2"</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">AtomProperties</span><span class="p">::</span><span class="n">apply_radius</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">radius_type</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">at_list</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// Debye-Hückel screening factor exp(-r / lambda_d), or 1 when switched off</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">screening_method</span><span class="p">(</span><span class="n">r</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">coeff</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Coefficients</span><span class="p">,</span><span class="w"> </span><span class="n">use_screen</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
 </section>
-<section id="pbsa-module">
-<h2>pbsa Module<a class="headerlink" href="#pbsa-module" title="Link to this heading"></a></h2>
-<p>The pbsa module implements the functionality of PB and SA energy calculations, including calling external programs (such as APBS) for calculations.</p>
-<p><strong>Main Functions</strong>:
-- Prepare input files for PB calculations
-- Call APBS for PB calculations
-- Calculate SA energy
-- Process PB/SA calculation results</p>
-</section>
-<section id="mm-module">
-<h2>mm Module<a class="headerlink" href="#mm-module" title="Link to this heading"></a></h2>
-<p>The mm module implements the functionality of MM energy calculations, including van der Waals and electrostatic interaction calculations.</p>
-<p><strong>Main Functions</strong>:
-- Calculate van der Waals interaction energy
-- Calculate electrostatic interaction energy
-- Implement distance cutoff optimization
-- Support parallel computing</p>
+<section id="prepare-apbs-and-apbs-runner-modules">
+<h2>prepare_apbs and apbs_runner Modules<a class="headerlink" href="#prepare-apbs-and-apbs-runner-modules" title="Link to this heading"></a></h2>
+<p>These modules drive the built-in APBS solver (the apbs-rs crates under <code class="docutils literal notranslate"><span class="pre">apbs/</span></code>); no external APBS program or sub-process is used.</p>
+<p><strong>prepare_apbs</strong>: builds the APBS input of one frame in memory and the grid of the molecules. With <code class="docutils literal notranslate"><span class="pre">pb_fast_path</span></code> on, <code class="docutils literal notranslate"><span class="pre">union_mesh_edges</span></code> gives the grid shared by every frame.</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// The APBS input text of one frame: complex, receptor and ligand, each with a</span>
+<span class="c1">// solvated (SOL) and a vacuum (VAC) ELEC calculation and an APOLAR (SAS) one</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">build_apbs_input_text</span><span class="p">(</span><span class="n">ndx_rec</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ndx_lig</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">coord</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">ArrayView2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">atom_radius</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Array1</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">pbe_set</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">PBESet</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">pba_set</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">PBASet</span><span class="p">,</span><span class="w"> </span><span class="n">f_name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Settings</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">fixed_boxes</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;&amp;</span><span class="n">MeshBoxes</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// The molecules the input refers to as `mol 1/2/3`, straight from the coordinates</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">build_molecules</span><span class="p">(</span><span class="n">aps</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">AtomProperties</span><span class="p">,</span><span class="w"> </span><span class="n">coord</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">ArrayView2</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">ndx_rec</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ndx_lig</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">MemMols</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// Grid bounds of one frame: (receptor, ligand, complex)</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">gen_mesh_edges</span><span class="p">(</span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">MeshBoxes</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="c1">// The union of the bounds of every frame (the shared grid of pb_fast_path)</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">union_mesh_edges</span><span class="p">(</span><span class="n">boxes</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">MeshBoxes</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">MeshBoxes</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+<p><strong>apbs_runner</strong>: the front-end routines of APBS, running the ELEC and APOLAR calculations of an input in-process and returning the per-atom values (<code class="docutils literal notranslate"><span class="pre">run_apbs_in_process_text</span></code>); it also keeps the potentials of the previous frame for the warm start of <code class="docutils literal notranslate"><span class="pre">pb_fast_path</span></code>.</p>
 </section>
 <section id="utils-module">
 <h2>utils Module<a class="headerlink" href="#utils-module" title="Link to this heading"></a></h2>
-<p>The utils module provides various general utility functions for use by other modules.</p>
-<p><strong>Main Functions</strong>:
-- File operations
-- String processing
-- Mathematical calculations
-- System calls</p>
+<p>The utils module provides various general utility functions for use by other modules: parsing residue ranges (<code class="docutils literal notranslate"><span class="pre">range2list</span></code>), reading interactive input (<code class="docutils literal notranslate"><span class="pre">get_input</span></code>, <code class="docutils literal notranslate"><span class="pre">get_input_selection</span></code>), building file names (<code class="docutils literal notranslate"><span class="pre">append_new_name</span></code>), amino acid helpers (<code class="docutils literal notranslate"><span class="pre">resname_3to1</span></code>, <code class="docutils literal notranslate"><span class="pre">is_amino</span></code>), the residue layers around the ligand (<code class="docutils literal notranslate"><span class="pre">get_residue_range_ca</span></code>) and the common style of the progress bars (<code class="docutils literal notranslate"><span class="pre">set_style</span></code>).</p>
 </section>
-<section id="settings-module">
-<h2>settings Module<a class="headerlink" href="#settings-module" title="Link to this heading"></a></h2>
-<p>The settings module is responsible for managing program settings, including reading, modifying and saving settings.</p>
-<p><strong>Main Functions</strong>:
-- Read settings.ini file
-- Provide access interface to settings
-- Save setting changes
-- Manage program path configuration</p>
+<section id="built-in-crates">
+<h2>Built-in Crates<a class="headerlink" href="#built-in-crates" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>apbs-generic</strong>, <strong>apbs-mg</strong>, <strong>apbs-pmgc</strong> (<code class="docutils literal notranslate"><span class="pre">apbs/</span></code>): the Rust port of APBS (apbs-rs), version 3.4.1, BSD-2-Clause. The PB equation is solved by the multigrid solver of <code class="docutils literal notranslate"><span class="pre">apbs-mg</span></code> with the kernels of <code class="docutils literal notranslate"><span class="pre">apbs-pmgc</span></code>; the GPU multigrid path is <code class="docutils literal notranslate"><span class="pre">apbs_pmgc::gpu_mg</span></code>. Like gmx-rs-tools they are workspace members maintained in this repository.</p></li>
+<li><p><strong>gmx-rs-tools</strong> (<code class="docutils literal notranslate"><span class="pre">gmx-rs-tools/</span></code>): the Rust port of the Gromacs tools <code class="docutils literal notranslate"><span class="pre">dump</span></code>, <code class="docutils literal notranslate"><span class="pre">trjconv</span></code>, <code class="docutils literal notranslate"><span class="pre">convert-tpr</span></code> and <code class="docutils literal notranslate"><span class="pre">make_ndx</span></code>, with the XTC, TRR, GRO, PDB, index and run input file formats. It is a workspace member maintained in this repository; <code class="docutils literal notranslate"><span class="pre">gmx-rs-tools/README.md</span></code> and <code class="docutils literal notranslate"><span class="pre">gmx-rs-tools/NOTES.md</span></code> document it.</p></li>
+</ul>
 </section>
 <section id="key-data-structures">
 <h2>Key Data Structures<a class="headerlink" href="#key-data-structures" title="Link to this heading"></a></h2>
-<section id="smresult-structure">
-<h3>SMResult Structure<a class="headerlink" href="#smresult-structure" title="Link to this heading"></a></h3>
-<p>The SMResult structure is the core data structure of s_mmpbsa, used to store the results of MM-PBSA calculations.</p>
-<p><strong>Main Fields</strong>:
-- <strong>dh</strong>: Enthalpy change array
-- <strong>mm</strong>: MM energy array
-- <strong>pb</strong>: PB energy array
-- <strong>sa</strong>: SA energy array
-- <strong>time</strong>: Time point array
-- <strong>residues</strong>: Residue name list
-- <strong>res_energy</strong>: Residue energy matrix
-- <strong>atom_energy</strong>: Atomic energy matrix</p>
-<p><strong>Main Methods</strong>:
-- <strong>new()</strong>: Create SMResult instance
-- <strong>to_bin()</strong>: Serialize results to binary file
-- <strong>from_bin()</strong>: Deserialize results from binary file</p>
-</section>
+<p>The results are stored in <code class="docutils literal notranslate"><span class="pre">SMResults</span></code> / <code class="docutils literal notranslate"><span class="pre">SMResult</span></code> (see the analysis module) and saved to <code class="docutils literal notranslate"><span class="pre">MMPBSA_&lt;name&gt;.sm</span></code> in the Python pickle format. The settings of a run come from two sources: <code class="docutils literal notranslate"><span class="pre">Settings</span></code> (<code class="docutils literal notranslate"><span class="pre">settings.ini</span></code>) and, when a config file is passed with <code class="docutils literal notranslate"><span class="pre">-c</span></code>, <code class="docutils literal notranslate"><span class="pre">Config</span></code>, whose values override the corresponding settings.</p>
 </section>
 <section id="using-s-mmpbsa-as-a-library">
 <h2>Using s_mmpbsa as a Library<a class="headerlink" href="#using-s-mmpbsa-as-a-library" title="Link to this heading"></a></h2>
-<p>s_mmpbsa can also be used as a Rust library for other Rust programs to call its functions.</p>
-<p><strong>Example Code</strong>:</p>
-<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">s_mmpbsa</span><span class="p">::</span><span class="n">mmpbsa</span><span class="p">::</span><span class="n">fun_mmpbsa_calculations</span><span class="p">;</span>
-<span class="k">use</span><span class="w"> </span><span class="n">s_mmpbsa</span><span class="p">::</span><span class="n">analysis</span><span class="p">::</span><span class="n">SMResult</span><span class="p">;</span>
+<p>s_mmpbsa is a binary crate: <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code> declares no library target and the modules of <code class="docutils literal notranslate"><span class="pre">src/</span></code> are private, so its functions cannot be called from another Rust program directly. Use the program through its command line instead: a config file (<code class="docutils literal notranslate"><span class="pre">s_mmpbsa</span> <span class="pre">-c</span> <span class="pre">config.yaml</span></code>) runs a calculation without the interactive menus, and the analysis mode (<code class="docutils literal notranslate"><span class="pre">s_mmpbsa</span> <span class="pre">-a</span> <span class="pre">MMPBSA_&lt;name&gt;.sm</span></code>) re-analyzes the saved results. The saved <code class="docutils literal notranslate"><span class="pre">.sm</span></code> file is a Python pickle that can be loaded for further analysis:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
 
-<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">error</span><span class="p">::</span><span class="n">Error</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="c1">// Set calculation parameters</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">tpr_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;path/to/md.tpr&quot;</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">xtc_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;path/to/md_xtc.xtc&quot;</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">ndx_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;path/to/index.ndx&quot;</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">rec_group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="c1">// Receptor group index</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">lig_group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="c1">// Ligand group index</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">time_interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span><span class="w">  </span><span class="c1">// Time interval (ns)</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">298.15</span><span class="p">;</span><span class="w">  </span><span class="c1">// Temperature (K)</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">conc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.15</span><span class="p">;</span><span class="w">    </span><span class="c1">// Salt concentration (mol/L)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"MMPBSA_system.sm"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)[</span><span class="s2">"sm_results"</span><span class="p">]</span>  <span class="c1"># one entry per system: wild type, mutants</span>
 
-<span class="w">    </span><span class="c1">// Execute MM-PBSA calculation</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fun_mmpbsa_calculations</span><span class="p">(</span>
-<span class="w">        </span><span class="n">tpr_path</span><span class="p">,</span>
-<span class="w">        </span><span class="n">xtc_path</span><span class="p">,</span>
-<span class="w">        </span><span class="n">ndx_path</span><span class="p">,</span>
-<span class="w">        </span><span class="n">rec_group</span><span class="p">,</span>
-<span class="w">        </span><span class="n">lig_group</span><span class="p">,</span>
-<span class="w">        </span><span class="n">time_interval</span><span class="p">,</span>
-<span class="w">        </span><span class="n">temp</span><span class="p">,</span>
-<span class="w">        </span><span class="n">conc</span><span class="p">,</span>
-<span class="w">    </span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
-
-<span class="w">    </span><span class="c1">// Process calculation results</span>
-<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">&quot;Average binding energy: {:.2} kJ/mol&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">dh</span><span class="p">.</span><span class="n">mean</span><span class="p">().</span><span class="n">unwrap</span><span class="p">());</span>
-
-<span class="w">    </span><span class="c1">// Save results to file</span>
-<span class="w">    </span><span class="n">result</span><span class="p">.</span><span class="n">to_bin</span><span class="p">(</span><span class="s">&quot;result.sm&quot;</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
-
-<span class="w">    </span><span class="nb">Ok</span><span class="p">(())</span>
-<span class="p">}</span>
+<span class="n">wild_type</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">wild_type</span><span class="p">[</span><span class="s2">"mutation"</span><span class="p">],</span> <span class="n">wild_type</span><span class="p">[</span><span class="s2">"times"</span><span class="p">],</span> <span class="n">wild_type</span><span class="p">[</span><span class="s2">"dh"</span><span class="p">][</span><span class="s2">"data"</span><span class="p">])</span>
 </pre></div>
 </div>
+<p>(The layout of the file follows the program version; the analysis mode of the same version is the supported way to read it.)</p>
 </section>
 <section id="extending-s-mmpbsa">
 <h2>Extending s_mmpbsa<a class="headerlink" href="#extending-s-mmpbsa" title="Link to this heading"></a></h2>
 <p>If you want to extend the functionality of s_mmpbsa, you can consider the following aspects:</p>
 <ol class="arabic simple">
-<li><p><strong>Add new energy calculation methods</strong>: You can add new energy calculation methods in the mm module and pbsa module.</p></li>
-<li><p><strong>Support new input file formats</strong>: You can add support for new file formats in the parse_tpr, parse_ndx and parse_xtc modules.</p></li>
-<li><p><strong>Enhance analysis functionality</strong>: You can add new analysis methods and visualization functions in the analysis module.</p></li>
-<li><p><strong>Optimize performance</strong>: You can optimize the calculation core to improve calculation speed and memory usage efficiency.</p></li>
-<li><p><strong>Add new solvation models</strong>: You can add support for other solvation models, such as GB model, 3D-RISM, etc.</p></li>
+<li><p><strong>Add new energy calculation methods</strong>: the MM energies are calculated in the mmpbsa module, the PB/SA terms in the built-in APBS solver (driven by the prepare_apbs and apbs_runner modules).</p></li>
+<li><p><strong>Support new input file formats</strong>: trajectory and structure files are read by the gmx-rs-tools crate; a new format is picked up by <code class="docutils literal notranslate"><span class="pre">read_traj</span></code> and by the trajectory preprocessing of the fun_para_system module.</p></li>
+<li><p><strong>Enhance analysis functionality</strong>: you can add new analysis methods and visualization functions in the analysis module.</p></li>
+<li><p><strong>Optimize performance</strong>: you can optimize the calculation core to improve calculation speed and memory usage efficiency.</p></li>
+<li><p><strong>Add new solvation models</strong>: the PB parameters are defined in the parameters module and passed to the built-in APBS solver; other models would need a new solver next to it.</p></li>
 </ol>
 </section>
 <section id="contribution-guidelines">
@@ -445,14 +682,14 @@
 <li><p>Push to your branch</p></li>
 <li><p>Create a new Pull Request</p></li>
 </ol>
-<p>Before submitting code, please ensure that your code complies with the project’s coding standards and passes all tests.</p>
+<p>Before submitting code, please make sure that your code complies with the project’s coding standards and passes all tests (<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--workspace</span></code>).</p>
 </section>
 <section id="more-information">
 <h2>More Information<a class="headerlink" href="#more-information" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="usage.html"><span class="doc">Usage</span></a>：Usage Guide</p></li>
-<li><p><a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>：Installation Instructions</p></li>
-<li><p><a class="reference internal" href="faq.html"><span class="doc">Frequently Asked Questions</span></a>：Frequently Asked Questions</p></li>
+<li><p><a class="reference internal" href="usage.html"><span class="doc">Usage</span></a>: Usage Guide</p></li>
+<li><p><a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>: Installation Instructions</p></li>
+<li><p><a class="reference internal" href="faq.html"><span class="doc">Frequently Asked Questions</span></a>: Frequently Asked Questions</p></li>
 </ul>
 </section>
 </section>
@@ -491,10 +728,10 @@
         &copy; Copyright 2025, Supernova.
     </p>
   </div>
-  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 8.1.3 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
+  由 <a href="https://www.sphinx-doc.org/" target="_blank">Sphinx</a> 9.2.0 和 <a href="https://github.com/readthedocs/sphinx_rtd_theme" target="_blank">RTD 主题</a>  构建.
   <!-- 添加额外的页脚内容 -->
   <div class="extrafooter">
-    <p>如有任何问题或建议，请在 <a href="https://github.com/your_username/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
+    <p>如有任何问题或建议，请在 <a href="https://github.com/supernova4869/s_mmpbsa/issues" target="_blank">GitHub Issues</a> 上提交。</p>
   </div>
   
 </footer>

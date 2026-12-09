@@ -41,6 +41,12 @@ echo "开始构建HTML文档..."
 echo ""
 make html
 
+# 构建中文手册（*_zh.rst 页面，language=zh_CN）
+echo ""
+echo "开始构建中文手册..."
+echo ""
+make html-zh
+
 # 检查构建是否成功
 if [ -f _build/html/index.html ]
 then
@@ -58,10 +64,25 @@ echo "- PDF: make latexpdf (需要安装LaTeX)"
 echo "- EPUB: make epub"
 echo "- 手册页: make man"
 echo ""
+echo "中文手册位于：$(pwd)/_build/zh/html/index_zh.html"
+echo "在Linux上: xdg-open _build/zh/html/index_zh.html"
+echo "在Mac上: open _build/zh/html/index_zh.html"
+echo ""
 echo "要查看所有可用的构建目标，请运行：make help"
 echo ""
 echo "祝您使用愉快！"
 else
     echo "错误：文档构建失败。请查看上面的错误信息。"
+exit 1
+fi
+
+# 检查中文手册是否构建成功
+if [ -f _build/zh/html/index_zh.html ]
+then
+    echo ""
+echo "中文手册构建成功！"
+    echo ""
+else
+    echo "中文手册构建失败！请查看上面的输出。"
 exit 1
 fi

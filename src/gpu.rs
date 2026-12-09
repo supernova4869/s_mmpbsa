@@ -1,13 +1,16 @@
 //! GPU (wgpu compute-shader) implementation of the MM pairwise kernel.
 //!
 //! The kernel evaluates the same Coulomb + Lennard-Jones pair sums as the CPU
-//! path in `mmpbsa::calc_mm`.  It requires a device with the
-//! `Features::SHADER_F64` feature so the results stay consistent with the CPU
-//! double-precision sums; adapters without f64 shader support are treated as
-//! "GPU not supported" and the caller falls back to the CPU path.  The
-//! screening `exp` is evaluated in plain arithmetic because driver f64
-//! transcendentals are low-precision or broken on common stacks (see the
-//! comment in the shader).
+//! path in `mmpbsa::calc_mm`.  It runs in two precisions: f64 (the "fp64"
+//! setting) requires a device with the `Features::SHADER_F64` feature so the
+//! results stay consistent with the CPU double-precision sums, while f32 (the
+//! "fp32" setting, a variant of the same shader built by `make_f32_shader`)
+//! works on every device including AMD and integrated GPUs.  An adapter that
+//! cannot run the requested precision is treated as "GPU not supported" and
+//! the caller falls back to the CPU path.  In the f64 shader the screening
+//! `exp` is evaluated in plain arithmetic because driver f64 transcendentals
+//! are low-precision or broken on common stacks (see the comment in the
+//! shader).
 
 use std::sync::OnceLock;
 
@@ -270,8 +273,9 @@ const VENDOR_AMD: u32 = 0x1002;
 /// Whether this adapter is an AMD GPU.  AMD drivers break on the s_mmpbsa
 /// f64 compute pipelines (on a Radeon 780M Windows Vulkan stack the pipeline
 /// compilation intermittently lost the device, the builtin f64 exp produced
-/// wrong results, and multigrid solves wedged mid-run), so AMD adapters
-/// always take the CPU path regardless of what the driver advertises.
+/// wrong results, and multigrid solves wedged mid-run), so the f64 mode
+/// refuses AMD adapters; they run the f32 mode instead, which
+/// `mmpbsa::fun_mmpbsa_calculations` selects for them automatically.
 fn is_amd_adapter(info: &wgpu::AdapterInfo) -> bool {
     (info.vendor & 0xffff) == VENDOR_AMD
         || info.name.contains("AMD")
@@ -913,10 +917,16 @@ mod tests {
 
     fn assert_close_tol(a: &Array1<f64>, b: &Array1<f64>, what: &str, tol: f64) {
         assert_eq!(a.len(), b.len(), "{}: length mismatch", what);
+        // A per-atom value that is the small remainder of cancelling pair
+        // terms carries the rounding of those terms, so besides the per-atom
+        // ratio a difference below tol times the largest value of the arrays
+        // is accepted as well (the per-atom ratio alone made random systems
+        // with such an atom fail intermittently).
+        let global = a.iter().chain(b.iter()).fold(0.0f64, |m, &v| m.max(v.abs()));
         for (i, (x, y)) in a.iter().zip(b.iter()).enumerate() {
             let scale = x.abs().max(y.abs()).max(1e-12);
             assert!(
-                (x - y).abs() / scale < tol,
+                (x - y).abs() / scale < tol || (x - y).abs() < tol * global,
                 "{} mismatch at atom {}: gpu={} cpu={} (rel diff {:.3e})",
                 what, i, x, y, (x - y).abs() / scale
             );

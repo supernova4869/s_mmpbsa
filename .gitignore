@@ -5,3 +5,5 @@
 /examples/*/.*
 /examples/*/*MMPBSA*
 /examples/*/*.dump
+/.ff_radius.dat
+/docs/_build/zh/

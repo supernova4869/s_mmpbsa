@@ -434,13 +434,29 @@ pub mod vacc {
         ((h64 as u128) << 64) | (h64b as u128)
     }
 
+    /// Identity of a set of per-atom surfaces.  The fingerprint covers the
+    /// atom list, the probe radius and the point density; the reference
+    /// sphere is the rest of what the surfaces are generated from.
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    struct SurfKey {
+        fingerprint: u128,
+        /// Point count of the reference sphere.  It follows from the padding
+        /// of the cell list the Vacc was built with, and the callers pad
+        /// differently: the PB dielectric by the largest ion radius plus the
+        /// spline window, the APOLAR calculation by `srad + 2 dpos`.  The same
+        /// molecule therefore gets spheres of different sizes there, and the
+        /// surfaces generated on them differ by their discretization.
+        npts: usize,
+    }
+
     // Single-entry process-global cache of per-atom surfaces.  Within one
-    // trajectory frame the SOL / VAC / SAS calculations of the same molecule
-    // each own a fresh Vacc but share identical atom positions, so the
-    // expensive surface build runs once per molecule and frame and the rest
-    // become copies.  Keyed by a fingerprint of the atom coordinates,
-    // radii and generation parameters; always accessed as a leaf lock.
-    static SURF_CACHE: std::sync::Mutex<Option<(u128, f64, f64, Vec<Option<std::sync::Arc<VaccSurf>>>)>> =
+    // trajectory frame the SOL / VAC calculations of the same molecule each
+    // own a fresh Vacc but share identical atom positions, so the expensive
+    // surface build runs once per molecule and frame and the rest become
+    // copies.  Keyed by a `SurfKey`, so that only calculations which would
+    // generate the very same surfaces share an entry, whatever the order and
+    // interleaving of the solves; always accessed as a leaf lock.
+    static SURF_CACHE: std::sync::Mutex<Option<(SurfKey, Vec<Option<std::sync::Arc<VaccSurf>>>)>> =
         std::sync::Mutex::new(None);
 
     impl Vacc {
@@ -547,10 +563,13 @@ pub mod vacc {
                 return;
             }
 
-            let fingerprint = surface_fingerprint(&self.alist, prad, self.surf_density);
+            let key = SurfKey {
+                fingerprint: surface_fingerprint(&self.alist, prad, self.surf_density),
+                npts: self.ref_sphere.npts,
+            };
             if let Ok(cache) = SURF_CACHE.lock() {
-                if let Some((fp, _, _, cached)) = cache.as_ref() {
-                    if *fp == fingerprint && cached.len() == num_atoms {
+                if let Some((cached_key, cached)) = cache.as_ref() {
+                    if *cached_key == key && cached.len() == num_atoms {
                         // O(1) per surface: the cached entry is already Arc-shared.
                         self.surf = cached.clone();
                         return;
@@ -575,7 +594,7 @@ pub mod vacc {
                 .map(|s| Some(std::sync::Arc::new(s)))
                 .collect();
             if let Ok(mut cache) = SURF_CACHE.lock() {
-                *cache = Some((fingerprint, prad, self.surf_density, shared.clone()));
+                *cache = Some((key, shared.clone()));
             }
             self.surf = shared;
         }
@@ -1226,6 +1245,107 @@ pub mod vacc {
             force[2] *= w;
 
             Ok(())
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+        use crate::valist::Valist;
+        use crate::vatom::Vatom;
+        use std::sync::Arc;
+
+        /// Three atoms on a line: the first two touch with the probe
+        /// inflated, the third is isolated.
+        fn three_atoms(shift: f64) -> Arc<Valist> {
+            let mut alist = Valist::new();
+            for (i, x) in [0.0, 4.1, 9.0].into_iter().enumerate() {
+                let mut atom = Vatom::new();
+                atom.set_atom_id(i as i32);
+                atom.set_position([x + shift, 0.0, 0.0]);
+                atom.set_radius(1.4);
+                alist.atoms.push(atom);
+            }
+            alist.get_statistics();
+            Arc::new(alist)
+        }
+
+        /// The two cell list paddings of the program: the APOLAR calculation
+        /// pads by `srad + 2 dpos`, the PB dielectric by the largest ion
+        /// radius plus the spline window.  Over the same atoms they give
+        /// reference spheres of different sizes.
+        const APOLAR_PADDING: f64 = 1.4 + 2.0 * 0.2;
+        const PB_PADDING: f64 = 1.81_f64.max(1.4) + 0.5;
+
+        fn vacc(alist: &Arc<Valist>, padding: f64) -> Vacc {
+            let clist = Arc::new(crate::vclist::Vclist::new_auto(alist, padding, [5, 5, 5]).unwrap());
+            Vacc::new(alist, &clist, 10.0)
+        }
+
+        /// The per-atom SASA, in the order the APOLAR calculation asks for it.
+        fn atom_sasa(vacc: &mut Vacc, prad: f64) -> Vec<f64> {
+            vacc.sasa(prad);
+            (0..vacc.alist.number_atoms()).map(|i| vacc.atom_sasa(i, prad)).collect()
+        }
+
+        fn bits(areas: &[f64]) -> Vec<u64> {
+            areas.iter().map(|a| a.to_bits()).collect()
+        }
+
+        /// The PB dielectric and the APOLAR calculation of one molecule own
+        /// Vaccs with the same atoms, probe radius and point density, so their
+        /// surface fingerprints agree, but their reference spheres differ.
+        /// The surface cache must not hand one of them the surfaces built on
+        /// the sphere of the other, whatever the interleaving of solves on
+        /// other threads: the result of a solve may only depend on its own
+        /// input.
+        #[test]
+        fn surfaces_are_not_shared_across_reference_spheres() {
+            let geometry = three_atoms(0.0);
+            let decoy = three_atoms(0.3);
+            let prad = 1.4;
+            assert_ne!(
+                vacc(&geometry, APOLAR_PADDING).ref_sphere.npts,
+                vacc(&geometry, PB_PADDING).ref_sphere.npts,
+                "the two paddings must give different reference spheres"
+            );
+
+            // Each reference is computed alone, right after another geometry
+            // replaced the cache entry.
+            let alone = |padding| {
+                atom_sasa(&mut vacc(&decoy, padding), prad);
+                atom_sasa(&mut vacc(&geometry, padding), prad)
+            };
+            let reference_apolar = alone(APOLAR_PADDING);
+            let reference_pb = alone(PB_PADDING);
+
+            let references: [&[f64]; 2] = [&reference_pb, &reference_apolar];
+            std::thread::scope(|scope| {
+                for thread in 0..8usize {
+                    let (geometry, decoy) = (&geometry, &decoy);
+                    scope.spawn(move || {
+                        for _ in 0..300 {
+                            // Like one frame: the PB dielectric of the molecule, then
+                            // its APOLAR calculation, with other molecules in between.
+                            for (padding, reference) in [
+                                (PB_PADDING, references[0]),
+                                (APOLAR_PADDING, references[1]),
+                            ] {
+                                if thread % 2 == 0 {
+                                    atom_sasa(&mut vacc(decoy, padding), prad);
+                                }
+                                let got = atom_sasa(&mut vacc(geometry, padding), prad);
+                                assert_eq!(
+                                    bits(&got),
+                                    bits(reference),
+                                    "thread {thread}: the SASA changed with the interleaving \
+                                     (padding {padding})"
+                                );
+                            }
+                        }
+                    });
+                }
+            });
         }
     }
 }
