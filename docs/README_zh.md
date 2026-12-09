@@ -35,7 +35,7 @@ make.bat html
 
 构建完成后，可以在`docs/_build/html`目录中找到生成的HTML文档。使用浏览器打开`index.html`文件即可查看完整文档。
 
-中文手册（`*_zh.rst` 页面）用 `make html-zh` 构建，输出在 `docs/_build/zh/html`，打开其中的 `index_zh.html` 即可；详见 [README_DOCS_zh.md](README_DOCS_zh.md)。
+中文手册（`*_zh.rst` 页面）用 `make html-zh` 构建，输出在 `docs/_build/zh/html`，打开其中的 `index.html` 即可；详见 [README_DOCS_zh.md](README_DOCS_zh.md)。
 
 ## 文档结构
 

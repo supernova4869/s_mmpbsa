@@ -105,7 +105,7 @@ cd docs
 make html-zh
 ```
 
-The output is written to `docs/_build/zh/html`; open its `index_zh.html` in a browser. `make epub-zh` and `make latex-zh` give the EPUB and LaTeX output of the Chinese manual. On Windows, call Sphinx directly:
+The output is written to `docs/_build/zh/html`; open its `index.html` in a browser. The entry page is `index.html` in both languages, because Read the Docs requires it at the root of the output; in the Chinese build its content is `index_zh.rst`. `make epub-zh` and `make latex-zh` give the EPUB and LaTeX output of the Chinese manual. On Windows, call Sphinx directly:
 
 ```batch
 cd docs
@@ -117,7 +117,7 @@ Read the Docs publishes the Chinese manual the same way. There every language is
 1. Add a second project that imports the same repository, and select Chinese (zh_CN) in the Language dropdown of its settings.
 2. Log in, open the page of the main (English) project (`https://app.readthedocs.org/projects/s-mmpbsa/`), go to its Translations page and add the Chinese project as a translation.
 
-Read the Docs then builds that translation project with `sphinx-build -D language=zh_CN`, and `docs/conf.py` uses `index_zh` as the entry page and includes only the `*_zh.rst` pages; the Chinese manual is served under `https://s-mmpbsa.readthedocs.io/zh_CN/<version>/`.
+Read the Docs then builds that translation project with `sphinx-build -D language=zh_CN`, and `docs/conf.py` includes only the `*_zh.rst` pages, with `index_zh.rst` as the content of the entry page `index.html`; the Chinese manual is served under `https://s-mmpbsa.readthedocs.io/zh_CN/<version>/`.
 
 ## Contributing to Documentation
 

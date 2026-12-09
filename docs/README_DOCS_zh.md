@@ -107,7 +107,7 @@ cd docs
 make html-zh
 ```
 
-输出位于 `docs/_build/zh/html`，用浏览器打开其中的 `index_zh.html` 即可。中文的 EPUB 和 LaTeX 输出分别用 `make epub-zh` 和 `make latex-zh`。Windows 上可以直接调用：
+输出位于 `docs/_build/zh/html`，用浏览器打开其中的 `index.html` 即可。两种语言的入口页都叫 `index.html`（Read the Docs 要求它位于输出根目录），中文构建时它的内容取自 `index_zh.rst`。中文的 EPUB 和 LaTeX 输出分别用 `make epub-zh` 和 `make latex-zh`。Windows 上可以直接调用：
 
 ```batch
 cd docs
@@ -119,7 +119,7 @@ Read the Docs 以同样的方式发布中文版。按它的做法，每种语言
 1. 为中文版新建一个指向同一仓库的项目，并在该项目设置的 Language 下拉框中选择 Chinese (zh_CN)。
 2. 登录后打开主项目（英文版）的项目页面 `https://app.readthedocs.org/projects/s-mmpbsa/`，进入其中的 Translations 页面，把中文项目添加为翻译。
 
-之后 Read the Docs 构建这个翻译项目时执行 `sphinx-build -D language=zh_CN`，`docs/conf.py` 据此改用 `index_zh` 作为入口页并只收录 `*_zh.rst` 页面；中文版位于 `https://s-mmpbsa.readthedocs.io/zh_CN/<版本>/`。
+之后 Read the Docs 构建这个翻译项目时执行 `sphinx-build -D language=zh_CN`，`docs/conf.py` 据此只收录 `*_zh.rst` 页面，并以 `index_zh.rst` 作为入口页 `index.html` 的内容；中文版位于 `https://s-mmpbsa.readthedocs.io/zh_CN/<版本>/`。
 
 ## 贡献文档
 

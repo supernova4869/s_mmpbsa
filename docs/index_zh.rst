@@ -1,7 +1,6 @@
-.. s_mmpbsa documentation master file, created by
-   sphinx-quickstart on 2025-09-01.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+.. The Chinese entry page. It is built as index.html, not index_zh.html: Read
+   the Docs serves every version from index.html, so docs/conf.py includes
+   this file from index.rst.
 
 :orphan:
 

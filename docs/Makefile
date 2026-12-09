@@ -21,7 +21,8 @@ help:
 
 # The Chinese manual (the *_zh.rst pages): built with language=zh_CN, the way
 # Read the Docs builds the zh_CN translation of the project.  The output goes
-# to _build/zh/<format>, apart from the English one.
+# to _build/zh/<format>, apart from the English one; its entry page is
+# _build/zh/html/index.html, built from index_zh.rst.
 #   make html-zh
 .PHONY: html-zh epub-zh latex-zh
 html-zh epub-zh latex-zh:

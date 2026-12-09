@@ -64,9 +64,9 @@ echo "- PDF: make latexpdf (需要安装LaTeX)"
 echo "- EPUB: make epub"
 echo "- 手册页: make man"
 echo ""
-echo "中文手册位于：$(pwd)/_build/zh/html/index_zh.html"
-echo "在Linux上: xdg-open _build/zh/html/index_zh.html"
-echo "在Mac上: open _build/zh/html/index_zh.html"
+echo "中文手册位于：$(pwd)/_build/zh/html/index.html"
+echo "在Linux上: xdg-open _build/zh/html/index.html"
+echo "在Mac上: open _build/zh/html/index.html"
 echo ""
 echo "要查看所有可用的构建目标，请运行：make help"
 echo ""
@@ -77,7 +77,7 @@ exit 1
 fi
 
 # 检查中文手册是否构建成功
-if [ -f _build/zh/html/index_zh.html ]
+if [ -f _build/zh/html/index.html ]
 then
     echo ""
 echo "中文手册构建成功！"

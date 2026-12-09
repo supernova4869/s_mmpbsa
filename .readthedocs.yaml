@@ -21,7 +21,8 @@ sphinx:
 # project: a second project importing the same repository with Language set to
 # Chinese (zh_CN), added once on the Translations page of this project. Read
 # the Docs builds it with `-D language=zh_CN`, which makes docs/conf.py use
-# the *_zh.rst pages.
+# the *_zh.rst pages. Both projects start at index.html, which Read the Docs
+# requires at the root of the HTML output.
 
 # Only build HTML format documentation
 # formats:
