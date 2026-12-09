@@ -59,7 +59,7 @@ templates_path = ["_templates"]
 #
 # This is also used if you do content translation via gettext catalogs.
 # Usually you set "language" from the command line for these cases.
-language = "en_US"
+language = "zh_CN"
 
 # The two languages have their own source files: the English pages are
 # `<page>.rst`, the Chinese ones `<page>_zh.rst`.  Each build contains one
