@@ -482,51 +482,6 @@ impl Vpmg {
             });
     }
 
-    #[allow(dead_code)]
-    fn mark_sphere(
-        rtot: f64,
-        tpos: [f64; 3],
-        nx: usize, ny: usize, nz: usize,
-        hx: f64, hy: f64, hz: f64,
-        xmin: f64, ymin: f64, zmin: f64,
-        array: &mut [f64],
-        mark_val: f64,
-    ) {
-        let posx = tpos[0] - xmin;
-        let posy = tpos[1] - ymin;
-        let posz = tpos[2] - zmin;
-        let rtot2 = rtot * rtot;
-
-        let xrange = rtot + 0.5 * hx;
-        let yrange = rtot + 0.5 * hy;
-        let zrange = rtot + 0.5 * hz;
-
-        let imin = 0.max(((posx - xrange) / hx).ceil() as i32) as usize;
-        let jmin = 0.max(((posy - yrange) / hy).ceil() as i32) as usize;
-        let kmin = 0.max(((posz - zrange) / hz).ceil() as i32) as usize;
-
-        let imax = (nx - 1).min(((posx + xrange) / hx).floor() as usize);
-        let jmax = (ny - 1).min(((posy + yrange) / hy).floor() as usize);
-        let kmax = (nz - 1).min(((posz + zrange) / hz).floor() as usize);
-
-        for i in imin..=imax {
-            let fi = i as f64;
-            let dx2 = (posx - hx * fi).powi(2);
-            for j in jmin..=jmax {
-                let fj = j as f64;
-                let dy2 = (posy - hy * fj).powi(2);
-                if dx2 + dy2 > rtot2 { continue; }
-                for k in kmin..=kmax {
-                    let fk = k as f64;
-                    let dz2 = (posz - hz * fk).powi(2);
-                    if dx2 + dy2 + dz2 <= rtot2 {
-                        array[ijk(i, j, k, nx, ny)] = mark_val;
-                    }
-                }
-            }
-        }
-    }
-
     /// Fill coefficient arrays
     pub fn fillco(
         &mut self,

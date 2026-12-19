@@ -234,8 +234,8 @@ fn linear_mgdriv(
     }
 }
 
-/// Nonlinear path: Newton (default) or experimental FAS, unchanged from the
-/// previous driver revision.
+/// Nonlinear path: the Newton driver, unchanged from the previous driver
+/// revision.
 #[allow(clippy::too_many_arguments)]
 fn nonlinear_mgdriv(
     iparm: &[i32], rparm: &[f64],

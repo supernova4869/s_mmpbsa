@@ -184,29 +184,6 @@ pub mod vpbe {
             })
         }
 
-        pub fn get_coulomb_energy1(&self) -> f64 {
-            let eps = self.solvent_diel;
-            let kt = crate::vunit::KB_ERG * self.temperature;
-            let coef = crate::vunit::EC_ESU * crate::vunit::EC_ESU / (4.0 * std::f64::consts::PI * crate::vunit::EPS0 * eps * 1.0e-10) / kt;
-
-            let natoms = self.alist.number_atoms();
-            let mut energy = 0.0;
-            for i in 0..natoms {
-                let ai = self.alist.get_atom(i);
-                for j in (i + 1)..natoms {
-                    let aj = self.alist.get_atom(j);
-                    let dx = ai.position[0] - aj.position[0];
-                    let dy = ai.position[1] - aj.position[1];
-                    let dz = ai.position[2] - aj.position[2];
-                    let r = (dx * dx + dy * dy + dz * dz).sqrt();
-                    if r > 0.0 {
-                        energy += ai.charge * aj.charge / r;
-                    }
-                }
-            }
-            coef * energy
-        }
-
         /// Compute SASA (solvent-accessible surface area)
         pub fn sasa(&self, radius: f64) -> f64 {
             self.acc.lock().unwrap().sasa(radius)
@@ -386,7 +363,6 @@ pub mod vacc {
     pub struct Vacc {
         pub alist: std::sync::Arc<Valist>,
         pub clist: std::sync::Arc<Vclist>,
-        pub atom_flags: Vec<bool>,
         pub ref_sphere: VaccSurf,
         pub surf: Vec<Option<std::sync::Arc<VaccSurf>>>,
         pub surf_density: f64,
@@ -480,7 +456,6 @@ pub mod vacc {
             Self {
                 alist: std::sync::Arc::clone(alist),
                 clist: std::sync::Arc::clone(clist),
-                atom_flags: vec![false; num_atoms],
                 ref_sphere,
                 surf: vec![None; num_atoms],
                 surf_density,
@@ -686,124 +661,6 @@ pub mod vacc {
                 grad[0] = scale * dx;
                 grad[1] = scale * dy;
                 grad[2] = scale * dz;
-            }
-        }
-
-        /// Spline-based accessibility for a single atom
-        pub fn spline_acc_atom(&self, center: [f64; 3], win: f64, infrad: f64, atom: &Vatom) -> f64 {
-            let dx = center[0] - atom.position[0];
-            let dy = center[1] - atom.position[1];
-            let dz = center[2] - atom.position[2];
-            let dist = (dx * dx + dy * dy + dz * dz).sqrt();
-            let arad = atom.radius + infrad;
-
-            if dist < arad - win {
-                0.0
-            } else if dist > arad + win {
-                1.0
-            } else {
-                let sm = dist - arad + win;
-                0.75 * sm * sm / (win * win) - 0.25 * sm * sm * sm / (win * win * win)
-            }
-        }
-
-        /// Private helper: multi-atom spline accessibility subroutine.
-        /// Port of splineAcc from vacc.c line 491.
-        /// Loops through atoms in the cell, using atom_flags to avoid double-counting,
-        /// and multiplies individual spline_acc_atom values.
-        fn spline_acc(&mut self, center: [f64; 3], win: f64, infrad: f64, cell: &crate::vclist::VclistCell) -> f64 {
-            let mut value = 1.0f64;
-
-            for &atom_idx in &cell.atoms {
-                let atom = self.alist.get_atom(atom_idx);
-                let atom_id = atom.atom_id() as usize;
-
-                // Check to see if we've counted this atom already
-                if !self.atom_flags[atom_id] {
-                    self.atom_flags[atom_id] = true;
-                    value *= self.spline_acc_atom(center, win, infrad, atom);
-
-                    if value < VSMALL {
-                        return value;
-                    }
-                }
-            }
-
-            value
-        }
-
-        /// Multi-atom spline accessibility.
-        /// Port of Vacc_splineAcc from vacc.c line 526.
-        /// Uses the cell list to find nearby atoms, multiplies individual
-        /// spline_acc_atom values together.
-        pub fn spline_acc_multi(&mut self, center: [f64; 3], win: f64, infrad: f64) -> f64 {
-            // Check that the cell list has sufficient radius
-            assert!(
-                self.clist.max_radius() >= (win + infrad),
-                "Vacc_splineAcc: Vclist has max_radius={}; insufficient for win={}, infrad={}",
-                self.clist.max_radius(), win, infrad
-            );
-
-            // Get a cell; if no cell, return 1.0 (no nearby atoms)
-            let cell = match self.clist.get_cell(center) {
-                Some(c) => c.clone(),
-                None => return 1.0,
-            };
-
-            // Reset the list of atom flags for atoms in this cell
-            for &atom_idx in &cell.atoms {
-                let atom = self.alist.get_atom(atom_idx);
-                let atom_id = atom.atom_id() as usize;
-                self.atom_flags[atom_id] = false;
-            }
-
-            self.spline_acc(center, win, infrad, &cell)
-        }
-
-        /// Gradient of multi-atom spline accessibility.
-        /// Port of Vacc_splineAccGrad from vacc.c line 559.
-        pub fn spline_acc_grad(&mut self, center: [f64; 3], win: f64, infrad: f64, grad: &mut [f64; 3]) {
-            // Check that the cell list has sufficient radius
-            assert!(
-                self.clist.max_radius() >= (win + infrad),
-                "Vacc_splineAccGrad: Vclist max_radius={}; insufficient for win={}, infrad={}",
-                self.clist.max_radius(), win, infrad
-            );
-
-            // Reset the gradient
-            for g in grad.iter_mut() {
-                *g = 0.0;
-            }
-
-            // Get the cell; check for nullity
-            let cell = match self.clist.get_cell(center) {
-                Some(c) => c.clone(),
-                None => return,
-            };
-
-            // Reset the list of atom flags
-            for &atom_idx in &cell.atoms {
-                let atom = self.alist.get_atom(atom_idx);
-                let atom_id = atom.atom_id() as usize;
-                self.atom_flags[atom_id] = false;
-            }
-
-            // Get the local accessibility
-            let acc = self.spline_acc(center, win, infrad, &cell);
-
-            // Accumulate the gradient of all local atoms
-            if acc > VSMALL {
-                let mut tgrad = [0.0f64; 3];
-                for &atom_idx in &cell.atoms {
-                    let atom = self.alist.get_atom(atom_idx);
-                    self.spline_acc_grad_atom_norm(center, win, infrad, atom, &mut tgrad);
-                }
-                for i in 0..3 {
-                    grad[i] += tgrad[i];
-                }
-            }
-            for g in grad.iter_mut() {
-                *g *= -acc;
             }
         }
 

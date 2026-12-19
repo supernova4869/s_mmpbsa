@@ -759,8 +759,3 @@ pub fn do_fit_ndim(ndim: usize, natoms: usize, w_rls: &[f64], xp: &[Rvec], x: &m
         }
     }
 }
-
-/// `do_fit()`.
-pub fn do_fit(natoms: usize, w_rls: &[f64], xp: &[Rvec], x: &mut [Rvec]) {
-    do_fit_ndim(3, natoms, w_rls, xp, x);
-}

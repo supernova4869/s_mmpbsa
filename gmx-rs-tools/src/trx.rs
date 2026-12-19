@@ -368,40 +368,6 @@ impl FrameSource {
     }
 }
 
-/// Reads every frame of a trajectory or structure file (eager version, used by
-/// the tests and by callers that need random access).
-pub fn read_frames_eager(path: &str) -> Result<(TrxFormat, Vec<Frame>)> {
-    let format = format_from_path(path).ok_or_else(|| {
-        XdrError::Invalid(format!(
-            "File {path} is not a supported trajectory or structure file"
-        ))
-    })?;
-    match format {
-        TrxFormat::Xtc => {
-            let data = std::fs::read(path)
-                .map_err(|e| XdrError::Invalid(format!("cannot read {path}: {e}")))?;
-            let mut r = crate::xdr::Reader::new(&data);
-            let mut frames = Vec::new();
-            while let Some(f) = xtc::read_frame(&mut r)? {
-                frames.push(f);
-            }
-            Ok((format, frames))
-        }
-        TrxFormat::Trr => {
-            let data = std::fs::read(path)
-                .map_err(|e| XdrError::Invalid(format!("cannot read {path}: {e}")))?;
-            let mut r = crate::xdr::Reader::new(&data);
-            let mut frames = Vec::new();
-            while let Some(f) = trr::read_frame(&mut r)? {
-                frames.push(f);
-            }
-            Ok((format, frames))
-        }
-        TrxFormat::Gro => Ok((format, gro::read_all(path)?)),
-        TrxFormat::Pdb => Ok((format, pdb::read_all(path)?)),
-    }
-}
-
 /// Reads only the first frame (used to obtain the atom count).
 pub fn read_first_frame(path: &str) -> Result<Frame> {
     let (_, frames) = read_frames(path)?;

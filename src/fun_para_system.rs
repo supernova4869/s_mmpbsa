@@ -1,12 +1,10 @@
 use std::env;
 use std::process::exit;
 use colored::*;
-use ndarray::Array3;
+use ndarray::{s, Array3};
 use std::collections::BTreeSet;
 
 use crate::parameters::Config;
-use crate::parse_pdb::PDB;
-use crate::parse_gro::GRO;
 use crate::settings::Settings;
 use crate::utils::{append_new_name, get_input_selection};
 use crate::fun_para_mmpbsa::set_para_mmpbsa;
@@ -20,7 +18,13 @@ use crate::read_traj::read_traj;
 pub fn set_para_trj(trj: &String, tpr: &mut TPR, ndx_name: &String, config: &Option<Config>, 
                     tpr_path: &str, settings: &mut Settings) {
     println!("Reading {}...", ndx_name);
-    let ndx = Index::from(ndx_name);
+    let ndx = match Index::from(ndx_name) {
+        Ok(ndx) => ndx,
+        Err(e) => {
+            println!("Cannot read index file {}: {}", ndx_name.red(), e);
+            exit(1);
+        }
+    };
     let receptor_grp = &config.as_ref().map(|c| c.mm_set.rec_grp.clone()).unwrap_or_else(String::new);
     let mut receptor_grp: Option<usize> = if receptor_grp.is_empty() { None } else {
         ndx.groups.iter().enumerate().find_map(|(i, g)| if g.name.eq(receptor_grp) {
@@ -272,15 +276,8 @@ fn prepare_system(receptor_grp: usize, ligand_grp: Option<usize>,
     let residues = get_residues_tpr(tpr, &ndx_com);
 
     if trj.ends_with("pdb") {
-        let pdb = PDB::from(trj);
-        let mut coordinates: Array3<f64> = Array3::zeros((pdb.models.len(), pdb.models[0].atoms.len(), 3));
-        for (i, model) in pdb.models.iter().enumerate() {
-            for (j, atom) in model.atoms.iter().enumerate() {
-                coordinates[[i, j, 0]] = atom.x;
-                coordinates[[i, j, 1]] = atom.y;
-                coordinates[[i, j, 2]] = atom.z;
-            }
-        }
+        // Every MODEL of the file is one frame of the trajectory.
+        let coordinates = read_structures(gmx_rs_tools::pdb::read_all, trj);
         let time_list = (0..coordinates.shape()[0]).map(|t| t as f64 * 1000.0).collect();
 
         println!("Normalizing index...");
@@ -294,13 +291,8 @@ fn prepare_system(receptor_grp: usize, ligand_grp: Option<usize>,
         set_para_mmpbsa(&time_list, &time_list, &coordinates, tpr, &ndx, config,
             &mut aps, &ndx_rec, &ndx_lig, receptor_grp, ligand_grp, &residues, settings);
     } else if trj.ends_with("gro") {
-        let gro = GRO::from(trj);
-        let mut coordinates: Array3<f64> = Array3::zeros((1, gro.atoms.len(), 3));
-        for (i, atom) in gro.atoms.iter().enumerate() {
-            coordinates[[0, i, 0]] = atom.x * 10.0;
-            coordinates[[0, i, 1]] = atom.y * 10.0;
-            coordinates[[0, i, 2]] = atom.z * 10.0;
-        }
+        // 只取文件里的第一个结构，一个 GRO 文件就是一帧
+        let coordinates = read_structures(gmx_rs_tools::gro::read_all, trj).slice(s![0..1, .., ..]).to_owned();
         let time_list = vec![0.0]; // Single frame for GRO file
         
         println!("Normalizing index...");
@@ -329,7 +321,7 @@ fn prepare_system(receptor_grp: usize, ligand_grp: Option<usize>,
             ])
         };
         let ndx_mmpbsa = append_new_name(ndx_name, ".ndx", ".MMPBSA_");
-        ndx_whole.to_ndx(&ndx_mmpbsa);
+        write_index(&ndx_whole, &ndx_mmpbsa);
         
         // step 2: assemble the complex while the original topology is still
         // available.  This is essential for a multi-chain binder: `cluster`
@@ -381,7 +373,7 @@ fn prepare_system(receptor_grp: usize, ligand_grp: Option<usize>,
                 IndexGroup::new("Complex", &ndx_rec)
             ])
         };
-        ndx_whole.to_ndx(&ndx_mmpbsa);
+        write_index(&ndx_whole, &ndx_mmpbsa);
         
         // 需要处理一下atom_properties的id
         aps.atom_props.iter_mut().enumerate().for_each(|(i, ap)| ap.id = i);
@@ -427,4 +419,68 @@ fn prepare_system(receptor_grp: usize, ligand_grp: Option<usize>,
         set_para_mmpbsa(&time_list, &time_list_ie, &coordinates_ie, tpr, &ndx, config,
             &mut aps, &ndx_rec, &ndx_lig, receptor_grp, ligand_grp, &residues, settings);
     };
+}
+
+/// Writes the index file of the run, stopping with a message when it cannot
+/// be written.
+fn write_index(index: &Index, path: &String) {
+    if let Err(e) = index.to_ndx(path) {
+        println!("Cannot write index file {}: {}", path.red(), e);
+        exit(1);
+    }
+}
+
+/// Coordinates (in A) of every structure of a GRO or PDB file, as one
+/// `(structures, atoms, 3)` array.  Both files are read by the `gmx-rs-tools`
+/// readers, which return nm whatever the unit of the file, like the
+/// trajectory reader does.
+fn read_structures(read_all: fn(&str) -> gmx_rs_tools::xdr::Result<Vec<gmx_rs_tools::frame::Frame>>, trj: &str) -> Array3<f64> {
+    let frames = match read_all(trj) {
+        Ok(frames) => frames,
+        Err(e) => {
+            println!("Cannot read structure file {}: {}", trj.red(), e);
+            exit(1);
+        }
+    };
+    // The topology comes from the tpr file, so the file needs at least one
+    // structure and all of them have to have the same atom count.
+    let Some(first) = frames.first() else {
+        println!("No structure found in {}.", trj.red());
+        exit(1);
+    };
+    let n_atoms = first.x.as_ref().map_or(0, |x| x.len());
+    if frames.iter().any(|f| f.x.as_ref().map_or(0, |x| x.len()) != n_atoms) {
+        println!("The structures of {} do not all have {} atoms.", trj.red(), n_atoms);
+        exit(1);
+    }
+    let mut coordinates = Array3::<f64>::zeros((frames.len(), n_atoms, 3));
+    for (s, frame) in frames.iter().enumerate() {
+        for (a, c) in frame.x.iter().flatten().enumerate() {
+            for d in 0..3 {
+                coordinates[[s, a, d]] = c[d] as f64 * 10.0;
+            }
+        }
+    }
+    coordinates
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 结构文件以 nm 读入并换算成 A。
+    #[test]
+    fn structures_are_read_in_angstrom() {
+        let path = std::env::temp_dir().join("s_mmpbsa_structures_test.gro");
+        std::fs::write(&path, "Test system, t= 0\n    2\n\
+            \x20   1WATER  OW1    1   0.120   0.230   0.340\n\
+            \x20   1WATER  HW2    2   1.000   2.000   3.000\n\
+            \x20  3.00000   3.00000   3.00000\n").unwrap();
+        let coordinates = read_structures(gmx_rs_tools::gro::read_all, path.to_str().unwrap());
+        std::fs::remove_file(&path).unwrap();
+        assert_eq!(coordinates.shape(), &[1, 2, 3]);
+        assert!((coordinates[[0, 0, 0]] - 1.2).abs() < 1e-5);
+        assert!((coordinates[[0, 0, 2]] - 3.4).abs() < 1e-5);
+        assert!((coordinates[[0, 1, 2]] - 30.0).abs() < 1e-4);
+    }
 }

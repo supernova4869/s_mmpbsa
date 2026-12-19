@@ -289,9 +289,4 @@ impl Writer {
         self.data.extend_from_slice(s.as_bytes());
         self.data.extend(std::iter::repeat(0u8).take(xdr_pad(s.len())));
     }
-
-    /// Patches a previously written 64 bit integer at `offset`.
-    pub fn patch_int64(&mut self, offset: usize, v: i64) {
-        self.data[offset..offset + 8].copy_from_slice(&v.to_be_bytes());
-    }
 }

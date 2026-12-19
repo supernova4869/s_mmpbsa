@@ -1,8 +1,6 @@
 mod parse_ndx;
 mod mmpbsa;
 mod parse_tpr;
-mod parse_pdb;
-mod parse_gro;
 mod read_traj;
 mod analysis;
 mod fun_para_basic;
@@ -71,7 +69,7 @@ struct Cli {
 
 fn main() {
     let cli = Cli::parse();
-    let compile_date = "2026/12/09";
+    let compile_date = "2026/12/19";
     welcome(&env!("CARGO_PKG_VERSION"), compile_date);
 
     // Show version info

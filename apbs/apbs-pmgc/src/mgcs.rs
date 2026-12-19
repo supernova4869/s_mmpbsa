@@ -634,29 +634,6 @@ pub(crate) fn prolongate_vec(
     crate::matvec::interp_pmg(nxc, nyc, nzc, nxf, nyf, nzf, coarse, fine, pc);
 }
 
-/// Extraction operator corresponding to APBS C `Vextrac`.
-#[allow(dead_code)]
-pub(crate) fn extract_vec(
-    nxf: usize, nyf: usize, nzf: usize,
-    nxc: usize, nyc: usize, nzc: usize,
-    fine: &[f64], coarse: &mut [f64],
-) {
-    for kc in 1..nzc.saturating_sub(1) {
-        let kf = 2 * kc;
-        for jc in 1..nyc.saturating_sub(1) {
-            let jf = 2 * jc;
-            for ic in 1..nxc.saturating_sub(1) {
-                let if_ = 2 * ic;
-                if if_ < nxf && jf < nyf && kf < nzf {
-                    let ipc = ic + jc * nxc + kc * nxc * nyc;
-                    let ipf = if_ + jf * nxf + kf * nxf * nyf;
-                    coarse[ipc] = fine[ipf];
-                }
-            }
-        }
-    }
-}
-
 fn correction_damping(
     nx: usize,
     ny: usize,
@@ -682,7 +659,7 @@ fn correction_damping(
 
 #[cfg(test)]
 mod tests {
-    use super::{extract_vec, prolongate_vec, restrict_vec};
+    use super::{prolongate_vec, restrict_vec};
 
     #[test]
     fn restrict_vec_preserves_constant_field_without_pc() {
@@ -736,19 +713,5 @@ mod tests {
 
         let coincident = 2 + 2 * 5 + 2 * 5 * 5;
         assert!((fine[coincident] - 7.0).abs() < 1.0e-12);
-    }
-
-    #[test]
-    fn extract_vec_copies_coincident_fine_nodes() {
-        let nxf = 5usize;
-        let nyf = 5usize;
-        let nzf = 5usize;
-        let mut fine = vec![0.0; nxf * nyf * nzf];
-        let ipf = 2 + 2 * nxf + 2 * nxf * nyf;
-        fine[ipf] = 9.5;
-        let mut coarse = vec![0.0; 3 * 3 * 3];
-        extract_vec(nxf, nyf, nzf, 3, 3, 3, &fine, &mut coarse);
-        let ipc = 1 + 1 * 3 + 1 * 3 * 3;
-        assert!((coarse[ipc] - 9.5).abs() < 1.0e-12);
     }
 }

@@ -14,7 +14,7 @@
 //! <compressed coordinates: int natoms, float prec, ...>
 //! ```
 
-use crate::frame::{is_triclinic, Frame, Matrix, Rvec};
+use crate::frame::{Frame, Rvec};
 use crate::xdr::{Reader, Result, Writer, XdrError};
 
 pub const XTC_MAGIC: i32 = 1995;
@@ -845,9 +845,4 @@ pub fn frame_count(path: &str) -> Result<usize> {
         frames += 1;
     }
     Ok(frames)
-}
-
-/// True when `boxm` needs all nine values on disk (used by the GRO writer too).
-pub fn box_is_triclinic(boxm: &Matrix) -> bool {
-    is_triclinic(boxm)
 }

@@ -6,6 +6,9 @@ use std::sync::OnceLock;
 
 const PAR_THRESHOLD: usize = 16_384;
 const DEFAULT_NEWTON_ITMAX_CAP: i32 = 20;
+/// Clamp of the sinh/cosh argument, the SINH_MIN / SINH_MAX of APBS's Vhal.
+const SINH_MIN: f64 = -85.0;
+const SINH_MAX: f64 = 85.0;
 
 fn configured_itmax(requested: i32) -> i32 {
     static VALUE: OnceLock<i32> = OnceLock::new();
@@ -68,12 +71,12 @@ pub fn newton(
         // Compute Jacobian: J = dN/du = A + cc * cosh(u) on the diagonal.
         if n >= PAR_THRESHOLD {
             j_cc.par_iter_mut().enumerate().for_each(|(i, out)| {
-                let u_val = u[i].clamp(crate::mgfas::SINH_MIN, crate::mgfas::SINH_MAX);
+                let u_val = u[i].clamp(SINH_MIN, SINH_MAX);
                 *out = cc_fine[i] * u_val.cosh();
             });
         } else {
             for i in 0..n {
-                let u_val = u[i].clamp(crate::mgfas::SINH_MIN, crate::mgfas::SINH_MAX);
+                let u_val = u[i].clamp(SINH_MIN, SINH_MAX);
                 // smooth()/mresid use (o_c + cc_param) as diagonal,
                 // so pass only the reaction part here.
                 j_cc[i] = cc_fine[i] * u_val.cosh();
@@ -128,12 +131,12 @@ fn compute_residual(
     // Add only nonlinear increment cc*(sinh(u)-u).
     if n >= PAR_THRESHOLD {
         r.par_iter_mut().enumerate().for_each(|(i, ri)| {
-            let u_val = u[i].clamp(crate::mgfas::SINH_MIN, crate::mgfas::SINH_MAX);
+            let u_val = u[i].clamp(SINH_MIN, SINH_MAX);
             *ri -= cc[i] * (u_val.sinh() - u_val);
         });
     } else {
         for i in 0..n {
-            let u_val = u[i].clamp(crate::mgfas::SINH_MIN, crate::mgfas::SINH_MAX);
+            let u_val = u[i].clamp(SINH_MIN, SINH_MAX);
             r[i] -= cc[i] * (u_val.sinh() - u_val);
         }
     }

@@ -483,6 +483,15 @@ fn calc_mm(ndx_rec: &BTreeSet<usize>, ndx_lig: &BTreeSet<usize>, aps: &AtomPrope
     (de_elec, de_vdw)
 }
 
+/// The fewest atoms of one segment of the parallel MM loops.  Each segment
+/// keeps its own accumulator arrays and is merged into the result once, at
+/// O(n_atoms); rayon goes on splitting down to single atoms, so without this
+/// bound the merges cost O(N x n_atoms) again.  Segments of about two to four
+/// times the thread count measured fastest on 4 and 16 threads.
+fn mm_segment_min_len(n: usize) -> usize {
+    (n / (4 * rayon::current_num_threads())).max(1)
+}
+
 /// The CPU implementation of the MM pairwise sums, returning the unscaled
 /// per-atom electrostatic and van-der-Waals terms.
 fn calc_mm_cpu(n_atoms: usize,
@@ -495,12 +504,15 @@ fn calc_mm_cpu(n_atoms: usize,
     let a2nm = 1.0 / 10.0;
 
     if use_parallel {
-        // 并行版本
+        // 并行版本：每一段连续的受体原子共用一组累加数组（fold），各段算完再
+        // 相加。原先每个受体原子各分配一对 n_atoms 向量再逐个相加，总量是
+        // O(N_rec × N_atoms)，配体小的时候反而比串行慢。
+        // 段长要有下限：rayon 默认会把任务一直拆到单个原子，段一多，每段
+        // 合并一次 O(N_atoms) 的开销又回来了。
+        let zero = || (vec![0.0; n_atoms], vec![0.0; n_atoms]);
         let (par_elec, par_vdw): (Vec<f64>, Vec<f64>) = rec_props.par_iter()
-            .map(|&(i, qi, ci, xi, yi, zi)| {
-                let mut local_elec = vec![0.0; n_atoms];
-                let mut local_vdw = vec![0.0; n_atoms];
-                
+            .with_min_len(mm_segment_min_len(rec_props.len()))
+            .fold(zero, |(mut acc_elec, mut acc_vdw), &(i, qi, ci, xi, yi, zi)| {
                 for &(j, qj, cj, xj, yj, zj) in lig_props {
                     let dx = xi - xj;
                     let dy = yi - yj;
@@ -515,16 +527,15 @@ fn calc_mm_cpu(n_atoms: usize,
                         let r6_inv = r_inv.powi(6);
                         let e_vdw = (aps.c12[[ci, cj]] * r6_inv - aps.c6[[ci, cj]]) * r6_inv;
                         
-                        local_elec[i] += e_elec;
-                        local_elec[j] += e_elec;
-                        local_vdw[i] += e_vdw;
-                        local_vdw[j] += e_vdw;
+                        acc_elec[i] += e_elec;
+                        acc_elec[j] += e_elec;
+                        acc_vdw[i] += e_vdw;
+                        acc_vdw[j] += e_vdw;
                     }
                 }
-                
-                (local_elec, local_vdw)
+                (acc_elec, acc_vdw)
             })
-            .reduce(|| (vec![0.0; n_atoms], vec![0.0; n_atoms]),
+            .reduce(zero,
                     |(mut acc_elec, mut acc_vdw), (elec, vdw)| {
                         for i in 0..n_atoms {
                             acc_elec[i] += elec[i];
@@ -706,11 +717,12 @@ fn calc_mm_self_cpu(n_atoms: usize,
     let a2nm = 1.0 / 10.0;
 
     if use_parallel {
-        // 并行版本
+        // 并行版本：同 calc_mm_cpu，每一段连续的原子共用一组累加数组，段长
+        // 同样有下限。
+        let zero = || (vec![0.0; n_atoms], vec![0.0; n_atoms]);
         let (par_elec, par_vdw): (Vec<f64>, Vec<f64>) = self_props.par_iter().enumerate()
-            .map(|(li, &(i, qi, ci, xi, yi, zi))| {
-                let mut local_elec = vec![0.0; n_atoms];
-                let mut local_vdw = vec![0.0; n_atoms];
+            .with_min_len(mm_segment_min_len(self_props.len()))
+            .fold(zero, |(mut acc_elec, mut acc_vdw), (li, &(i, qi, ci, xi, yi, zi))| {
                 let mut ex = excl_offsets[li];
                 let ex_end = excl_offsets[li + 1];
 
@@ -735,14 +747,14 @@ fn calc_mm_self_cpu(n_atoms: usize,
                         let r6_inv = r_inv.powi(6);
                         let e_vdw = (aps.c12[[ci, cj]] * r6_inv - aps.c6[[ci, cj]]) * r6_inv;
 
-                        local_elec[i] += e_elec;
-                        local_vdw[i] += e_vdw;
+                        acc_elec[i] += e_elec;
+                        acc_vdw[i] += e_vdw;
                     }
                 }
 
-                (local_elec, local_vdw)
+                (acc_elec, acc_vdw)
             })
-            .reduce(|| (vec![0.0; n_atoms], vec![0.0; n_atoms]),
+            .reduce(zero,
                     |(mut acc_elec, mut acc_vdw), (elec, vdw)| {
                         for i in 0..n_atoms {
                             acc_elec[i] += elec[i];
@@ -1305,6 +1317,90 @@ mod tests {
         for d in 0..3 {
             let want = [0.0, 0.0, 1.07][d];
             assert!((new_coordinates[[0, 6, d]] - want).abs() < 1e-12);
+        }
+    }
+
+    /// 并行路径与串行路径给出相同的逐原子能量。并行路径曾经对每个受体原子
+    /// 各分配一对 n_atoms 向量再逐个相加，原子多、配体小时反而比串行慢；现在
+    /// 每一段连续的原子共用一组累加数组，段长有下限，各段结果相加。
+    #[test]
+    fn parallel_mm_paths_match_the_serial_sums() {
+        let lj = |i: usize, j: usize| 1.0e-3 * ((i + j) % 5) as f64 + 1.0e-4;
+        let mut aps = aps_from_atoms(&[], 0);
+        aps.c6 = Array2::from_shape_fn((3, 3), |(i, j)| lj(i, j) * 1.0e-3);
+        aps.c12 = Array2::from_shape_fn((3, 3), |(i, j)| lj(i, j));
+        let coeff = Coefficients::new(&PBESet::new(298.15));
+        let settings = Settings::new();
+
+        let check = |what: &str, a: &Array1<f64>, b: &Array1<f64>| {
+            assert_eq!(a.len(), b.len(), "{what}: length mismatch");
+            for (i, (x, y)) in a.iter().zip(b.iter()).enumerate() {
+                assert!(
+                    (x - y).abs() <= 1e-10 * x.abs().max(y.abs()).max(1.0),
+                    "{what} atom {i}: {x} vs {y}"
+                );
+            }
+        };
+
+        // 原子放在约 2 A 的网格上（带轻微错位），两两距离保持物理合理；前 3/5
+        // 作受体，其余作配体。400 个原子时分成的段足够多，各段结果的相加
+        // 也覆盖到。
+        for n in [40usize, 400] {
+            let props: Vec<(usize, f64, usize, f64, f64, f64)> = (0..n)
+                .map(|i| {
+                    (
+                        i,
+                        if i % 2 == 0 { 0.3 } else { -0.3 },
+                        i % 3,
+                        2.0 * (i % 5) as f64 + 0.1 * (i % 7) as f64,
+                        2.0 * ((i / 5) % 2) as f64,
+                        2.0 * (i / 10) as f64 + 0.05 * (i % 3) as f64,
+                    )
+                })
+                .collect();
+            let (rec, lig) = (&props[..n * 3 / 5], &props[n * 3 / 5..]);
+
+            // 自相互作用用的排除表：排除对（组内编号）整理成每原子升序的 CSR。
+            let excluded: Vec<(usize, usize)> = (0..n)
+                .step_by(7)
+                .map(|i| (i, (i + 3) % n))
+                .chain((0..n).step_by(11).map(|i| (i, (i + 1) % n)))
+                .collect();
+            let mut by_atom: Vec<Vec<u32>> = vec![Vec::new(); n];
+            for &(a, b) in &excluded {
+                by_atom[a].push(b as u32);
+                by_atom[b].push(a as u32);
+            }
+            for list in &mut by_atom {
+                list.sort_unstable();
+            }
+            let mut excl_offsets = vec![0u32; n + 1];
+            let mut excl_list: Vec<u32> = Vec::new();
+            for (li, list) in by_atom.iter().enumerate() {
+                excl_list.extend_from_slice(list);
+                excl_offsets[li + 1] = excl_list.len() as u32;
+            }
+
+            // 单内核（默认设置）和多内核都要与串行一致。
+            for r_cutoff_sq in [f64::INFINITY, 6.25] {
+                let (ser_e, ser_v) = calc_mm_cpu(n, rec, lig, &aps, &coeff, &settings, r_cutoff_sq, false);
+                for kernels in [1, 4] {
+                    let (par_e, par_v) = crate::threads::install(kernels, ||
+                        calc_mm_cpu(n, rec, lig, &aps, &coeff, &settings, r_cutoff_sq, true));
+                    check("elec", &ser_e, &par_e);
+                    check("vdw", &ser_v, &par_v);
+                }
+
+                let (ser_e, ser_v) = calc_mm_self_cpu(n, &props, &excl_offsets, &excl_list,
+                                                      &aps, &coeff, &settings, r_cutoff_sq, false);
+                for kernels in [1, 4] {
+                    let (par_e, par_v) = crate::threads::install(kernels, ||
+                        calc_mm_self_cpu(n, &props, &excl_offsets, &excl_list,
+                                         &aps, &coeff, &settings, r_cutoff_sq, true));
+                    check("self elec", &ser_e, &par_e);
+                    check("self vdw", &ser_v, &par_v);
+                }
+            }
         }
     }
 }
