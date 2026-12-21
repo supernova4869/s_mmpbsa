@@ -69,7 +69,7 @@ struct Cli {
 
 fn main() {
     let cli = Cli::parse();
-    let compile_date = "2026/12/19";
+    let compile_date = "2026/12/21";
     welcome(&env!("CARGO_PKG_VERSION"), compile_date);
 
     // Show version info

@@ -7,6 +7,7 @@ use indicatif::ProgressBar;
 use ndarray::{Array2, Axis};
 use crate::parse_tpr::Residue;
 use rand::random_range;
+use encoding_rs::GBK;
 
 pub fn range2list(range_str: &str) -> Vec<i32> {
     let mut selection_range: Vec<i32> = vec![];
@@ -138,6 +139,15 @@ pub fn get_residue_range_ca(coord: &Array2<f64>, ref_ids: &BTreeSet<usize>, cuto
 /// tools, so that every bar of a run looks the same.
 pub fn set_style(pb: &ProgressBar) {
     gmx_rs_tools::utils::set_style(pb);
+}
+
+pub fn to_gbk(content: &str) -> Vec<u8> {
+    let (gbk_bytes, _, had_errors) = GBK.encode(content);
+    if had_errors {
+        // 包含 GBK 无法表示的字符（如部分 emoji 或生僻字）时会被替换为 ? 或数值实体
+        eprintln!("Warning: Has content that cannot be fully mapped to GBK");
+    }
+    return gbk_bytes.to_vec();
 }
 
 pub fn show_famous_quotes() {

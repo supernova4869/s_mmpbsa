@@ -1,6 +1,6 @@
 [package]
 name = "s_mmpbsa"
-version = "1.4.4"
+version = "1.4.5"
 edition = "2021"
 authors = ["Jiaxing Zhang <zhangjiaxing7137@tju.edu.cn>"]
 description = "s_mmpbsa - A lite, cross-platform MM-PBSA program"
@@ -26,6 +26,7 @@ bytemuck = { version = "1", features = ["derive"] }
 pollster = "0.4"
 clap = { version = "4.0", features = ["derive", "env"] }
 rand = "0.10.1"
+encoding_rs = "0.8"
 apbs-generic = { path = "apbs/apbs-generic" }
 apbs-mg = { path = "apbs/apbs-mg" }
 apbs-pmgc = { path = "apbs/apbs-pmgc" }

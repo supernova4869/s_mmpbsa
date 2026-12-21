@@ -1,12 +1,13 @@
 use std::collections::BTreeSet;
 use std::env;
 use std::fs::{self, File};
-use std::io::Write;
+use std::io::{BufWriter, Write};
 use std::path::Path;
 use std::process::{exit, Command, Stdio};
 use colored::Colorize;
 use ndarray::{Array1, Array2, Array3, Axis};
 use serde::{Deserialize, Serialize};
+use utils::to_gbk;
 use crate::parse_tpr::Residue;
 use crate::settings::Settings;
 use crate::utils;
@@ -353,38 +354,42 @@ fn analyze_summary(results: &SMResult, wd: &Path, sys_name: &String, tmin: f64, 
 
     let def_name = format!("MMPBSA_{}({}-{}ns).csv", sys_name, results.times[ts_ids[0]], results.times[*ts_ids.last().unwrap()]);
     println!("Writing binding energy terms...");
-    let mut energy_sum = fs::File::create(wd.join(&def_name)).unwrap();
-    write!(energy_sum, "Energy Term,value,std.P,info ({}-{} ns)\n", results.times[ts_ids[0]], results.times[*ts_ids.last().unwrap()]).unwrap();
-    write!(energy_sum, "ΔH,{:.3},{:.3},ΔH=ΔMM+ΔPB+ΔSA (kJ/mol)\n", dh_avg, dh_err).unwrap();
-    write!(energy_sum, "ΔMM,{:.3},{:.3},ΔMM=Δelec+ΔvdW (kJ/mol)\n", mm_avg, mm_err).unwrap();
-    write!(energy_sum, "ΔPB,{:.3},{:.3},(kJ/mol)\n", pb_avg, pb_err).unwrap();
-    write!(energy_sum, "ΔSA,{:.3},{:.3},(kJ/mol)\n", sa_avg, sa_err).unwrap();
-    write!(energy_sum, "\n").unwrap();
-    write!(energy_sum, "Δelec,{:.3},{:.3},(kJ/mol)\n", elec_avg, elec_err).unwrap();
-    write!(energy_sum, "ΔvdW,{:.3},{:.3},(kJ/mol)\n", vdw_avg, vdw_err).unwrap();
-    write!(energy_sum, "\n").unwrap();
+    let energy_sum = fs::File::create(wd.join(&def_name)).unwrap();
+    let mut writer = BufWriter::new(energy_sum);
+    writer.write_all(&to_gbk(&format!("Energy Term,value,std.P,info ({}-{} ns)\n", 
+                                                   results.times[ts_ids[0]], results.times[*ts_ids.last().unwrap()]))).unwrap();
+    writer.write_all(&to_gbk(&format!("ΔH,{:.3},{:.3},ΔH=ΔMM+ΔPB+ΔSA (kJ/mol)\n", dh_avg, dh_err))).unwrap();
+    writer.write_all(&to_gbk(&format!("ΔMM,{:.3},{:.3},ΔMM=Δelec+ΔvdW (kJ/mol)\n", mm_avg, mm_err))).unwrap();
+    writer.write_all(&to_gbk(&format!("ΔPB,{:.3},{:.3},(kJ/mol)\n", pb_avg, pb_err))).unwrap();
+    writer.write_all(&to_gbk(&format!("ΔSA,{:.3},{:.3},(kJ/mol)\n", sa_avg, sa_err))).unwrap();
+    writer.write_all(&to_gbk("\n")).unwrap();
+    writer.write_all(&to_gbk(&format!("Δelec,{:.3},{:.3},(kJ/mol)\n", elec_avg, elec_err))).unwrap();
+    writer.write_all(&to_gbk(&format!("ΔvdW,{:.3},{:.3},(kJ/mol)\n", vdw_avg, vdw_err))).unwrap();
+    writer.write_all(&to_gbk("\n")).unwrap();
     if let Some(tds) = tds {
-        write!(energy_sum, "-TΔS,{:.3},,(kJ/mol)\n", -tds).unwrap();
+        writer.write_all(&to_gbk(&format!("-TΔS,{:.3},,(kJ/mol)\n", -tds))).unwrap();
     }
     if let Some(dg) = dg {
-        write!(energy_sum, "ΔG,{:.3},,ΔG=ΔH-TΔS (kJ/mol)\n", dg).unwrap();
+        writer.write_all(&to_gbk(&format!("ΔG,{:.3},,ΔG=ΔH-TΔS (kJ/mol)\n", dg))).unwrap();
     }
     if let Some(ki) = ki {
-        write!(energy_sum, "Ki,{:.9e},,Ki=exp(ΔG/RT) (nM)\n", ki).unwrap();
+        writer.write_all(&to_gbk(&format!("Ki,{:.9e},,Ki=exp(ΔG/RT) (nM)\n", ki))).unwrap();
     }
+    writer.flush().unwrap();
     println!("Binding energy terms have been writen to {}", &def_name);
 }
 
 fn analyze_traj(results: &SMResult, wd: &Path, sys_name: &String) {
     println!("Writing binding energy terms...");
     let def_name = format!("MMPBSA_{}_traj.csv", sys_name);
-    let mut energy_sum = fs::File::create(wd.join(&def_name)).unwrap();
-    write!(energy_sum, "Time (ns),ΔH,ΔMM,ΔPB,ΔSA,Δelec,ΔvdW\n").unwrap();
+    let energy_sum = fs::File::create(wd.join(&def_name)).unwrap();
+    let mut writer = BufWriter::new(energy_sum);
+    writer.write_all(&to_gbk("Time (ns),ΔH,ΔMM,ΔPB,ΔSA,Δelec,ΔvdW\n")).unwrap();
     for i in 0..results.times.len() {
-        write!(energy_sum, "{},{:.3},{:.3},{:.3},{:.3},{:.3},{:.3}\n",
+        writer.write_all(&to_gbk(&format!("{},{:.3},{:.3},{:.3},{:.3},{:.3},{:.3}\n",
                             results.times[i], results.dh[i],
                             results.mm[i], results.pb[i], results.sa[i],
-                            results.elec[i], results.vdw[i]).unwrap();
+                            results.elec[i], results.vdw[i]))).unwrap();
     }
     println!("Binding energy terms writen to {}", &def_name);
     
